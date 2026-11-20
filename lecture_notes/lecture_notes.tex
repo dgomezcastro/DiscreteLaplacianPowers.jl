@@ -1,0 +1,3467 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\title{Powers of the Discrete Laplacian}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\clearpage
+
+\section{The fractional Laplacian}
+
+Let $\Delta=\sum_{j=1}^d\partial_{x_j}^2$ on $\mathbb{R}^d$. Fix $0<s<1$
+and let $\phi$ be a smooth, compactly supported function on $\mathbb{R}^d$.
+We first present three equivalent formulations of the fractional
+Laplacian \cite{Stinga2019}.
+
+\paragraph{Fourier definition.}
+We define the fractional Laplacian by
+\begin{equation}
+  \label{eq:fractional-laplacian-fourier}
+  \mathcal{F}\bigl((-\Delta)^s\phi\bigr)(\xi)
+  =|\xi|^{2s}\mathcal{F}(\phi)(\xi),
+  \ \ \ \textup{where} \ \ \
+  \mathcal{F}(\phi)(\xi)=\int_{\mathbb{R}^d}e^{-ix\cdot\xi}\phi(x)\,dx.
+\end{equation}
+\paragraph{Heat semigroup definition.}
+For $t>0$, the heat evolution of $\phi$ is
+$e^{t\Delta}[\phi]=\mathcal{G}(\cdot,t)*\phi$, where
+$\mathcal{G}(z,t)=(4\pi t)^{-d/2}e^{-|z|^2/(4t)}$. Then
+\begin{equation}
+  \label{eq:fractional-laplacian-heat-semigroup}
+  (-\Delta)^s\phi(x)
+  = \frac{1}{\Gamma(-s)}
+    \int_0^\infty \bigl(e^{t\Delta}[\phi](x)-\phi(x)\bigr)
+    \,\frac{dt}{t^{1+s}}.
+\end{equation}
+
+\paragraph{Singular integral definition.}
+The classical pointwise formula is
+\begin{equation}
+  \label{eq:fractional-laplacian-singular-integral}
+  (-\Delta)^s\phi(x)
+  = c_{d,s}\operatorname{p.v.}\!
+    \int_{\mathbb{R}^d}\frac{\phi(x)-\phi(y)}{|x-y|^{d+2s}}\,dy,
+  \qquad
+  c_{d,s}=\frac{4^s\Gamma(d/2+s)}{\pi^{d/2}|\Gamma(-s)|}.
+\end{equation}
+
+\begin{theorem}[Equivalence of the three formulations]
+  \label{thm:fractional-laplacian-equivalence}
+  Fix $0<s<1$.
+
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{\noindent(\alph{enumi})}
+    \item \textbf{Fourier.} For $\phi\in C_c^\infty(\mathbb{R}^d)$,
+      the multiplier formula \eqref{eq:fractional-laplacian-fourier}
+      defines a bounded continuous function by Fourier inversion
+      \[
+        (-\Delta)^s\phi(x)
+        =\mathcal{F}^{-1}\bigl(|\cdot|^{2s}\mathcal{F}(\phi)\bigr)(x).
+      \]
+    \item \textbf{Heat semigroup.} For $\phi\in C_b^2(\mathbb{R}^d)$,
+      \eqref{eq:fractional-laplacian-heat-semigroup} defines a bounded
+      continuous function.
+    \item \textbf{Singular integral.} For $\phi\in C_b^2(\mathbb{R}^d)$,
+      \eqref{eq:fractional-laplacian-singular-integral} defines a bounded
+      continuous function.
+  \end{enumerate}
+
+  \noindent\textbf{Pointwise equivalence}
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{(\roman{enumi})}
+    \item Formulations \eqref{eq:fractional-laplacian-fourier} and
+      \eqref{eq:fractional-laplacian-heat-semigroup} are equivalent in
+      $C_c^\infty(\mathbb{R}^d)$.
+    \item Formulations \eqref{eq:fractional-laplacian-heat-semigroup} and
+      \eqref{eq:fractional-laplacian-singular-integral} are equivalent in
+      $C_b^2(\mathbb{R}^d)$.
+  \end{enumerate}
+\end{theorem}
+
+See \hyperref[app:proofs]{Appendix~\ref*{app:proofs}} for the proof.
+
+\section{The discrete Laplacian and its fractional powers}
+
+Let $h>0$ be the grid spacing and $e_1,\ldots,e_d$ the standard coordinate
+vectors. For a grid function $\Phi\colon h\mathbb{Z}^d\to\mathbb{R}$,
+write $\Phi_n=\Phi(hn)$ for each $n\in \mathbb{Z}^d$. Its discrete Laplacian is
+\[
+ ( -\Delta_h)[\Phi]_n
+  =\frac{1}{h^2}\sum_{j=1}^d\bigl(2\Phi_n-\Phi_{n+e_j}-\Phi_{n-e_j}\bigr),
+  \qquad n\in\mathbb{Z}^d.
+\]
+
+We equip $h\mathbb{Z}^d$ with the measure that assigns mass $h^d$ to
+each grid point. In particular,
+\[
+  \|\Phi\|_{\ell^2(h\mathbb{Z}^d)}
+  =\left(h^d\sum_{n\in\mathbb{Z}^d}|\Phi_n|^2\right)^{1/2}.
+\]
+
+\paragraph{Semidiscrete Fourier definition.}
+For $\Phi\in\ell^1(h\mathbb{Z}^d)$, define
+\[
+  \mathcal{F}_h(\Phi)(\xi)
+  =h^d\sum_{n\in\mathbb{Z}^d}\Phi_n e^{-ihn\cdot\xi},
+  \qquad \xi\in Q_h:=\left[-\frac{\pi}{h},\frac{\pi}{h}\right)^d.
+\]
+By Plancherel for Fourier series, $\mathcal{F}_h$ extends to
+$\ell^2(h\mathbb{Z}^d)$ with values in $L^2(Q_h)$ and satisfies
+\[
+  \frac{1}{(2\pi)^d}\|\mathcal{F}_h(\Phi)\|_{L^2(Q_h)}^2
+  =\|\Phi\|_{\ell^2(h\mathbb{Z}^d)}^2.
+\]
+The shifts $\Phi_{n\pm e_j}$ contribute factors $e^{\pm ih\xi_j}$, so
+\[
+  \mathcal{F}_h\bigl((-\Delta_h)[\Phi]\bigr)(\xi)
+  =\lambda_h(\xi)\mathcal{F}_h(\Phi)(\xi),
+  \qquad
+  \lambda_h(\xi)=\frac{4}{h^2}\sum_{j=1}^d
+    \sin^2\!\left(\frac{h\xi_j}{2}\right).
+\]
+For $0<s<1$, define $(-\Delta_h)^s$ on $\ell^2(h\mathbb{Z}^d)$ by the
+multiplier identity in $L^2(Q_h)$
+\begin{equation}
+  \label{eq:discrete-fractional-fourier}
+  \mathcal{F}_h\bigl((-\Delta_h)^s[\Phi]\bigr)(\xi)
+  =\lambda_h(\xi)^s\mathcal{F}_h(\Phi)(\xi).
+\end{equation}
+The multiplier $\lambda_h^s$ is bounded on $Q_h$, so the product is
+integrable on this cube. Fourier inversion gives
+\[
+  (-\Delta_h)^s[\Phi]_n
+  =\frac{1}{(2\pi)^d}\int_{Q_h}
+    e^{ihn\cdot\xi}\lambda_h(\xi)^s\mathcal{F}_h(\Phi)(\xi)\,d\xi,
+  \qquad n\in\mathbb{Z}^d.
+\]
+See also \cite[Eq.~(3.7)]{Faustino2023} for the Fourier multiplier formulation.
+
+\paragraph{Heat semigroup definition.}
+Since $\Delta_h$ is bounded on $\ell^2(h\mathbb{Z}^d)$, the operator
+exponential $e^{t\Delta_h}$ defines the discrete heat semigroup for
+$t\geq0$. For $\Phi\in\ell^2(h\mathbb{Z}^d)$, the heat evolution
+$U_n(t)=e^{t\Delta_h}[\Phi]_n$ solves
+\[
+  \frac{d}{dt}U_n(t)+(-\Delta_h)[U(t)]_n=0,
+  \qquad U_n(0)=\Phi_n.
+\]
+In semidiscrete Fourier variables, the exponential series gives
+\begin{equation}
+  \label{eq:discrete-heat-fourier}
+  \mathcal{F}_h\bigl(e^{t\Delta_h}[\Phi]\bigr)(\xi)
+  =e^{-t\lambda_h(\xi)}\mathcal{F}_h(\Phi)(\xi).
+\end{equation}
+On the indexed sequences, $\Delta_h=h^{-2}\Delta_1$, so
+$e^{t\Delta_h}=e^{(t/h^2)\Delta_1}$. Fourier inversion on the unit grid
+gives its heat kernel $G_k(t)$ and the scaled convolution for finitely
+supported data
+\[
+  e^{t\Delta_h}[\Phi]_n
+  =\sum_{m\in\mathbb{Z}^d}G_{n-m}(t/h^2)\Phi_m,
+  \qquad
+  G_k(t)=\frac{1}{(2\pi)^d}\int_{Q_1}
+    e^{ik\cdot\xi-t\lambda_1(\xi)}\,d\xi.
+\]
+The formula extends to $\ell^2(h\mathbb{Z}^d)$ by density and
+Cauchy--Schwarz, since the kernel is square summable by Plancherel.
+
+For $0<s<1$, the heat semigroup formula and its rescaling by
+$t=h^2\tau$ are
+\begin{equation}
+  \label{eq:discrete-fractional-heat-semigroup}
+  \begin{aligned}
+    (-\Delta_h)^s[\Phi]_n
+    &=\frac{1}{\Gamma(-s)}\int_0^\infty
+      \bigl(e^{t\Delta_h}[\Phi]_n-\Phi_n\bigr)\,\frac{dt}{t^{1+s}}\\
+    &=\frac{h^{-2s}}{\Gamma(-s)}\int_0^\infty
+      \biggl(\sum_{m\in\mathbb{Z}^d}G_{n-m}(\tau)\Phi_m-\Phi_n\biggr)
+      \,\frac{d\tau}{\tau^{1+s}},
+      \qquad n\in\mathbb{Z}^d.
+  \end{aligned}
+\end{equation}
+The integrals in \eqref{eq:discrete-fractional-heat-semigroup} converge
+absolutely at every grid point, and the formulas agree with
+\eqref{eq:discrete-fractional-fourier}.
+See \hyperref[app:discrete-heat-equivalence]{Appendix~\ref*{app:discrete-heat-equivalence}}
+for the proof.
+
+\paragraph{Pointwise formula.}
+For fixed $0<s<1$, set $\omega_0(h)=0$ and define the weights by
+\[
+  \omega_k(h)
+  =\frac{h^{-2s}}{|\Gamma(-s)|}\int_0^\infty G_k(t)\,\frac{dt}{t^{1+s}},
+  \qquad k\in\mathbb{Z}^d\setminus\{0\}.
+\]
+For $\Phi\in\ell^2(h\mathbb{Z}^d)$, the fractional discrete Laplacian is
+given pointwise by
+\begin{equation}
+  \label{eq:discrete-fractional-pointwise}
+  (-\Delta_h)^s[\Phi]_n
+  =\sum_{\substack{m\in\mathbb{Z}^d\\ m\ne n}}
+    \omega_{n-m}(h)(\Phi_n-\Phi_m),
+  \qquad n\in\mathbb{Z}^d.
+\end{equation}
+The weights are nonnegative, symmetric and summable, so the sum in
+\eqref{eq:discrete-fractional-pointwise} converges absolutely.
+See \hyperref[app:discrete-pointwise]{Appendix~\ref*{app:discrete-pointwise}}
+for the derivation from the heat semigroup and \cite[Section~2]{CiaurriEtAl2018}
+for the one-dimensional case.
+
+\subsection{Modified Bessel functions and explicit weights}
+
+Let $I_m$ denote the modified Bessel function of the first kind of
+order $m$. The heat kernel on the unit grid is
+\begin{equation}
+  \label{eq:discrete-heat-bessel}
+  G_k(t)=e^{-2dt}\prod_{j=1}^d I_{|k_j|}(2t),
+  \qquad k\in\mathbb{Z}^d,\quad t\geq0.
+\end{equation}
+For $0<s<1$ and $k\ne0$, the weights in
+\eqref{eq:discrete-fractional-pointwise} are given by
+\begin{equation}
+  \label{eq:discrete-weights-bessel}
+  \omega_k(h)=\frac{h^{-2s}}{|\Gamma(-s)|}\int_0^\infty
+    e^{-2dt}\prod_{j=1}^d I_{|k_j|}(2t)\,\frac{dt}{t^{1+s}}.
+\end{equation}
+
+\begin{remark}
+  \label{rem:discrete-weights-series}
+  For $0<s<1$ and $k\ne0$, the integral in \eqref{eq:discrete-weights-bessel}
+  gives the absolutely convergent series
+  \[
+    \omega_k(h)=\frac{h^{-2s}(2d)^s}{|\Gamma(-s)|}
+      \sum_{r\in\mathbb{N}_0^d}
+      \frac{\Gamma(|k|_1+2|r|_1-s)}
+      {(2d)^{|k|_1+2|r|_1}\prod_{j=1}^d r_j!\,(|k_j|+r_j)!},
+  \]
+  where $|v|_1=\sum_{j=1}^d|v_j|$ and $\mathbb{N}_0=\{0,1,2,\ldots\}$.
+\end{remark}
+
+See \hyperref[app:discrete-bessel]{Appendix~\ref*{app:discrete-bessel}}
+for the derivations and the proof of Remark~\ref{rem:discrete-weights-series}.
+
+\subsection{Two-sided bounds for the weights}
+
+\begin{theorem}[Decay of the weights]
+  \label{thm:discrete-weight-bounds}
+  Let $d\geq1$ and $0<s<1$. There exist constants $a_{d,s},b_{d,s}>0$
+  such that
+  \[
+    a_{d,s}\frac{h^{-2s}}{|k|^{d+2s}}
+    \leq \omega_k(h) \leq
+    b_{d,s}\frac{h^{-2s}}{|k|^{d+2s}},
+    \qquad h>0,\quad k\in\mathbb{Z}^d\setminus\{0\},
+  \]
+  where $|k|$ is the Euclidean norm.
+\end{theorem}
+
+\begin{remark}
+  Since $|hk|=h|k|$, the factor in the bounds can be written as
+  \[
+    \frac{h^{-2s}}{|k|^{d+2s}}=\frac{h^d}{|hk|^{d+2s}}.
+  \]
+\end{remark}
+
+See Appendix~\ref{app:discrete-weight-bounds} for explicit choices of
+$a_{d,s}$ and $b_{d,s}$ and the proof.
+
+\subsection{The one-dimensional case}
+
+For $0<s<1$ and $k\in\mathbb{Z}\setminus\{0\}$, the weights are given
+by the Gamma quotient in \cite[Eqs.~(1.2)--(1.3)]{CiaurriEtAl2015} and
+the equivalent hypergeometric formula
+\begin{equation}
+  \label{eq:one-dimensional-weights}
+  \begin{aligned}
+    \omega_k(h)
+    &=\frac{1}{h^{2s}}\,
+      \frac{4^s\Gamma(s+\tfrac12)}{\sqrt{\pi}|\Gamma(-s)|}\,
+      \frac{\Gamma(|k|-s)}{\Gamma(|k|+1+s)}\\
+    &=\frac{1}{h^{2s}}\,s\,2^{s-1}\,
+      {}_2F_1\bigl(\tfrac{1-s}{2},\tfrac{2-s}{2};2;1\bigr)\,
+      {}_2F_1\bigl(1-|k|,1+2s;2+s;1\bigr).
+  \end{aligned}
+\end{equation}
+Evaluating the two Gamma factors that depend on $|k|$ in the first
+line separately can overflow at large $|k|$ even when their quotient
+is representable. The first hypergeometric factor depends only on
+$s$. The second terminates after $|k|$ terms. Evaluating it as a
+positive product via Chu--Vandermonde avoids cancellation in the
+alternating sum.
+For sequential computation, the Gamma evaluations are confined to the
+first weight in the recurrence
+\begin{equation}
+  \label{eq:one-dimensional-weight-recurrence}
+  \omega_1(h)=\frac{1}{h^{2s}}\,
+    \frac{s\,4^s}{\sqrt{\pi}}\,
+    \frac{\Gamma(s+\tfrac12)}{\Gamma(2+s)},
+  \qquad
+  \omega_{k+1}(h)=\frac{k-s}{k+1+s}\,\omega_k(h),
+  \qquad k\geq1.
+\end{equation}
+The negative indices follow by symmetry.
+
+The total sum is
+\[
+  \sum_{k\ne0}\omega_k(h)=\frac{1}{h^{2s}}\,
+    \frac{4^s}{\sqrt{\pi}}\,
+    \frac{\Gamma(s+\tfrac12)}{\Gamma(1+s)}
+    =\frac{1+s}{s}\,\omega_1(h).
+\]
+
+\begin{remark}[Sensitivity of the one-dimensional recurrence]
+  For fixed $s$ and $h$, an error $e_1$ in the starting weight
+  propagates in exact arithmetic as
+  \[
+    e_k=\frac{\omega_k(h)}{\omega_1(h)}\,e_1,
+    \qquad
+    \frac{e_k}{\omega_k(h)}=\frac{e_1}{\omega_1(h)}.
+  \]
+  The absolute error decreases because the successive ratios are in
+  $(0,1)$. With unit roundoff $u$, evaluating the ratios and products
+  adds a relative error of order $ku$ when $ku\ll1$ and the
+  intermediate values stay in the normal range.
+
+  For fixed $k\geq2$ and $h$, the factor $1-s$ in the first ratio
+  makes the weight sensitive to the value of $s$ near $1$. A small
+  perturbation $\Delta s$ with $|\Delta s|\ll1-s$ has a leading
+  relative effect of size $|\Delta s|/(1-s)$ as $s\uparrow1$.
+\end{remark}
+
+See Appendix~\ref{app:one-dimensional-weights} for the proofs.
+
+\subsection{The two-dimensional case}
+
+
+
+For $0<s<1$ and $(m,n)\in\mathbb{Z}^2\setminus\{(0,0)\}$, the weight is
+\[
+  \omega_{(m,n)}(h)=\frac{1}{h^{2s}}\,
+    \frac{4^{s-|m|-|n|}\Gamma(|m|+|n|-s)}
+      {|\Gamma(-s)|\,|m|!\,|n|!}\,
+    {}_4F_3\!\left(
+      \begin{matrix}
+        \tfrac{|m|+|n|-s}{2},\ \tfrac{|m|+|n|+1-s}{2},\
+        \tfrac{|m|+|n|+1}{2},\ \tfrac{|m|+|n|+2}{2}\\[2pt]
+        |m|+|n|+1,\ |m|+1,\ |n|+1
+      \end{matrix}
+      ;1
+    \right).
+\]
+The prefactor of the \({}_4F_3\) at $h=1$ is the first term
+$a_0^{(m,n)}$ of the unit-grid series. Its representation by Gauss
+functions is
+\[
+  a_0^{(m,n)}
+  =\frac{s\,4^{s-|m|-|n|}}{|m|+|n|}\,
+    {}_2F_1\bigl(1-|m|-|n|,s;1;1\bigr)\,
+    {}_2F_1\bigl(-|m|,-|n|;1;1\bigr).
+\]
+Both Gauss series terminate. The first has alternating terms, and
+direct summation can suffer severe cancellation for large $|m|+|n|$.
+Its Chu--Vandermonde evaluation in
+Appendix~\ref{app:two-dimensional-recurrence} is a ratio of positive
+products. For $m,n\geq0$, the prefactor can also be computed by the
+positive recurrences
+\[
+  \begin{gathered}
+    a_0^{(1,0)}=a_0^{(0,1)}=s\,4^{s-1},\\
+    a_0^{(m+1,n)}=\frac{m+n-s}{4(m+1)}\,a_0^{(m,n)},
+    \qquad
+    a_0^{(m,n+1)}=\frac{m+n-s}{4(n+1)}\,a_0^{(m,n)},
+    \quad m+n\geq1.
+  \end{gathered}
+\]
+
+\subsubsection{Recurrence for the weights}
+
+On the unit grid, reflections and interchange of coordinates reduce
+the computation to $m\geq n\geq0$. The recurrence starts from three
+weights. Grouping the terms in Remark~\ref{rem:discrete-weights-series}
+by $r=r_1+r_2$ gives their single-index series
+\[
+  \begin{aligned}
+    \omega_{(1,0)}(1)
+    &=\frac{4^{s-1}}{|\Gamma(-s)|}\sum_{r=0}^\infty
+      \frac{\Gamma(2r+1-s)\,(2r+1)!}
+      {16^r(r!)^2\,((r+1)!)^2},\\
+    \omega_{(1,1)}(1)
+    &=\frac{4^{s-2}}{|\Gamma(-s)|}\sum_{r=0}^\infty
+      \frac{\Gamma(2r+2-s)\,(2r+2)!}
+      {16^r r!\,(r+2)!\,((r+1)!)^2},\\
+    \omega_{(2,0)}(1)
+    &=\frac{4^{s-2}}{|\Gamma(-s)|}\sum_{r=0}^\infty
+      \frac{\Gamma(2r+2-s)\,(2r+2)!}
+      {16^r(r!)^2\,((r+2)!)^2}.
+  \end{aligned}
+\]
+
+\paragraph{Joint evaluation of the starting weights.}
+Let $a_r^{(i,j)}$ denote the $r$th term of the series for
+$\omega_{(i,j)}(1)$, including the prefactor, for the three starting
+indices. Set $a_r=a_r^{(1,0)}$. This sequence satisfies
+\[
+  a_0=s\,4^{s-1},
+  \qquad
+  a_{r+1}=\frac{(2r+1-s)(2r+2-s)(2r+3)}{8(r+1)(r+2)^2}\,a_r,
+  \qquad r\geq0.
+\]
+All three starting weights can be accumulated together as
+\[
+  \begin{pmatrix}
+    \omega_{(1,0)}(1)\\
+    \omega_{(1,1)}(1)\\
+    \omega_{(2,0)}(1)
+  \end{pmatrix}
+  =\sum_{r=0}^\infty a_r
+  \begin{pmatrix}
+    1\\[2pt]
+    \dfrac{2r+1-s}{2(r+2)}\\[6pt]
+    \dfrac{(r+1)(2r+1-s)}{2(r+2)^2}
+  \end{pmatrix}.
+\]
+Each step updates $a_r$ once. The second contribution is a multiple
+of $a_r$, and the third is the second multiplied by $(r+1)/(r+2)$.
+This avoids forming large Gamma values and factorials, and all
+three sums accumulate positive terms in one pass with a common cutoff.
+
+\paragraph{Hypergeometric formulas for the starting weights.}
+The starting weights can also be written as
+\[
+  \begin{aligned}
+    \omega_{(1,0)}(1)
+    &=s\,4^{s-1}\,
+      {}_3F_2\bigl(\tfrac{1-s}{2},\tfrac{2-s}{2},\tfrac32;2,2;1\bigr),\\
+    \omega_{(1,1)}(1)
+    &=s(1-s)\,4^{s-2}\,
+      {}_3F_2\bigl(\tfrac{3-s}{2},\tfrac{2-s}{2},\tfrac32;2,3;1\bigr),\\
+    \omega_{(2,0)}(1)
+    &=\frac{s(1-s)}{2}\,4^{s-2}\,
+      {}_4F_3\bigl(\tfrac{3-s}{2},\tfrac{2-s}{2},\tfrac32,2;1,3,3;1\bigr).
+  \end{aligned}
+\]
+In all three cases the sum of the lower parameters exceeds the sum
+of the upper parameters by $1+s$, so the series converge absolutely
+at $1$ \cite[Section~16.2(iii)]{DLMFHypergeometric}. The two evaluations
+of \({}_3F_2\) suffice, since
+\[
+  \omega_{(2,0)}(1)=
+    \frac{2(1-s)\omega_{(1,0)}(1)-(s+4)\omega_{(1,1)}(1)}{s+2}.
+\]
+
+\paragraph{Recurrence calculation by diagonals.}
+For $m\geq1$ and $n\geq0$ with $(m,n)\ne(1,0)$, the weights satisfy
+\begin{equation}
+  \label{eq:two-dimensional-recurrence}
+  \omega_{(m+1,n)}(1)
+  =\frac{4m\,\omega_{(m,n)}(1)+(n+1+s-m)\,\omega_{(m-1,n)}(1)
+    -2m\,\omega_{(m,n-1)}(1)}{m+n+1+s}.
+\end{equation}
+When $n=0$, reflection gives $\omega_{(m,-1)}(1)=\omega_{(m,1)}(1)$.
+The starting weights cover all nonzero indices with $m\geq n\geq0$ and
+$m+n\leq2$. For each diagonal $m+n=\ell$ with $\ell\geq3$, first compute
+the weights with $n\geq1$ by applying \eqref{eq:two-dimensional-recurrence}
+at $(m-1,n)$. The inputs lie on the two preceding diagonals. Compute
+$\omega_{(\ell,0)}(1)$ last, since its recurrence uses
+$\omega_{(\ell-1,1)}(1)$ from the current diagonal
+(Figure~\ref{fig:two-dimensional-propagation}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    x=1.58cm,y=7.2mm,
+    weight/.style={font=\small,minimum width=11.5mm,minimum height=4.6mm,
+      inner sep=1pt,outer sep=0pt},
+    dependency/.style={-{Stealth[length=1.35mm,width=1.15mm]},
+      line width=.5pt,shorten >=.4mm,shorten <=.3mm},
+    axial/.style={dependency,dash pattern=on 1.65pt off 1.15pt}
+  ]
+    \node[font=\small] at (0,0) {$\ell=m+n$};
+    \node[font=\small] at (3.1,0) {Interior};
+    \node[font=\small] at (5,0) {Axis};
+    \foreach \level in {1,...,8} {
+      \node[font=\small] at (0,-\level) {$\level$};
+      \pgfmathtruncatemacro{\last}{floor(\level/2)}
+      \foreach \n in {0,...,\last} {
+        \pgfmathtruncatemacro{\m}{\level-\n}
+        \node[weight] (w-\m-\n) at ({5-\n},-\level) {$(\m,\n)$};
+      }
+    }
+    \foreach \m/\n in {1/0,1/1,2/0} {
+      \draw[rounded corners=1pt,line width=.4pt]
+        (w-\m-\n.north west) rectangle (w-\m-\n.south east);
+    }
+    \draw[dependency] (w-6-1.south) -- (w-7-1.north);
+    \draw[dependency] (w-5-1.west) -- (3.53,-6) -- (3.53,-7.52)
+      -| ([xshift=-3mm]w-7-1.north);
+    \draw[dependency] (w-6-0.west) -- (4.54,-6) -- (4.54,-7.52)
+      -| ([xshift=3mm]w-7-1.north);
+    \draw[axial] (w-7-0.south) -- (w-8-0.north);
+    \draw[axial] (w-6-0.east) -- (5.49,-6) -- (5.49,-7.53)
+      -| ([xshift=3mm]w-8-0.north);
+    \draw[axial] (w-7-1.east) -- (w-8-0.west);
+  \end{tikzpicture}
+  \caption{Calculation by diagonals in the sector $m\geq n\geq0$.
+  Boxes mark the three starting weights. Solid arrows show the inputs
+  for $(7,1)$. Dashed arrows show the inputs for $(8,0)$, which is
+  computed last on diagonal $8$.}
+  \label{fig:two-dimensional-propagation}
+\end{figure}
+
+The same three starting weights give the total sum
+\[
+  \sum_{k\ne0}\omega_k(1)
+  =\frac{4\omega_{(1,0)}(1)-2\omega_{(1,1)}(1)
+    -(2+s)\omega_{(2,0)}(1)}{s}.
+\]
+For $h>0$, the scaling in \eqref{eq:discrete-weights-bessel} gives
+\[
+  \omega_k(h)=\frac{1}{h^{2s}}\,\omega_k(1),
+  \qquad
+  \sum_{k\ne0}\omega_k(h)=\frac{1}{h^{2s}}\sum_{k\ne0}\omega_k(1).
+\]
+Appendix~\ref{app:two-dimensional-recurrence} derives the formulas
+and gives the ratio of consecutive terms in the starting series.
+
+\subsubsection{Truncation and sensitivity}
+
+\paragraph{Truncation of the starting series.}
+For an integer $R\geq0$, keeping the terms $r=0,\ldots,R$ leaves the error
+$\varepsilon_{i,j}=\sum_{r>R}a_r^{(i,j)}$. The first omitted term of the
+series for $\omega_{(1,0)}(1)$ bounds all three errors through
+\begin{equation}
+  \label{eq:two-dimensional-seed-error}
+  0\leq\varepsilon_{2,0}\leq\varepsilon_{1,1}
+  \leq\varepsilon_{1,0}\leq B_R
+  :=\frac{R+4+s}{1+s}\,a_{R+1}^{(1,0)}.
+\end{equation}
+For fixed $s$, $B_R=O(R^{-1-s})$ as $R\to\infty$.
+
+\paragraph{Propagation of the truncation error.}
+For $k\ne0$, let $L_k^{(i,j)}$ be the result of applying
+\eqref{eq:two-dimensional-recurrence} at $k$ with starting value one
+at $(i,j)$ and zero at the other two starting indices. In exact
+arithmetic the error $E_k$, defined as the true weight minus the
+weight computed from the truncated series, is
+\[
+  E_k=L_k^{(1,0)}\varepsilon_{1,0}
+     +L_k^{(1,1)}\varepsilon_{1,1}
+     +L_k^{(2,0)}\varepsilon_{2,0}.
+\]
+This gives a bound by $B_R$ times the sum of the absolute values of
+the three coefficients. A common cutoff gives a sharper bound.
+The recurrence reproduces constants, so the coefficients sum to one.
+The errors common to the three starting weights therefore contribute
+with factor one, and the differences give
+\begin{equation}
+  \label{eq:two-dimensional-propagated-error}
+  |E_k|\leq B_R\left(
+    1+\frac{\tfrac{3+s}{2}\,|L_k^{(1,0)}|+|L_k^{(2,0)}|}{R+3}
+  \right).
+\end{equation}
+For $s=\tfrac12$ and $R=1000$, $B_R$ is about $1.34\times10^{-6}$.
+The bounds in \eqref{eq:two-dimensional-propagated-error} are about
+$7.07\times10^{-5}$ at $(10,0)$ and $3.52\times10^6$ at $(25,0)$.
+With these truncated seeds, binary64 evaluation gives absolute errors
+of about $2.95\times10^{-5}$ and $1.57\times10^6$, respectively.
+
+\paragraph{Sensitivity of the hypergeometric initialization.}
+When the three starting weights are evaluated separately, each error
+enters with its own coefficient $L_k^{(i,j)}$. The sharper bound
+\eqref{eq:two-dimensional-propagated-error} uses the closeness of the
+three truncation errors produced by a common cutoff in the joint series.
+
+With two hypergeometric evaluations, let $\delta_{1,0}$ and
+$\delta_{1,1}$ denote the signed errors (exact minus computed) in the
+first two starting weights. If the third weight and the subsequent
+recurrence are computed in exact arithmetic from these inputs, the
+propagated error is
+\[
+  \begin{aligned}
+    \delta_k
+    &=\left(L_k^{(1,0)}+\frac{2(1-s)}{s+2}\,L_k^{(2,0)}\right)\delta_{1,0}\\
+    &\quad+\left(L_k^{(1,1)}-\frac{s+4}{s+2}\,L_k^{(2,0)}\right)\delta_{1,1}.
+  \end{aligned}
+\]
+For $s=\tfrac12$, an error in the second weight contributes
+$-\tfrac95\delta_{1,1}$ to the error in the third. At $k=(25,0)$,
+$L_k^{(1,1)}<0<L_k^{(2,0)}$, so the two contributions reinforce one
+another. The effective coefficient of $\delta_{1,1}$ is about
+$-6.63\times10^{15}$, compared with $L_k^{(1,1)}\simeq-2.49\times10^{15}$
+when the third weight is evaluated separately. Rounding in forming
+the third weight contributes with coefficient $L_k^{(2,0)}$. Smaller
+starting errors can compensate for the larger effective coefficients.
+
+\begin{remark}[Sensitivity in double precision]
+  For $s=\tfrac12$, take starting weights computed by Fourier
+  quadrature and rounded to IEEE~754 binary64. Compare two binary64
+  runs of \eqref{eq:two-dimensional-recurrence}, increasing
+  $\omega_{(1,0)}(1)$ to the next representable number in the second run.
+  The change in this input is $2^{-54}\simeq5.55\times10^{-17}$.
+  The propagated values at $(25,0)$ are approximately
+  $-3.05\times10^{-3}$ and $-9.14\times10^{-3}$, so the outputs differ
+  by $6.09\times10^{-3}$. The reference weight is approximately
+  $1.02\times10^{-5}$.
+\end{remark}
+
+\section{Consistency with the continuous fractional Laplacian}
+
+We adapt the heat semigroup argument of
+\cite[Lemma~4.22]{DelTesoEndalJakobsen2018} to bounded H\"older data.
+For noninteger $\beta=m+\theta$, with $m\in\mathbb{N}_0$ and
+$0<\theta<1$, the space $C_b^\beta(\mathbb{R}^d)$ consists of
+functions in $C_b^m(\mathbb{R}^d)$ whose derivatives of order $m$
+are globally $\theta$-H\"older. At integer exponents we use bounded
+continuous derivatives through the indicated order.
+
+\begin{theorem}[Second-order consistency]
+  \label{thm:discrete-continuous-consistency}
+  Let $0<s<1$, $\varepsilon>0$ and
+  $\phi\in C_b^{2+2s+\varepsilon}(\mathbb{R}^d)$.
+  For $h>0$, set $\Phi_n=\phi(hn)$ for $n\in\mathbb{Z}^d$.
+  Then
+  \begin{equation}
+    \label{eq:discrete-continuous-consistency}
+    \sup_{n\in\mathbb{Z}^d}
+    \bigl|(-\Delta_h)^s[\Phi]_n-(-\Delta)^s\phi(hn)\bigr|
+    \leq C_{d,s,\varepsilon}h^2
+      \|\phi\|_{C_b^{2+2s+\varepsilon}(\mathbb{R}^d)}.
+  \end{equation}
+
+\end{theorem}
+
+\begin{remark}[Critical regularity]
+  \label{rem:critical-consistency}
+  For $\phi\in C_b^{2+2s}(\mathbb{R}^d)$, $\Phi_n=\phi(hn)$ and
+  $0<h\leq1$, we have
+  \[
+    \sup_{n\in\mathbb{Z}^d}
+    \bigl|(-\Delta_h)^s[\Phi]_n-(-\Delta)^s\phi(hn)\bigr|
+    \leq C_{d,s}h^2\bigl(1+\log(1/h)\bigr)
+      \|\phi\|_{C_b^{2+2s}(\mathbb{R}^d)}.
+  \]
+  The logarithmic factor is sharp in an estimate uniform on the
+  unit ball of this space. For $0<h\leq\tfrac12$, the smooth functions
+  \[
+    \phi_h(x)=\sum_{j=1}^{\infty}\frac{e^{-jh}}{j^{3+2s}}\cos(jx_1)
+  \]
+  have uniformly bounded $C_b^{2+2s}(\mathbb{R}^d)$ norms. With
+  $\Phi^{(h)}_n=\phi_h(hn)$, they satisfy
+  \[
+    (-\Delta)^s\phi_h(0)-(-\Delta_h)^s[\Phi^{(h)}]_0
+    \geq c_s h^2\log(1/h)
+  \]
+  for a constant $c_s>0$ independent of $h$.
+\end{remark}
+
+See Appendix~\ref{app:discrete-continuous-consistency} for the proofs.
+
+\section{The inverse fractional Laplacian}
+\label{sec:inverse-continuous}
+
+Fix $0<s<1$ with $2s<d$. In this range the inverse fractional Laplacian
+is the Riesz potential of order $2s$ \cite[Theorem~5]{Stinga2019}.
+
+\paragraph{Fourier definition.}
+For $\phi\in C_c^\infty(\mathbb{R}^d)$, define
+\begin{equation}
+  \label{eq:inverse-continuous-fourier}
+  (-\Delta)^{-s}\phi(x)
+  =\mathcal{F}^{-1}\bigl(|\cdot|^{-2s}\mathcal{F}(\phi)\bigr)(x).
+\end{equation}
+
+\paragraph{Heat semigroup definition.}
+Using the same heat kernel $\mathcal{G}(z,t)$ as in
+\eqref{eq:fractional-laplacian-heat-semigroup}, set
+\begin{equation}
+  \label{eq:inverse-continuous-heat}
+  (-\Delta)^{-s}\phi(x)
+  =\frac{1}{\Gamma(s)}\int_0^\infty e^{t\Delta}[\phi](x)\,t^{s-1}\,dt.
+\end{equation}
+
+\paragraph{Integral definition.}
+The pointwise formula is
+\begin{equation}
+  \label{eq:inverse-continuous-kernel}
+  (-\Delta)^{-s}\phi(x)=\int_{\mathbb{R}^d}R_{d,s}(x-y)\phi(y)\,dy,
+  \qquad
+  R_{d,s}(z)=\frac{\Gamma(d/2-s)}{4^s\pi^{d/2}\Gamma(s)}
+    \frac{1}{|z|^{d-2s}}.
+\end{equation}
+
+\begin{theorem}[Equivalence of the three formulations]
+  \label{thm:inverse-continuous-equivalence}
+  Let $0<s<1$ and $2s<d$.
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{(\alph{enumi})}
+    \item \textbf{Fourier.} For $\phi\in C_c^\infty(\mathbb{R}^d)$,
+      the inverse Fourier integral in \eqref{eq:inverse-continuous-fourier}
+      converges absolutely and defines a bounded continuous function.
+    \item \textbf{Heat semigroup.} For
+      $\phi\in L^1(\mathbb{R}^d)\cap L^\infty(\mathbb{R}^d)$,
+      \eqref{eq:inverse-continuous-heat} converges absolutely and
+      defines a bounded continuous function.
+    \item \textbf{Integral.} For
+      $\phi\in L^1(\mathbb{R}^d)\cap L^\infty(\mathbb{R}^d)$,
+      \eqref{eq:inverse-continuous-kernel} converges absolutely and
+      defines a bounded continuous function.
+  \end{enumerate}
+
+  \noindent\textbf{Pointwise equivalence}
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{(\roman{enumi})}
+    \item Formulations \eqref{eq:inverse-continuous-fourier} and
+      \eqref{eq:inverse-continuous-heat} are equivalent in
+      $C_c^\infty(\mathbb{R}^d)$.
+    \item Formulations \eqref{eq:inverse-continuous-heat} and
+      \eqref{eq:inverse-continuous-kernel} are equivalent in
+      $L^1(\mathbb{R}^d)\cap L^\infty(\mathbb{R}^d)$.
+  \end{enumerate}
+  For $\phi\in C_c^\infty(\mathbb{R}^d)$ we have
+  $(-\Delta)^s\bigl[(-\Delta)^{-s}\phi\bigr]=\phi$ pointwise.
+\end{theorem}
+
+See Appendix~\ref{app:inverse-continuous} for the proof.
+
+\section{Inverse powers of the discrete Laplacian}
+\label{sec:inverse-discrete}
+
+We use the grid $h\mathbb{Z}^d$, the symbol $\lambda_h$, and the
+transform $\mathcal{F}_h$ of the positive power. We assume
+$0<s<1$ and $2s<d$. The unit-grid heat kernel remains
+$G_k(t)$ \cite[Section~4]{CiaurriMultidimensional}.
+
+\paragraph{Semidiscrete Fourier definition.}
+For $\Phi\in\ell^1(h\mathbb{Z}^d)$, define
+\begin{equation}
+  \label{eq:inverse-discrete-fourier}
+  (-\Delta_h)^{-s}[\Phi]_n
+  =\frac{1}{(2\pi)^d}\int_{Q_h}e^{ihn\cdot\xi}
+     \lambda_h(\xi)^{-s}\mathcal{F}_h(\Phi)(\xi)\,d\xi .
+\end{equation}
+As an operator on $\ell^2(h\mathbb{Z}^d)$ the multiplier has domain
+$\{\Phi\in\ell^2(h\mathbb{Z}^d):
+\lambda_h^{-s}\mathcal{F}_h(\Phi)\in L^2(Q_h)\}$. On the intersection
+of this domain with $\ell^1(h\mathbb{Z}^d)$ the two definitions agree.
+
+\paragraph{Heat semigroup definition.}
+The heat representation and its scaling are
+\begin{equation}
+  \label{eq:inverse-discrete-heat}
+  \begin{aligned}
+    (-\Delta_h)^{-s}[\Phi]_n
+    &=\frac{1}{\Gamma(s)}\int_0^\infty
+        e^{t\Delta_h}[\Phi]_n\,t^{s-1}\,dt\\
+    &=\frac{h^{2s}}{\Gamma(s)}\int_0^\infty
+        \biggl(\sum_{m\in\mathbb{Z}^d}G_{n-m}(\tau)\Phi_m\biggr)
+        \tau^{s-1}\,d\tau .
+  \end{aligned}
+\end{equation}
+
+\paragraph{Pointwise formula.}
+The inverse weights include the origin and the mesh factor
+\begin{equation}
+  \label{eq:inverse-discrete-convolution}
+  (-\Delta_h)^{-s}[\Phi]_n=\sum_{m\in\mathbb{Z}^d}
+    \omega_{n-m}^{(-s)}(h)\Phi_m,
+  \qquad
+  \omega_k^{(-s)}(h)=\frac{h^{2s}}{\Gamma(s)}
+    \int_0^\infty G_k(t)\,t^{s-1}\,dt .
+\end{equation}
+The weights are positive and symmetric, with
+$\omega_k^{(-s)}(h)=h^{2s}\omega_k^{(-s)}(1)$ and
+$\sum_{k\in\mathbb{Z}^d}\omega_k^{(-s)}(h)=+\infty$.
+
+\begin{theorem}[Equivalence on the grid]
+  \label{thm:inverse-discrete-equivalence}
+  Let $0<s<1$ and $2s<d$. For $\Phi\in\ell^1(h\mathbb{Z}^d)$ the
+  Fourier integral \eqref{eq:inverse-discrete-fourier}, the heat integrals
+  \eqref{eq:inverse-discrete-heat}, and the sum
+  \eqref{eq:inverse-discrete-convolution} converge absolutely and
+  agree at every node. They define a bounded grid function, and
+  applying $(-\Delta_h)^s$ to it gives $\Phi$.
+\end{theorem}
+
+See Appendix~\ref{app:inverse-discrete} for the proof.
+
+\subsection{Modified Bessel functions and explicit weights}
+
+Using \eqref{eq:discrete-heat-bessel}, the weights are
+\[
+  \omega_k^{(-s)}(h)=\frac{h^{2s}}{\Gamma(s)}
+     \int_0^\infty e^{-2dt}\prod_{j=1}^d I_{|k_j|}(2t)\,t^{s-1}\,dt ,
+  \qquad k\in\mathbb{Z}^d.
+\]
+
+\begin{remark}[Series for the inverse weights]
+  \label{rem:inverse-discrete-series}
+  Expanding the Bessel functions gives the absolutely convergent series
+  \[
+    \omega_k^{(-s)}(h)
+    =\frac{h^{2s}(2d)^{-s}}{\Gamma(s)}
+      \sum_{r\in\mathbb{N}_0^d}
+      \frac{\Gamma(|k|_1+2|r|_1+s)}
+      {(2d)^{|k|_1+2|r|_1}\prod_{j=1}^d r_j!\,(|k_j|+r_j)!}.
+  \]
+\end{remark}
+
+\subsection{Two-sided bounds for the weights}
+
+\begin{theorem}[Decay of the inverse weights]
+  \label{thm:inverse-weight-bounds}
+  Let $0<s<1$ and $2s<d$. There are constants $A_{d,s},B_{d,s}>0$
+  such that for every $h>0$ and $k\in\mathbb{Z}^d$,
+  \[
+    A_{d,s}\frac{h^{2s}}{\max\{1,|k|\}^{d-2s}}
+    \leq \omega_k^{(-s)}(h)
+    \leq B_{d,s}\frac{h^{2s}}{\max\{1,|k|\}^{d-2s}} .
+  \]
+\end{theorem}
+
+\begin{remark}
+  The common factor is
+  \[
+    \frac{h^{2s}}{\max\{1,|k|\}^{d-2s}}
+    =\frac{h^d}{\max\{h,|hk|\}^{d-2s}}.
+  \]
+  The upper bound also gives absolute convergence of the heat and
+  convolution formulas at every node if
+  $\sum_{m\in\mathbb{Z}^d}(1+|m|)^{2s-d}|\Phi_m|<\infty$.
+\end{remark}
+
+See Appendix~\ref{app:inverse-discrete} for explicit constants and
+the proofs of the series and bounds.
+
+\subsection{The one-dimensional case}
+
+For $0<s<\tfrac12$ and $k\in\mathbb{Z}$, the Gamma quotient
+\cite[Section~4]{CiaurriEtAl2015} and its hypergeometric form are
+\begin{equation}
+  \label{eq:inverse-one-dimensional-weights}
+  \begin{aligned}
+    \omega_k^{(-s)}(h)
+    &=h^{2s}\,
+      \frac{\Gamma(\tfrac12-s)}{4^s\sqrt{\pi}\Gamma(s)}\,
+      \frac{\Gamma(|k|+s)}{\Gamma(|k|+1-s)}\\
+    &=h^{2s}\,2^{-s}\,
+      {}_2F_1\bigl(\tfrac{s}{2},\tfrac{1+s}{2};1;1\bigr)\,
+      {}_2F_1\bigl(-|k|,1-2s;1-s;1\bigr).
+  \end{aligned}
+\end{equation}
+The first hypergeometric factor depends only on $s$. The second
+terminates, and its positive Chu--Vandermonde product avoids
+cancellation. Forming the two large Gamma values in the first line
+separately can overflow. For sequential computation, use
+\begin{equation}
+  \label{eq:inverse-one-dimensional-recurrence}
+  \omega_0^{(-s)}(h)=h^{2s}
+    \frac{\Gamma(\tfrac12-s)}{4^s\sqrt{\pi}\Gamma(1-s)},
+  \qquad
+  \omega_{k+1}^{(-s)}(h)=\frac{k+s}{k+1-s}\,\omega_k^{(-s)}(h),
+  \qquad k\geq0 .
+\end{equation}
+Negative indices follow by symmetry.
+
+\begin{remark}[Sensitivity of the one-dimensional recurrence]
+  \label{rem:inverse-one-dimensional-sensitivity}
+  An error $e_0$ in the initial weight propagates in exact arithmetic
+  as $e_k=(\omega_k^{(-s)}(h)/\omega_0^{(-s)}(h))e_0$. The relative
+  error is preserved and the absolute error decreases. With unit
+  roundoff $u$, the steps add a relative error of order $ku$ when
+  $ku\ll1$ and the intermediate values are in the normal range.
+
+  At fixed $k,h$, the weights have a simple pole as $s\uparrow\tfrac12$.
+  A perturbation $\Delta s$ with $|\Delta s|\ll\tfrac12-s$ has a
+  leading relative effect of size $|\Delta s|/(\tfrac12-s)$.
+  Near $s=0$ the weights with $k\ne0$ vanish linearly, giving a
+  leading relative effect of size $|\Delta s|/s$ for $|\Delta s|\ll s$.
+\end{remark}
+
+See Appendix~\ref{app:inverse-discrete} for the proofs.
+
+\subsection{The two-dimensional case}
+
+For $0<s<1$ and $(m,n)\in\mathbb{Z}^2$, the general weight has the
+hypergeometric formulas
+\[
+  \begin{aligned}
+    \omega_{(m,n)}^{(-s)}(h)
+    &=h^{2s}\,\frac{4^{-s-|m|-|n|}\Gamma(|m|+|n|+s)}
+                      {\Gamma(s)\,|m|!\,|n|!}\,
+      {}_4F_3\!\left(
+        \begin{matrix}
+          \tfrac{|m|+|n|+s}{2},\ \tfrac{|m|+|n|+1+s}{2},\
+          \tfrac{|m|+|n|+1}{2},\ \tfrac{|m|+|n|+2}{2}\\[2pt]
+          |m|+|n|+1,\ |m|+1,\ |n|+1
+        \end{matrix}
+        ;1
+      \right)\\
+    &=h^{2s}\,4^{-s-|m|-|n|}\,
+      {}_2F_1\bigl(-|m|-|n|,1-s;1;1\bigr)\,
+      {}_2F_1\bigl(-|m|,-|n|;1;1\bigr)\\
+    &\qquad{}\times {}_4F_3\!\left(
+        \begin{matrix}
+          \tfrac{|m|+|n|+s}{2},\ \tfrac{|m|+|n|+1+s}{2},\
+          \tfrac{|m|+|n|+1}{2},\ \tfrac{|m|+|n|+2}{2}\\[2pt]
+          |m|+|n|+1,\ |m|+1,\ |n|+1
+        \end{matrix}
+        ;1
+      \right).
+  \end{aligned}
+\]
+The \({}_4F_3\) converges absolutely at $1$ since the excess of the
+lower parameters over the upper ones is $1-s$.
+Both Gauss series terminate. For large indices use the positive
+Chu--Vandermonde evaluation of the first one to avoid cancellation.
+The prefactor at $h=1$, which is the first term $a_0^{(m,n)}$ of
+the series, can also be computed for $m,n\geq0$ by
+\[
+  a_0^{(0,0)}=4^{-s},\qquad
+  a_0^{(m+1,n)}=\frac{m+n+s}{4(m+1)}a_0^{(m,n)},\qquad
+  a_0^{(m,n+1)}=\frac{m+n+s}{4(n+1)}a_0^{(m,n)}.
+\]
+
+\subsubsection{Recurrence for the weights}
+
+On the unit grid, reflections and interchange of coordinates reduce
+the computation to $m\geq n\geq0$. The three starting weights are
+at $(0,0)$, $(1,0)$ and $(1,1)$. Grouping the Bessel series
+by the sum of its two indices gives
+\[
+  \begin{aligned}
+    \omega_{(0,0)}^{(-s)}(1)
+    &=\frac{4^{-s}}{\Gamma(s)}\sum_{r=0}^\infty
+      \frac{\Gamma(2r+s)(2r)!}{16^r(r!)^4},\\
+    \omega_{(1,0)}^{(-s)}(1)
+    &=\frac{4^{-s-1}}{\Gamma(s)}\sum_{r=0}^\infty
+      \frac{\Gamma(2r+1+s)(2r+1)!}{16^r(r!)^2((r+1)!)^2},\\
+    \omega_{(1,1)}^{(-s)}(1)
+    &=\frac{4^{-s-2}}{\Gamma(s)}\sum_{r=0}^\infty
+      \frac{\Gamma(2r+2+s)(2r+2)!}{16^r r!(r+2)!((r+1)!)^2}.
+  \end{aligned}
+\]
+
+\paragraph{Joint evaluation of the starting weights.}
+If $a_r$ is the $r$th term for $(0,0)$ including its prefactor, then
+\[
+  a_0=4^{-s},\qquad
+  a_{r+1}=\frac{(2r+s)(2r+s+1)(2r+1)}{8(r+1)^3}\,a_r,\qquad r\geq0.
+\]
+All three sums use the same sequence through
+\[
+  \begin{pmatrix}
+    \omega_{(0,0)}^{(-s)}(1)\\
+    \omega_{(1,0)}^{(-s)}(1)\\
+    \omega_{(1,1)}^{(-s)}(1)
+  \end{pmatrix}
+  =\sum_{r=0}^\infty a_r
+  \begin{pmatrix}
+    1\\[2pt]
+    \dfrac{(2r+s)(2r+1)}{4(r+1)^2}\\[6pt]
+    \dfrac{(2r+s)(2r+1)}{4(r+1)^2}\dfrac{2r+s+1}{2(r+2)}
+  \end{pmatrix}.
+\]
+This computes the starting weights in one pass with positive terms,
+a common cutoff, and Gamma and factorial factors already canceled.
+
+\paragraph{Hypergeometric formulas for the starting weights.}
+The same weights are
+\[
+  \begin{aligned}
+    \omega_{(0,0)}^{(-s)}(1)
+    &=4^{-s}\,{}_3F_2\bigl(\tfrac{s}{2},\tfrac{1+s}{2},\tfrac12;1,1;1\bigr),\\
+    \omega_{(1,0)}^{(-s)}(1)
+    &=s\,4^{-s-1}\,{}_3F_2\bigl(\tfrac{1+s}{2},\tfrac{2+s}{2},\tfrac32;2,2;1\bigr),\\
+    \omega_{(1,1)}^{(-s)}(1)
+    &=s(s+1)\,4^{-s-2}\,
+      {}_3F_2\bigl(\tfrac{2+s}{2},\tfrac{3+s}{2},\tfrac32;2,3;1\bigr).
+  \end{aligned}
+\]
+Two evaluations suffice. After computing the last two weights, recover
+the origin by the positive combination
+\begin{equation}
+  \label{eq:inverse-two-dimensional-two-seeds}
+  \omega_{(0,0)}^{(-s)}(1)=
+  \frac{2(1-s)\omega_{(1,0)}^{(-s)}(1)+(2-s)\omega_{(1,1)}^{(-s)}(1)}{s}.
+\end{equation}
+
+\paragraph{Recurrence calculation by diagonals.}
+For $m\geq1$ and $n\geq0$,
+\begin{equation}
+  \label{eq:inverse-two-dimensional-recurrence}
+  \omega_{(m+1,n)}^{(-s)}(1)=
+  \frac{4m\,\omega_{(m,n)}^{(-s)}(1)+(n+1-s-m)\,\omega_{(m-1,n)}^{(-s)}(1)
+        -2m\,\omega_{(m,n-1)}^{(-s)}(1)}{m+n+1-s}.
+\end{equation}
+Here $\omega_{(m,-1)}^{(-s)}(1)=\omega_{(m,1)}^{(-s)}(1)$.
+At $(m,n)=(1,0)$ this gives $\omega_{(2,0)}^{(-s)}(1)$ from the
+three starting weights. On every subsequent diagonal
+$m+n=\ell$, compute the weights with $n\geq1$ first using the
+two preceding diagonals. The axial weight at $(\ell,0)$ also needs
+$(\ell-1,1)$, so it is computed last
+(Figure~\ref{fig:inverse-two-dimensional-propagation}).
+Multiply by $h^{2s}$ to obtain the weights at spacing $h$.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    x=1.58cm,y=7.2mm,
+    weight/.style={font=\small,minimum width=11.5mm,minimum height=4.6mm,
+      inner sep=1pt,outer sep=0pt},
+    dependency/.style={-{Stealth[length=1.35mm,width=1.15mm]},
+      line width=.5pt,shorten >=.4mm,shorten <=.3mm},
+    axial/.style={dependency,dash pattern=on 1.65pt off 1.15pt}
+  ]
+    \node[font=\small] at (0,0) {$\ell=m+n$};
+    \node[font=\small] at (3.1,0) {Interior};
+    \node[font=\small] at (5,0) {Axis};
+    \foreach \level in {0,...,4} {
+      \node[font=\small] at (0,{-1-\level}) {$\level$};
+      \pgfmathtruncatemacro{\last}{floor(\level/2)}
+      \foreach \n in {0,...,\last} {
+        \pgfmathtruncatemacro{\m}{\level-\n}
+        \node[weight] (inverse-\m-\n) at ({5-\n},{-1-\level}) {$(\m,\n)$};
+      }
+    }
+    \foreach \m/\n in {0/0,1/0,1/1} {
+      \draw[rounded corners=1pt,line width=.4pt]
+        (inverse-\m-\n.north west) rectangle (inverse-\m-\n.south east);
+    }
+    \draw[dependency] (inverse-2-1.south) -- (inverse-3-1.north);
+    \draw[dependency] (inverse-1-1.west) -- (3.53,-3) -- (3.53,-4.52)
+      -| ([xshift=-3mm]inverse-3-1.north);
+    \draw[dependency] (inverse-2-0.west) -- (4.54,-3) -- (4.54,-4.52)
+      -| ([xshift=3mm]inverse-3-1.north);
+    \draw[axial] (inverse-3-0.south) -- (inverse-4-0.north);
+    \draw[axial] (inverse-2-0.east) -- (5.49,-3) -- (5.49,-4.53)
+      -| ([xshift=3mm]inverse-4-0.north);
+    \draw[axial] (inverse-3-1.east) -- (inverse-4-0.west);
+  \end{tikzpicture}
+  \caption{Inverse weights on the first five diagonals. Boxes mark the
+  starting weights. Solid arrows give the inputs for $(3,1)$ and
+  dashed arrows give the inputs for $(4,0)$ on the same diagonal.}
+  \label{fig:inverse-two-dimensional-propagation}
+\end{figure}
+
+\subsubsection{Truncation and sensitivity}
+
+\paragraph{Truncation of the starting series.}
+Let $\varepsilon_{i,j}$ be the tail beyond $r=R$ in the series for
+the starting weight at $(i,j)$. The first omitted term $a_{R+1}$
+in the origin series gives
+\begin{equation}
+  \label{eq:inverse-two-dimensional-seed-error}
+  0\leq\varepsilon_{1,1}\leq\varepsilon_{1,0}\leq\varepsilon_{0,0}
+  \leq B_R:=\frac{R+3-s}{1-s}\,a_{R+1}.
+\end{equation}
+For fixed $s$, $B_R=O(R^{s-1})$ as $R\to\infty$.
+
+\paragraph{Propagation of the starting errors.}
+Let $L_k^{(i,j)}$ be the value at $k$ obtained from
+\eqref{eq:inverse-two-dimensional-recurrence} with starting value one
+at $(i,j)$ and zero at the other two starting indices.
+The error $E_k$ in exact arithmetic is
+$L_k^{(0,0)}\varepsilon_{0,0}+L_k^{(1,0)}\varepsilon_{1,0}
++L_k^{(1,1)}\varepsilon_{1,1}$. The coefficients sum to one.
+Using a common cutoff yields the sharper bound
+\begin{equation}
+  \label{eq:inverse-two-dimensional-propagation-error}
+  |E_k|\leq B_R\left[
+    1+\frac{3-s}{2}\left(
+      \frac{|L_k^{(0,0)}|}{R+2}+\frac{|L_k^{(1,1)}|}{R+3}
+    \right)\right].
+\end{equation}
+For $s=\tfrac12$ and $R=1000$, $B_R\simeq4.02\times10^{-3}$. The
+bounds at $(10,0)$ and $(25,0)$ are about $2.64$ and $3.13\times10^{11}$.
+Binary64 evaluation with those truncated series gives absolute errors
+about $0.689$ and $8.16\times10^{10}$, respectively.
+
+\paragraph{Sensitivity of the hypergeometric initialization.}
+When \eqref{eq:inverse-two-dimensional-two-seeds} is used in exact
+arithmetic, the two signed errors $\delta_{1,0}$ and $\delta_{1,1}$
+propagate as
+\[
+  \begin{aligned}
+    \delta_k
+    &=\left(L_k^{(1,0)}+\frac{2(1-s)}{s}L_k^{(0,0)}\right)\delta_{1,0}\\
+    &\quad+\left(L_k^{(1,1)}+\frac{2-s}{s}L_k^{(0,0)}\right)\delta_{1,1}.
+  \end{aligned}
+\]
+Rounding the recovered origin weight adds an error with coefficient
+$L_k^{(0,0)}$. At $s=\tfrac12$ and $k=(25,0)$ the two effective
+coefficients are approximately $4.89\times10^{16}$ and
+$-7.62\times10^{16}$. The positive combination in the initialization
+avoids cancellation there, while the recurrence still amplifies
+small errors. Evaluating a weight directly by its positive series or
+hypergeometric formula avoids this propagation.
+
+\begin{remark}[Sensitivity in double precision]
+  \label{rem:inverse-two-dimensional-binary64}
+  For $s=\tfrac12$, start from high-precision Fourier quadrature
+  rounded to binary64. Increasing $\omega_{(1,0)}^{(-s)}(1)$ to
+  its next representable value adds $2^{-55}\simeq2.78\times10^{-17}$.
+  The binary64 recurrence gives about $-0.749$ and $1.14$ at $(25,0)$
+  in the two runs, compared with the reference weight $0.00636748$.
+\end{remark}
+
+See Appendix~\ref{app:inverse-discrete} for the derivations, error
+bounds and numerical details.
+
+\section{Consistency of the inverse powers}
+\label{sec:inverse-consistency}
+
+We compare the heat semigroups at the grid nodes for data supported
+in a fixed cube. The proof uses multilinear interpolation to compare
+the discrete heat kernel with the continuous one.
+
+\begin{theorem}[Consistency of the inverse powers]
+  \label{thm:inverse-consistency}
+  Let $0<s<1$, $2s<d$, $\beta>0$ and $R>0$. If
+  $\phi\in C_b^\beta(\mathbb{R}^d)$ is supported in $[-R,R]^d$ and
+  $\Phi_n=\phi(hn)$, then for $0<h\leq1$,
+  \begin{equation}
+    \label{eq:inverse-consistency}
+    \sup_{n\in\mathbb{Z}^d}
+    \bigl|(-\Delta_h)^{-s}[\Phi]_n-(-\Delta)^{-s}\phi(hn)\bigr|
+    \leq C_{d,s,\beta,R}\,h^{\min\{\beta,2\}}\,
+      \|\phi\|_{C_b^\beta(\mathbb{R}^d)}.
+  \end{equation}
+  In particular the estimate is quadratic at the threshold
+  $\beta=2$.
+\end{theorem}
+
+\begin{remark}[Sharpness and point sampling]
+  \label{rem:inverse-consistency-sharpness}
+  For $0<\beta<2$ choose a nonzero, nonnegative
+  $\chi\in C_c^\infty((-R,R)^d)$. The family
+  \[
+    \phi_h(x)=h^\beta\chi(x)\cos(2\pi x_1/h)
+  \]
+  is bounded in $C_b^\beta(\mathbb{R}^d)$. At the grid nodes it
+  has the same samples as $h^\beta\chi$. The inverse-power error
+  at the origin, divided by $h^\beta$, tends to the positive
+  value $(-\Delta)^{-s}\chi(0)$ when taken in the order discrete
+  minus continuous. This shows sharpness also at the regularity
+  $\beta=2-2s$ suggested by the small-frequency multiplier expansion.
+
+  The order $h^2$ is sharp even for a fixed smooth function.
+  For example, take $\phi=\chi*\chi(-\cdot)$ with $\chi$ supported in
+  $(-R/2,R/2)^d$. The error at the origin is bounded below by $c h^2$
+  for sufficiently small $h$.
+\end{remark}
+
+See Appendix~\ref{app:inverse-consistency} for the proofs.
+
+\section{The fractional gradient}
+\label{sec:gradient-continuous}
+
+Let $d\geq1$ and $0<s<1$. We define $\mathcal D_s$ directly as a
+multiplier of order $1-2s$. For $2s<d$ it agrees with the composition
+$\nabla(-\Delta)^{-s}$ on the data below. For $0<2s<1$ this is the
+Riesz fractional gradient of order $1-2s$ in the notation of
+\cite[Definition~1.1]{ShiehSpector2015}.
+
+\paragraph{Fourier definition.}
+For $\phi\in C_c^\infty(\mathbb{R}^d)$, the multiplier is
+\begin{equation}
+  \label{eq:gradient-continuous-fourier}
+  \mathcal D_s\phi(x)
+  =\mathcal{F}^{-1}\bigl(i(\cdot)|\cdot|^{-2s}\mathcal{F}(\phi)\bigr)(x).
+\end{equation}
+
+\paragraph{Heat semigroup definition.}
+Apply the gradient to the heat evolution before integration
+\begin{equation}
+  \label{eq:gradient-continuous-heat}
+  \mathcal D_s\phi(x)=\frac{1}{\Gamma(s)}
+     \int_0^\infty \nabla e^{t\Delta}[\phi](x)\,t^{s-1}\,dt .
+\end{equation}
+
+\paragraph{Integral definition.}
+Integrating the differentiated heat kernel gives the odd kernel
+$\mathbf K_s$. For $2s<d$ it is the gradient of $R_{d,s}$ in
+\eqref{eq:inverse-continuous-kernel}. The pointwise formula is
+\begin{equation}
+  \label{eq:gradient-continuous-integral}
+  \mathcal D_s\phi(x)
+  =\operatorname{p.v.}\!\int_{\mathbb{R}^d}\mathbf K_s(x-y)\phi(y)\,dy,
+  \qquad
+  \mathbf K_s(z)
+  =-\frac{2\Gamma(d/2+1-s)}{4^s\pi^{d/2}\Gamma(s)}
+     \frac{z}{|z|^{d+2-2s}} .
+\end{equation}
+
+\begin{theorem}[Equivalence of the three formulations]
+  \label{thm:gradient-continuous}
+  Let $d\geq1$ and $0<s<1$.
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{(\alph{enumi})}
+    \item \textbf{Fourier.} For $\phi\in C_c^\infty(\mathbb{R}^d)$,
+      \eqref{eq:gradient-continuous-fourier} converges absolutely and
+      defines a bounded continuous vector field.
+    \item \textbf{Heat semigroup.} If
+      $\phi\in L^1(\mathbb{R}^d)\cap C_b^\beta(\mathbb{R}^d)$ with
+      $0<\beta\leq1$ and $\beta>1-2s$, then
+      \eqref{eq:gradient-continuous-heat} converges absolutely and
+      defines a bounded continuous vector field. For $2s>1$ the
+      same holds on
+      $L^1(\mathbb{R}^d)\cap L^\infty(\mathbb{R}^d)$.
+      If $2s<d$ the value is the classical gradient of
+      $(-\Delta)^{-s}\phi$.
+    \item \textbf{Integral.} For the data in (b),
+      \eqref{eq:gradient-continuous-integral} is a bounded continuous
+      vector field. The oddness of $\mathbf K_s$ gives the
+      absolutely convergent representation
+      \[
+        \frac12\int_{\mathbb{R}^d}
+           \mathbf K_s(z)\bigl(\phi(x-z)-\phi(x+z)\bigr)\,dz .
+      \]
+      For $2s>1$ the original integral is also absolutely convergent.
+  \end{enumerate}
+
+  \noindent\textbf{Pointwise equivalence}
+  \begin{enumerate}
+    \renewcommand{\labelenumi}{(\roman{enumi})}
+    \item Formulations \eqref{eq:gradient-continuous-fourier} and
+      \eqref{eq:gradient-continuous-heat} are equivalent in
+      $C_c^\infty(\mathbb{R}^d)$.
+    \item Formulations \eqref{eq:gradient-continuous-heat} and
+      \eqref{eq:gradient-continuous-integral} are equivalent for the
+      data in (b).
+  \end{enumerate}
+\end{theorem}
+
+See Appendix~\ref{app:gradient-continuous} for the proof.
+
+\section{The discrete fractional gradients}
+\label{sec:gradient-discrete}
+
+Let $d\geq1$ and $0<s<1$. On $h\mathbb{Z}^d$ use the forward and
+backward differences \cite[Section~1]{CiaurriMultidimensional}
+\[
+  d_{h,j}^+[\Phi]_n=\frac{\Phi_{n+e_j}-\Phi_n}{h},
+  \qquad
+  d_{h,j}^-[\Phi]_n=\frac{\Phi_n-\Phi_{n-e_j}}{h},
+  \qquad
+  \nabla_h^\pm=(d_{h,j}^\pm)_{j=1}^d .
+\]
+We define the fractional gradients $\mathcal D_{h,s}^\pm$ directly
+using these differences.
+
+\paragraph{Semidiscrete Fourier definition.}
+The symbols of the differences are
+$q_{h,j}^\pm(\xi)=\pm(e^{\pm ih\xi_j}-1)/h$.
+With $q_h^\pm=(q_{h,j}^\pm)_{j=1}^d$, set
+\begin{equation}
+  \label{eq:gradient-discrete-fourier}
+  \mathcal D_{h,s}^\pm[\Phi]_n
+  =\frac{1}{(2\pi)^d}\int_{Q_h}e^{ihn\cdot\xi}
+     q_h^\pm(\xi)\lambda_h(\xi)^{-s}\mathcal{F}_h(\Phi)(\xi)\,d\xi .
+\end{equation}
+The multiplier is bounded on $\ell^2(h\mathbb{Z}^d)$ for $2s\leq1$.
+For $2s>1$ its domain consists of $\Phi\in\ell^2(h\mathbb{Z}^d)$
+with $q_h^\pm\lambda_h^{-s}\mathcal{F}_h(\Phi)$ in $L^2(Q_h)$
+componentwise.
+
+\paragraph{Heat semigroup definition.}
+Apply the difference to the heat evolution and use the unit-grid
+kernel $G_k(t)$
+\begin{equation}
+  \label{eq:gradient-discrete-heat}
+  \begin{aligned}
+    \mathcal D_{h,s}^\pm[\Phi]_n
+    &=\frac{1}{\Gamma(s)}\int_0^\infty
+       \nabla_h^\pm\bigl[e^{t\Delta_h}[\Phi]\bigr]_n\,t^{s-1}\,dt\\
+    &=\frac{h^{2s-1}}{\Gamma(s)}\int_0^\infty
+       \biggl(\sum_{m\in\mathbb{Z}^d}\nabla_1^\pm[G(t)]_{n-m}\Phi_m\biggr)
+       t^{s-1}\,dt .
+  \end{aligned}
+\end{equation}
+
+\paragraph{Pointwise formula.}
+Write $\mathbf K_k^\pm(h)=(K_{j,k}^\pm(h))_{j=1}^d$. Then
+\begin{equation}
+  \label{eq:gradient-discrete-sum}
+  \begin{aligned}
+    \mathcal D_{h,s}^\pm[\Phi]_n
+    &=\sum_{m\in\mathbb{Z}^d}\mathbf K_{n-m}^\pm(h)\Phi_m,\\
+    K_{j,k}^\pm(h)
+    &=\frac{h^{2s-1}}{\Gamma(s)}\int_0^\infty d_{1,j}^\pm[G(t)]_k\,
+          t^{s-1}\,dt .
+  \end{aligned}
+\end{equation}
+In particular $K_{j,k}^-(h)=K_{j,k-e_j}^+(h)$, and the scale
+factor for both kernels is $h^{2s-1}$.
+
+\begin{theorem}[Equivalence on the grid]
+  \label{thm:gradient-discrete}
+  Let $d\geq1$ and $0<s<1$. For $\Phi\in\ell^1(h\mathbb{Z}^d)$,
+  \eqref{eq:gradient-discrete-fourier}, \eqref{eq:gradient-discrete-heat}
+  and \eqref{eq:gradient-discrete-sum} converge absolutely and
+  give the same bounded vector field at every node.
+  If $2s<d$, they equal $\nabla_h^\pm[(-\Delta_h)^{-s}[\Phi]]$.
+  In that range $K_{j,k}^\pm(h)=d_{h,j}^\pm[\omega^{(-s)}(h)]_k$.
+\end{theorem}
+
+See Appendix~\ref{app:gradient-discrete} for the proof.
+
+\subsection{Modified Bessel functions and explicit weights}
+
+For $m\in\mathbb{N}_0^d$ put $A_{j,m}(h)=-K^+_{j,m}(h)$.
+Even reflection in the other coordinates and the identity
+$K^+_{j,k}(h)=-K^+_{j,k-(2k_j+1)e_j}(h)$ give all the
+forward weights. The backward weights follow by the shift
+in \eqref{eq:gradient-discrete-sum}. From \eqref{eq:discrete-heat-bessel},
+\begin{equation}
+  \label{eq:gradient-one-sided-bessel}
+  A_{j,m}(h)=\frac{h^{2s-1}}{\Gamma(s)}\int_0^\infty e^{-2dt}
+    \bigl(I_{m_j}(2t)-I_{m_j+1}(2t)\bigr)
+    \prod_{i\ne j} I_{m_i}(2t)\,t^{s-1}\,dt .
+\end{equation}
+The difference of the Bessel functions is positive for $t>0$.
+The kernel is therefore odd in the $j$th coordinate about
+$-\tfrac12$ for the forward weights and about $+\tfrac12$
+for the backward weights.
+
+\begin{remark}[Positive series for the unilateral weights]
+  \label{rem:gradient-series}
+  With $(a)_r$ the rising factorial, the weights have the
+  absolutely convergent expansion
+  \begin{equation}
+    \label{eq:gradient-positive-series}
+    A_{j,m}(h)=h^{2s-1}c_m
+    \sum_{r\in\mathbb{N}_0^d}
+      \frac{(|m|_1+s)_{|r|_1}}{d^{|r|_1}}
+      \prod_{i=1}^d
+      \frac{(m_i+\tfrac12)_{r_i}}{(2m_i+1+\delta_{ij})_{r_i}\,r_i!},
+    \qquad
+    c_m=\frac{(s)_{|m|_1}}{(4d)^{|m|_1+s}\prod_i m_i!}.
+  \end{equation}
+  The prefactor starts at $c_0=(4d)^{-s}$ and satisfies
+  $c_{m+e_i}/c_m=(|m|_1+s)/(4d(m_i+1))$. The ratio of the terms
+  at $r+e_i$ and $r$ is
+  \[
+    \frac{(|m|_1+s+|r|_1)(m_i+\tfrac12+r_i)}
+         {d(2m_i+1+\delta_{ij}+r_i)(r_i+1)} .
+  \]
+  These updates avoid evaluating large Gamma values and factorials.
+  For fixed $j,m,d,s,h$, the error from keeping $|r|_1\leq R$
+  is $O(R^{s-d/2-1})$ as $R\to\infty$.
+\end{remark}
+
+\paragraph{Relation to the positive powers.}
+The average of the two kernels is given by the Bessel recurrence.
+For $k\ne0$,
+\begin{equation}
+  \label{eq:gradient-weights-positive}
+  \frac{K_{j,k}^+(h)+K_{j,k}^-(h)}{2}=-k_jP_k(h),
+  \qquad
+  P_k(h)=\frac{h}{2(1-s)}\omega_k^{(1-s)}(h),
+\end{equation}
+and the average at $k=0$ is zero. Here $\omega_k^{(1-s)}(h)$
+is the weight \eqref{eq:discrete-weights-bessel} at that exponent.
+The formulas in the section on the positive powers therefore
+also compute these averages.
+
+\subsection{Two-sided bounds for the weights}
+
+\begin{theorem}[Decay of the unilateral weights]
+  \label{thm:gradient-weight-bounds}
+  Write $r_{j,k}^{\pm}=k\pm e_j/2$ for the shifted kernel index.
+  For each sign and every $k\in\mathbb{Z}^d$,
+  \[
+    \frac{a_{d,1-s}}{2^{d+3-2s}(1-s)}
+       \frac{h^{2s-1}|(r_{j,k}^{\pm})_j|}{|r_{j,k}^{\pm}|^{d+2-2s}}
+    \leq |K_{j,k}^\pm(h)|
+    \leq \frac{2b_{d,1-s}}{1-s}
+       \frac{h^{2s-1}|(r_{j,k}^{\pm})_j|}{|r_{j,k}^{\pm}|^{d+2-2s}},
+  \]
+  with $a_{d,1-s}$ and $b_{d,1-s}$ as in
+  Appendix~\ref{app:discrete-weight-bounds}.
+\end{theorem}
+
+The common factor equals $h^d |(h r_{j,k}^\pm)_j|/
+|h r_{j,k}^\pm|^{d+2-2s}$. The sum of the absolute values of
+each component is finite exactly when $2s<1$, in which case
+the signed sum is zero and the convolution acts on
+$\ell^\infty(h\mathbb{Z}^d)$. More generally, the heat and
+convolution formulas converge absolutely at every node if
+$\sum_m(1+|m|)^{-d-1+2s}|\Phi_m|<\infty$.
+See Appendix~\ref{app:gradient-discrete} for the proofs.
+
+\subsection{The one-dimensional case}
+
+Write $A_m=A_{1,m}$ for $m\geq0$. For all $0<s<1$,
+\begin{equation}
+  \label{eq:gradient-one-dimensional-weights}
+  \begin{aligned}
+    A_m(h)
+    &= h^{2s-1}
+      \frac{2\Gamma(\tfrac32-s)}{4^s\sqrt{\pi}\Gamma(s)}
+      \frac{\Gamma(m+s)}{\Gamma(m+2-s)}\\
+    &= h^{2s-1}(2-s)2^{-s-1}
+      {}_2F_1\bigl(\tfrac{s}{2},\tfrac{1+s}{2};2;1\bigr)\,
+      {}_2F_1(-m,2-2s;2-s;1).
+  \end{aligned}
+\end{equation}
+The second Gauss series is the positive Chu--Vandermonde
+product $(s)_m/(2-s)_m$. For sequential computation use
+\begin{equation}
+  \label{eq:gradient-one-dimensional-recurrence}
+  A_0(h)=h^{2s-1}\frac{2\Gamma(\tfrac32-s)}{4^s\sqrt{\pi}\Gamma(2-s)},
+  \qquad
+  A_{m+1}(h)=\frac{m+s}{m+2-s}\,A_m(h),\qquad m\geq0 .
+\end{equation}
+In particular, $A_m(h)=1/(\pi(m+\tfrac12))$ when $s=\tfrac12$.
+For $2s<1$, the total absolute sum of either component
+kernel is $2\omega_0^{(-s)}(h)/h$, or
+\[
+  2h^{2s-1}\frac{\Gamma(\tfrac12-s)}
+                   {4^s\sqrt{\pi}\Gamma(1-s)}.
+\]
+This is also the absolute sum of each component in higher dimensions.
+
+\begin{remark}[Sensitivity of the one-dimensional recurrence]
+  The step ratios in \eqref{eq:gradient-one-dimensional-recurrence}
+  lie in $(0,1)$. An error $e_0$ propagates in exact arithmetic as
+  $e_m=A_m(h)e_0/A_0(h)$, so its relative size is preserved.
+  With unit roundoff $u$ and normally ranged intermediates,
+  the updates add relative error of order $mu$ for $mu\ll1$.
+  At fixed $m\geq1$ the weight vanishes linearly as $s\downarrow0$,
+  giving a leading relative effect $|\Delta s|/s$ when
+  $|\Delta s|\ll s$.
+\end{remark}
+
+See Appendix~\ref{app:gradient-discrete} for the derivation.
+
+\subsection{The two-dimensional case}
+
+The positive series \eqref{eq:gradient-positive-series} is the
+second Appell function $F_2$ in dimension two
+\cite[Eq.~16.13.2]{DLMFHypergeometric}. For $m\geq0$, $n\in\mathbb{Z}$
+the magnitude in the first direction is
+\[
+  A_{1,(m,|n|)}(h)
+  =h^{2s-1}\frac{(s)_{m+|n|}}{8^{m+|n|+s}\,m!\,|n|!}\,
+  F_2\left(m+|n|+s;\,m+\tfrac12,|n|+\tfrac12;\,
+    2m+2,2|n|+1;\,\tfrac12,\tfrac12\right).
+\]
+The representation at the boundary point $(\tfrac12,\tfrac12)$
+is the convergent positive series above. Interchange coordinates
+for the second direction.
+
+\subsubsection{Recurrence and sensitivity}
+
+The dimensional assumption $d=2$ gives $2s<d$ for all $0<s<1$.
+One can compute the inverse weights by
+\eqref{eq:inverse-two-dimensional-recurrence} on the diagonals
+of Figure~\ref{fig:inverse-two-dimensional-propagation}. Then each
+forward weight is
+\[
+  K^+_{j,k}(h)=h^{2s-1}
+    \bigl(\omega_{k+e_j}^{(-s)}(1)-\omega_k^{(-s)}(1)\bigr).
+\]
+The backward weight uses the preceding edge. This uses the same
+three starting weights as the inverse recurrence. The positive
+series in \eqref{eq:gradient-positive-series} instead evaluates
+one edge without subtracting two inverse weights.
+
+For a common cutoff $R$ in the starting series, let
+$\Delta L^{(a,b)}=L_{k+e_j}^{(a,b)}-L_k^{(a,b)}$, with the
+$L$ of \eqref{eq:inverse-two-dimensional-propagation-error}.
+The coefficients of the seed errors in $K^+_{j,k}$ are
+$h^{2s-1}\Delta L^{(a,b)}$. They sum to zero. By
+\eqref{eq:inverse-two-dimensional-seed-error}, the absolute
+error in exact arithmetic is bounded by
+\begin{equation}
+  \label{eq:gradient-two-dimensional-propagation}
+  h^{2s-1} B_R\,\frac{3-s}{2}
+    \left(\frac{|\Delta L^{(0,0)}|}{R+2}
+          +\frac{|\Delta L^{(1,1)}|}{R+3}\right).
+\end{equation}
+Using two hypergeometric evaluations in
+\eqref{eq:inverse-two-dimensional-two-seeds} replaces the two
+coefficients after division by $h^{2s-1}$ by
+\[
+  \Delta L^{(1,0)}+\frac{2(1-s)}{s}\Delta L^{(0,0)},
+  \qquad
+  \Delta L^{(1,1)}+\frac{2-s}{s}\Delta L^{(0,0)} .
+\]
+Rounding the recovered origin weight adds an error with coefficient
+$h^{2s-1}\Delta L^{(0,0)}$.
+
+\begin{remark}[Sensitivity in double precision]
+  \label{rem:gradient-binary64}
+  Use the two binary64 runs of the inverse recurrence in
+  Remark~\ref{rem:inverse-two-dimensional-binary64}, with
+  $s=\tfrac12$ and $h=1$. Subtraction to obtain the first forward
+  weight at $k=(24,0)$ gives about $-0.621$ and $0.934$,
+  compared with the Fourier reference $-2.65425\times10^{-4}$.
+  The change in the seed $\omega_{(1,0)}^{(-s)}(1)$ is one
+  binary64 unit in the last place.
+\end{remark}
+
+See Appendix~\ref{app:gradient-discrete} for the proofs.
+
+\section{Consistency of the fractional gradients}
+\label{sec:gradient-consistency}
+
+Both unilateral differences are compared with the continuous
+gradient at the grid nodes.
+
+\begin{theorem}[First-order consistency]
+  \label{thm:gradient-consistency}
+  Let $d\geq1$, $0<s<1$ and $R>0$. Suppose
+  $\phi\in C_b^2(\mathbb{R}^d)$ is supported in $[-R,R]^d$ and
+  $\Phi_n=\phi(hn)$. For $0<h\leq1$ and either sign,
+  \begin{equation}
+    \label{eq:gradient-consistency}
+    \sup_{n\in\mathbb{Z}^d}
+       |\mathcal D_{h,s}^\pm[\Phi]_n-\mathcal D_s\phi(hn)|
+    \leq C_{d,s,R}\,h\,\|\phi\|_{C_b^2(\mathbb{R}^d)} .
+  \end{equation}
+\end{theorem}
+
+\begin{remark}[Leading term at the nodes]
+  \label{rem:gradient-consistency-sharpness}
+  For $\phi\in C_c^\infty(\mathbb{R}^d)$ and each $j$, the
+  componentwise difference in \eqref{eq:gradient-consistency}
+  divided by $h$ equals
+  \[
+    \pm\frac12\partial_{x_j}(\mathcal D_s\phi)_j(hn)+o(1)
+  \]
+  uniformly in $n$ as $h\downarrow0$. A fixed smooth
+  compactly supported function attains the order $h$ in
+  \eqref{eq:gradient-consistency}.
+\end{remark}
+
+See Appendix~\ref{app:gradient-consistency} for the proofs.
+
+\section{Relations between powers and fractional gradients}
+\label{sec:operator-relations}
+
+Write $A=-\Delta$ on $\mathbb{R}^d$ or $A=-\Delta_h$ on the grid,
+and write $\mu(\xi)=|\xi|^2$ or $\mu(\xi)=\lambda_h(\xi)$, respectively.
+For the Hilbert-space compositions, $A^a$ denotes the multiplier
+$\mu^a$ with domain $D(A^a)$ in $L^2(\mathbb{R}^d)$ or
+$\ell^2(h\mathbb{Z}^d)$. Thus $f$ is in its domain exactly when
+$\mu^a$ times its Fourier transform is square integrable.
+The pointwise inverse in the preceding sections is used under $2s<d$.
+
+\subsection{Composition of powers and the inverse}
+
+For real $a,b$ the spectral composition satisfies
+\begin{equation}
+  \label{eq:composition-of-powers}
+  D(A^a A^b)=D(A^b)\cap D(A^{a+b}),
+  \qquad A^a A^b f=A^{a+b}f
+  \quad\text{on this domain}.
+\end{equation}
+Thus $A^{-s}A^s f=f$ on $D(A^s)$ and $A^s A^{-s}f=f$ on
+$D(A^{-s})$. In the pointwise range $2s<d$, both inverse identities
+also hold for $C_c^\infty(\mathbb{R}^d)$ data and for
+$\ell^1(h\mathbb{Z}^d)$ data in their respective settings.
+
+\subsection{Divergence, adjoints and gradient factorizations}
+
+On the grid set $\operatorname{div}_h^\pm F=\sum_j d_{h,j}^\pm[F_j]$.
+Then
+\[
+  (\nabla_h^\pm)^*=-\operatorname{div}_h^\mp,
+  \qquad
+  \operatorname{div}_h^\mp\nabla_h^\pm=\Delta_h .
+\]
+In the continuous case $\nabla^*=-\operatorname{div}$. For
+$d\geq1$ and $0<s<1$ the pointwise identities are
+\begin{equation}
+  \label{eq:gradient-divergence}
+  \operatorname{div}\mathcal D_s\phi=-(-\Delta)^{1-s}\phi,
+  \qquad
+  \operatorname{div}_h^\mp\mathcal D_{h,s}^\pm[\Phi]
+      =-(-\Delta_h)^{1-s}[\Phi]
+\end{equation}
+for $\phi\in C_c^\infty(\mathbb{R}^d)$ and
+$\Phi\in\ell^1(h\mathbb{Z}^d)$.
+
+For a single notation let $T_0$ stand for $\nabla$ in the continuous
+case and for one fixed choice $\nabla_h^\pm$ in the discrete case.
+For $0<s<1$ let $T_s$ be the corresponding fractional gradient.
+For $0\leq s,t<1$,
+\begin{equation}
+  \label{eq:gradient-adjoint-composition}
+  T_s^*T_t=A^{1-s-t}
+  \quad\text{on }D(T_s^*T_t)=D(A^{1/2-t})\cap D(A^{1-s-t}).
+\end{equation}
+In particular $T_0^*T_s= A^{1-s}$ on the indicated domain,
+$T_s^*T_s=A^{1-2s}$ with equality of domains, and
+$T_{1/2}^*T_{1/2}=I$. For $0<r<1$ this gives both factorizations
+\[
+  A^{r}=T_{(1-r)/2}^*T_{(1-r)/2},
+  \qquad
+  A^{-r}=T_{(1+r)/2}^*T_{(1+r)/2}.
+\]
+When $0<s-a<1$, the products $A^aT_s$ and $T_s A^a$ equal
+$T_{s-a}$ on their respective composition domains, with the
+scalar power acting componentwise on a vector field. The adjoint
+$T_s^*$ agrees with $A^{-s}T_0^*$ on the domain of that composition.
+For the data in \eqref{eq:gradient-divergence}, the components
+also satisfy the curl-free identities with ordinary derivatives
+or matching grid differences.
+
+See Appendix~\ref{app:operator-relations} for the proofs and
+the domain calculations.
+
+\appendix
+\section{Proof  of Theorem~\ref{thm:fractional-laplacian-equivalence}}
+\label{app:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fractional-laplacian-equivalence}]
+  \textbf{(a)} Let $\phi\in C_c^\infty(\mathbb{R}^d)$ and choose an
+  integer $N$ with $2N>d+2s$. Integration by parts gives
+  \[
+    (1+|\xi|^2)^N\bigl|\mathcal{F}(\phi)(\xi)\bigr|
+    =\bigl|\mathcal{F}((1-\Delta)^N\phi)(\xi)\bigr|
+    \leq \|(1-\Delta)^N\phi\|_{L^1(\mathbb{R}^d)}.
+  \]
+  Hence $g(\xi)=|\xi|^{2s}\mathcal{F}(\phi)(\xi)$ is integrable, since
+  $|\xi|^{2s}(1+|\xi|^2)^{-N}$ is bounded near zero, decays as
+  $|\xi|^{2s-2N}$ at infinity and $2N-2s>d$. Thus, the inverse Fourier transform
+  \[
+    \mathcal{F}^{-1}(g)(x)
+    =\frac{1}{(2\pi)^d}\int_{\mathbb{R}^d}e^{ix\cdot\xi}g(\xi)\,d\xi
+  \]
+  converges absolutely, is bounded by $(2\pi)^{-d}\|g\|_{L^1(\mathbb{R}^d)}$
+  and is continuous by dominated convergence.
+
+  \textbf{(b)} Let $\phi\in C_b^2(\mathbb{R}^d)$ and set
+  $\delta_z^2\phi(x)=\phi(x+z)+\phi(x-z)-2\phi(x)$.
+  Since $\mathcal{G}(\cdot,t)$ is even and has unit mass,
+  \begin{equation}
+    \label{eq:fractional-laplacian-heat-symmetry}
+    e^{t\Delta}[\phi](x)-\phi(x)
+    =\frac{1}{2}\int_{\mathbb{R}^d}\mathcal{G}(z,t)\delta_z^2\phi(x)\,dz.
+  \end{equation}
+  By Taylor's theorem,
+  $|\delta_z^2\phi(x)|\leq |z|^2\|D^2\phi\|_{L^\infty(\mathbb{R}^d)}$.
+  We also have $|\delta_z^2\phi(x)|\leq 4\|\phi\|_{L^\infty(\mathbb{R}^d)}$.
+  Applying both bounds in \eqref{eq:fractional-laplacian-heat-symmetry}
+  and using
+  $\int_{\mathbb{R}^d}|z|^2\mathcal{G}(z,t)\,dz=2dt$ gives
+  \[
+    \bigl|e^{t\Delta}[\phi](x)-\phi(x)\bigr|
+    \leq \min\bigl\{dt\|D^2\phi\|_{L^\infty(\mathbb{R}^d)},
+      \,2\|\phi\|_{L^\infty(\mathbb{R}^d)}\bigr\}.
+  \]
+  After multiplication by $t^{-1-s}$, this bound is integrable near zero
+  and at infinity because $0<s<1$. Thus the integral in
+  \eqref{eq:fractional-laplacian-heat-semigroup} converges absolutely
+  and is bounded uniformly in $x$. Since $\mathcal{G}(\cdot,t)*\phi$ is
+  continuous for each $t>0$, dominated convergence gives continuity of
+  the resulting function.
+
+  \textbf{(c)} For $\phi\in C_b^2(\mathbb{R}^d)$, the bounds in (b)
+  give the integrable majorant $C\min\{1,|z|^2\}|z|^{-d-2s}$ for
+  $|\delta_z^2\phi(x)|\,|z|^{-d-2s}$, uniformly in $x$. Averaging the
+  expressions obtained by $y=x\pm z$ in the integral over
+  $|x-y|>\varepsilon$ and letting $\varepsilon\downarrow0$ by dominated
+  convergence gives
+  \begin{equation}
+    \label{eq:fractional-laplacian-symmetric-integral}
+    c_{d,s}\operatorname{p.v.}\!
+      \int_{\mathbb{R}^d}\frac{\phi(x)-\phi(y)}{|x-y|^{d+2s}}\,dy
+    =-\frac{c_{d,s}}{2}\int_{\mathbb{R}^d}
+      \frac{\delta_z^2\phi(x)}{|z|^{d+2s}}\,dz.
+  \end{equation}
+  The same majorant gives boundedness and, by dominated convergence,
+  continuity in $x$.
+
+  \textbf{(i)} Let $\phi\in C_c^\infty(\mathbb{R}^d)$ and denote by
+  $H_\phi$ the right-hand side of \eqref{eq:fractional-laplacian-heat-semigroup}.
+  Taylor's formula with integral remainder and translation invariance give
+  $\|\delta_z^2\phi\|_{L^1(\mathbb{R}^d)}
+  \leq |z|^2\|D^2\phi\|_{L^1(\mathbb{R}^d)}$.
+  Using \eqref{eq:fractional-laplacian-heat-symmetry} and the unit mass
+  and second moment of $\mathcal{G}(\cdot,t)$, we obtain
+  \[
+    \|e^{t\Delta}[\phi]-\phi\|_{L^1(\mathbb{R}^d)}
+    \leq \min\bigl\{dt\|D^2\phi\|_{L^1(\mathbb{R}^d)},
+      \,2\|\phi\|_{L^1(\mathbb{R}^d)}\bigr\}.
+  \]
+  Multiplying this bound by $t^{-1-s}$ gives an integrable function of
+  $t$. Hence $H_\phi\in L^1(\mathbb{R}^d)$, and Fubini's theorem
+  justifies taking its Fourier transform under the time integral.
+
+  For $\lambda>0$, integration by parts and the substitution
+  $r=\lambda t$ give
+  \begin{equation}
+    \label{eq:fractional-power-scalar-identity}
+    \int_0^\infty(e^{-t\lambda}-1)\,\frac{dt}{t^{1+s}}
+    =-\frac{\lambda}{s}\int_0^\infty e^{-t\lambda}t^{-s}\,dt
+    =\Gamma(-s)\lambda^s.
+  \end{equation}
+  The boundary term $(e^{-t\lambda}-1)t^{-s}$ vanishes at both endpoints.
+  The identity also holds for $\lambda=0$. Since
+  $\mathcal{F}\bigl(\mathcal{G}(\cdot,t)\bigr)(\xi)=e^{-t|\xi|^2}$, it follows that
+  \[
+    \mathcal{F}(H_\phi)(\xi)
+    =\frac{\mathcal{F}(\phi)(\xi)}{\Gamma(-s)}
+      \int_0^\infty(e^{-t|\xi|^2}-1)\,\frac{dt}{t^{1+s}}
+    =|\xi|^{2s}\mathcal{F}(\phi)(\xi).
+  \]
+  Since $H_\phi$ is continuous by (b) and its transform is integrable
+  by (a), Fourier inversion gives the pointwise formula in (a).
+
+  \textbf{(ii)} Let $\phi\in C_b^2(\mathbb{R}^d)$. For $z\ne0$, the
+  substitution $r=|z|^2/(4t)$ gives
+  \[
+    \frac{1}{|\Gamma(-s)|}\int_0^\infty \mathcal{G}(z,t)\,\frac{dt}{t^{1+s}}
+    =\frac{4^s\Gamma(d/2+s)}{\pi^{d/2}|\Gamma(-s)|\,|z|^{d+2s}}
+    =\frac{c_{d,s}}{|z|^{d+2s}}.
+  \]
+  By this identity and the majorant in (c), Tonelli's theorem gives
+  absolute integrability after inserting
+  \eqref{eq:fractional-laplacian-heat-symmetry} into
+  \eqref{eq:fractional-laplacian-heat-semigroup}. Fubini's theorem and
+  $\Gamma(-s)=-\Gamma(1-s)/s<0$ yield
+  \[
+    \frac{1}{\Gamma(-s)}
+    \int_0^\infty\bigl(e^{t\Delta}[\phi](x)-\phi(x)\bigr)
+      \,\frac{dt}{t^{1+s}}
+    =-\frac{c_{d,s}}{2}\int_{\mathbb{R}^d}
+      \frac{\delta_z^2\phi(x)}{|z|^{d+2s}}\,dz.
+  \]
+  By \eqref{eq:fractional-laplacian-symmetric-integral}, the right-hand
+  side equals the singular integral at every $x\in\mathbb{R}^d$.
+\end{proof}
+
+\section{Equivalence of the discrete Fourier and heat semigroup definitions}
+\label{app:discrete-heat-equivalence}
+
+\begin{proof}
+  Let $\Phi\in\ell^2(h\mathbb{Z}^d)$ and $0<s<1$. By Plancherel,
+  $\mathcal{F}_h(\Phi)\in L^2(Q_h)\subset L^1(Q_h)$. Since
+  $0\leq\lambda_h(\xi)\leq 4d/h^2$, we have
+  \[
+    |e^{-t\lambda_h(\xi)}-1|\leq\min\{1,4dt/h^2\}.
+  \]
+  The product of this bound with
+  $t^{-1-s}|\mathcal{F}_h(\Phi)(\xi)|$ is integrable on
+  $(0,\infty)\times Q_h$. Fourier inversion in
+  \eqref{eq:discrete-heat-fourier} therefore gives absolute convergence
+  of the first integral in \eqref{eq:discrete-fractional-heat-semigroup}.
+  By Fubini's theorem, the first expression on the right equals
+  \[
+    \frac{1}{(2\pi)^d}\int_{Q_h}
+      e^{ihn\cdot\xi}
+      \left[\frac{1}{\Gamma(-s)}\int_0^\infty
+        (e^{-t\lambda_h(\xi)}-1)\,\frac{dt}{t^{1+s}}\right]
+      \mathcal{F}_h(\Phi)(\xi)\,d\xi .
+  \]
+  The bracket equals $\lambda_h(\xi)^s$ by
+  \eqref{eq:fractional-power-scalar-identity} with
+  $\lambda=\lambda_h(\xi)$, including at $\lambda_h(\xi)=0$.
+  This is the inverse transform of the multiplier in
+  \eqref{eq:discrete-fractional-fourier}.
+\end{proof}
+
+\section{Proof of the discrete pointwise formula}
+\label{app:discrete-pointwise}
+
+\begin{proof}
+  Let $P$ be the average over the $2d$ nearest neighbors on the unit grid.
+  Then $\Delta_1=2d(P-I)$, so
+  \[
+    e^{t\Delta_1}=e^{-2dt}\sum_{r=0}^{\infty}\frac{(2dt)^r}{r!}P^r.
+  \]
+  Let $\delta_0$ be the grid function equal to one at the origin and
+  zero elsewhere. The convolution at unit spacing gives
+  $G_k(t)=e^{t\Delta_1}[\delta_0]_k$. Each $P^r[\delta_0]$ is
+  nonnegative, even and sums to one, since $P$ averages the shifts by
+  $\pm e_j$. The series therefore gives
+  \[
+    G_k(t)\geq 0,\qquad G_{-k}(t)=G_k(t),\qquad
+    \sum_{k\in\mathbb{Z}^d}G_k(t)=1.
+  \]
+  The term $r=0$ gives $G_0(t)\geq e^{-2dt}$. By Tonelli's theorem
+  and \eqref{eq:fractional-power-scalar-identity},
+  \[
+    \sum_{k\ne 0}\omega_k(h)
+    =\frac{h^{-2s}}{|\Gamma(-s)|}\int_0^\infty
+      \bigl(1-G_0(t)\bigr)\,\frac{dt}{t^{1+s}}
+    \leq (2d/h^2)^s .
+  \]
+
+  The unit mass of the heat kernel gives
+  \[
+    \sum_{m\in\mathbb{Z}^d}G_{n-m}(\tau)\Phi_m-\Phi_n
+    =\sum_{m\ne n}G_{n-m}(\tau)(\Phi_m-\Phi_n).
+  \]
+  Since $|\Phi_m-\Phi_n|\leq 2\|\Phi\|_{\ell^\infty(h\mathbb{Z}^d)}$,
+  summability of the weights justifies interchanging the sum and the time
+  integral in the scaled form of \eqref{eq:discrete-fractional-heat-semigroup}.
+  Using $\Gamma(-s)<0$ gives \eqref{eq:discrete-fractional-pointwise}.
+\end{proof}
+
+\section{Proofs of the Bessel formulas}
+\label{app:discrete-bessel}
+
+\begin{proof}
+  Since $\lambda_1(\xi)=2d-2\sum_{j=1}^d\cos\xi_j$, the defining
+  Fourier integral for $G_k(t)$ factors into $e^{-2dt}$ times a
+  product of one-dimensional integrals. For each coordinate, the
+  integer-order integral representation of $I_m$ \cite[Eq.~10.32.3]{DLMFBessel} gives
+  \[
+    \frac{1}{2\pi}\int_{-\pi}^{\pi}e^{2t\cos\theta+ik_j\theta}\,d\theta
+    =\frac{1}{\pi}\int_0^\pi e^{2t\cos\theta}\cos(k_j\theta)\,d\theta
+    =I_{|k_j|}(2t).
+  \]
+  This proves \eqref{eq:discrete-heat-bessel} and gives
+  \eqref{eq:discrete-weights-bessel}.
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:discrete-weights-series}]
+  For a nonnegative integer $m$, the Bessel power series
+  \cite[Eq.~10.25.2]{DLMFBessel} is
+  \[
+    I_m(2t)=\sum_{\ell=0}^\infty\frac{t^{m+2\ell}}{\ell!\,(m+\ell)!}.
+  \]
+  Substitute the product of these series into \eqref{eq:discrete-weights-bessel}.
+  All terms are nonnegative, so Tonelli's theorem justifies termwise
+  integration. Since $|k|_1+2|r|_1-s>0$, the Gamma integral gives
+  \[
+    \int_0^\infty e^{-2dt}t^{|k|_1+2|r|_1-s-1}\,dt
+    =\frac{\Gamma(|k|_1+2|r|_1-s)}{(2d)^{|k|_1+2|r|_1-s}}.
+  \]
+  This yields the stated series. It converges absolutely since its sum is
+  $\omega_k(h)$, which is finite by Appendix~\ref{app:discrete-pointwise}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:discrete-weight-bounds}}
+\label{app:discrete-weight-bounds}
+
+Write $q=d/2+s$ and $N=d+2$, and set
+\[
+  \begin{gathered}
+    L_d=\frac{e^{-1}}{(4\pi)^{d/2}\Gamma(1+d/2)},
+    \qquad U_d=\left(\frac{\sqrt{\pi}}{4}\right)^d,\\
+    T_d=\max\left\{1,\frac{\pi^2U_d}{8L_d}\right\},
+    \qquad M_d=e^{2(e-1)}N!\,d^{N/2}.
+  \end{gathered}
+\]
+The constants can be chosen as
+\[
+  a_{d,s}=\frac{L_d}{2|\Gamma(-s)|\,q\,T_d^q},
+  \qquad
+  b_{d,s}=\frac{1}{|\Gamma(-s)|}
+    \left(\frac{M_d}{1-s}+\frac{U_d}{q}\right).
+\]
+
+\begin{proof}
+  Set $R=|k|\geq1$, $f_t(\xi)=e^{-t\lambda_1(\xi)}$ and
+  $d\mu(\xi)=(2\pi)^{-d}\,d\xi$. The bounds
+  $2|u|/\pi\leq|\sin u|\leq|u|$ for $|u|\leq\pi/2$ give
+  \[
+    \alpha|\xi|^2\leq\lambda_1(\xi)\leq|\xi|^2,
+    \qquad \alpha=\frac{4}{\pi^2},\quad \xi\in Q_1.
+  \]
+  Taking the absolute value in the Fourier integral gives
+  \[
+    G_k(t)\leq G_0(t)\leq
+      \int_{\mathbb{R}^d} e^{-\alpha t|\xi|^2}\,d\mu(\xi)
+    =U_dt^{-d/2}.
+  \]
+
+  \emph{Upper bound.} Choose $j$ with $|k_j|\geq R/\sqrt d$.
+  Integrating by parts $N$ times in $\xi_j$ and using periodicity gives
+  \[
+    G_k(t)\leq d^{N/2}R^{-N}
+      \int_{Q_1}|\partial_{\xi_j}^N f_t(\xi)|\,d\mu(\xi).
+  \]
+  Apply Cauchy's formula for derivatives \cite[Eq.~1.9.31]{DLMFMethods}
+  to $z\mapsto f_t(\xi+ze_j)$ on the circle of radius $\rho$. Taking
+  absolute values and integrating over $Q_1$ gives
+  \[
+    \int_{Q_1}|\partial_{\xi_j}^N f_t(\xi)|\,d\mu(\xi)
+    \leq \frac{N!}{\rho^N}\sup_{|z|=\rho}
+      \int_{Q_1}|f_t(\xi+ze_j)|\,d\mu(\xi).
+  \]
+  Since $N\geq1$, the estimate also holds with
+  $f_t(\xi+ze_j)-f_t(\xi)$ inside the absolute value.
+
+  For $0<t\leq1$ take $\rho=1$ and use this difference. Every derivative
+  $\partial_{\xi_j}^m\lambda_1$ with $m\geq1$ is bounded by $2$ in
+  absolute value on $\mathbb{R}^d$. Taylor expansion then gives
+  $|\lambda_1(\xi+ze_j)-\lambda_1(\xi)|\leq2(e-1)$ for $|z|\leq1$, so
+  \[
+    |f_t(\xi+ze_j)-f_t(\xi)|
+    \leq e^{2(e-1)t}-1
+    \leq t\bigl(e^{2(e-1)}-1\bigr).
+  \]
+
+  For $t\geq1$ take $\rho=t^{-1/2}$. If $z=x+iy$ and $|z|=\rho$, then
+  \[
+    \operatorname{Re}\lambda_1(\xi+ze_j)
+    =\lambda_1(\xi+xe_j)-2\cos(\xi_j+x)(\cosh y-1).
+  \]
+  By periodicity and $\cosh\rho-1\leq(\cosh 1-1)\rho^2$ for
+  $\rho\leq1$, we obtain
+  \[
+    \int_{Q_1}|f_t(\xi+ze_j)|\,d\mu(\xi)
+    \leq e^{2t(\cosh\rho-1)}G_0(t)
+    \leq e^{2(\cosh 1-1)}U_dt^{-d/2}.
+  \]
+  Since $\mu(Q_1)=1$, $U_d\leq1$ and $N-d=2$, both estimates yield
+  \[
+    \int_{Q_1}|\partial_{\xi_j}^N f_t(\xi)|\,d\mu(\xi)
+    \leq e^{2(e-1)}N!t.
+  \]
+  Hence $G_k(t)\leq M_dtR^{-N}$. Splitting the time integral at $R^2$
+  now gives
+  \[
+    \begin{aligned}
+      \int_0^\infty G_k(t)\,\frac{dt}{t^{1+s}}
+      &\leq M_dR^{-N}\int_0^{R^2}t^{-s}\,dt
+          +U_d\int_{R^2}^\infty t^{-1-q}\,dt\\
+      &=\left(\frac{M_d}{1-s}+\frac{U_d}{q}\right)R^{-2q}.
+    \end{aligned}
+  \]
+
+  \emph{Lower bound.} For $t\geq1$, the ball $|\xi|\leq t^{-1/2}$ lies
+  in $Q_1$ and $t\lambda_1(\xi)\leq1$ there. Thus
+  \[
+    G_0(t)\geq e^{-1}\mu\bigl(\{|\xi|\leq t^{-1/2}\}\bigr)
+    =L_dt^{-d/2}.
+  \]
+  By evenness of $\lambda_1$, we may replace $e^{ik\cdot\xi}$ by
+  $\cos(k\cdot\xi)$ in the Fourier integral. Using $1-\cos u\leq u^2/2$
+  and evaluating the Gaussian second moment in the direction of $k$ gives
+  \[
+    0\leq G_0(t)-G_k(t)
+    \leq \frac12\int_{\mathbb{R}^d}(k\cdot\xi)^2
+      e^{-\alpha t|\xi|^2}\,d\mu(\xi)
+    =\frac{\pi^2U_dR^2}{16}\,t^{-1-d/2}.
+  \]
+  The definition of $T_d$ gives $G_k(t)\geq (L_d/2)t^{-d/2}$ for
+  $t\geq T_dR^2$. By nonnegativity of the heat kernel,
+  \[
+    \int_0^\infty G_k(t)\,\frac{dt}{t^{1+s}}
+    \geq \frac{L_d}{2}\int_{T_dR^2}^{\infty}t^{-1-q}\,dt
+    =\frac{L_d}{2qT_d^q}R^{-2q}.
+  \]
+  Multiplying the two bounds by $h^{-2s}/|\Gamma(-s)|$ gives the stated
+  constants $a_{d,s}$ and $b_{d,s}$.
+\end{proof}
+
+For the corresponding estimate for subordinate random walks, see
+\cite[Proposition~3.2]{MimicaSebek2019}.
+
+\section{Proof of the one-dimensional formulas}
+\label{app:one-dimensional-weights}
+
+\begin{proof}
+  Set $m=|k|\geq1$. In dimension one the series in
+  Remark~\ref{rem:discrete-weights-series} becomes
+  \[
+    \omega_k(h)=\frac{1}{h^{2s}}\,\frac{2^s}{|\Gamma(-s)|}\,
+      \sum_{r=0}^\infty
+      \frac{\Gamma(m+2r-s)}{2^{m+2r}r!\,(m+r)!}.
+  \]
+  Write $(x)_r$ for the rising factorial, with $(x)_0=1$.
+  Dividing each term of the series by its first term and splitting
+  the factors of $(m-s)_{2r}$ into even and odd indices gives
+  \[
+    \frac{(m-s)_{2r}}{4^r(m+1)_r\,r!}
+    =\frac{\bigl(\tfrac{m-s}{2}\bigr)_r
+      \bigl(\tfrac{m+1-s}{2}\bigr)_r}{(m+1)_r\,r!}.
+  \]
+  The Gauss series \cite[Eq.~15.2.1]{DLMFGauss} therefore gives
+  \[
+    \omega_k(h)=\frac{1}{h^{2s}}\,
+      \frac{2^s}{|\Gamma(-s)|}\,
+      \frac{\Gamma(m-s)}{2^m\Gamma(m+1)}\,
+      {}_2F_1\bigl(\tfrac{m-s}{2},\tfrac{m+1-s}{2};m+1;1\bigr).
+  \]
+  The lower parameter exceeds the sum of the upper ones by
+  $s+\tfrac12>0$. Gauss's summation formula
+  \cite[Eq.~15.4.20]{DLMFGauss} yields
+  \[
+    {}_2F_1\bigl(\tfrac{m-s}{2},\tfrac{m+1-s}{2};m+1;1\bigr)
+    =\frac{\Gamma(m+1)\Gamma(s+\tfrac12)}
+      {\Gamma(\tfrac{m+1+s}{2})\Gamma(\tfrac{m+2+s}{2})}
+    =\frac{2^{m+s}\Gamma(m+1)\Gamma(s+\tfrac12)}
+      {\sqrt{\pi}\Gamma(m+1+s)}.
+  \]
+  The last equality uses the Gamma duplication formula
+  \cite[Eq.~5.5.5]{DLMFGamma}. Substituting this value gives the
+  first line of \eqref{eq:one-dimensional-weights}.
+
+  In the Gauss series representation, setting $m=1$ and using
+  $\Gamma(1-s)=s|\Gamma(-s)|$ gives
+  \[
+    \omega_1(h)=\frac{1}{h^{2s}}\,s\,2^{s-1}\,
+      {}_2F_1\bigl(\tfrac{1-s}{2},\tfrac{2-s}{2};2;1\bigr).
+  \]
+  Dividing the Gamma quotient at $m$ by its value at $m=1$ and
+  using the Chu--Vandermonde identity \cite[Eq.~15.4.24]{DLMFGauss}
+  yields
+  \[
+    \frac{\omega_k(h)}{\omega_1(h)}
+    =\prod_{j=1}^{m-1}\frac{j-s}{j+1+s}
+    =\frac{(1-s)_{m-1}}{(2+s)_{m-1}}
+    ={}_2F_1\bigl(1-m,1+2s;2+s;1\bigr).
+  \]
+  Multiplying by the hypergeometric expression for $\omega_1(h)$
+  gives the second line of \eqref{eq:one-dimensional-weights}.
+
+  The product gives the update ratio in
+  \eqref{eq:one-dimensional-weight-recurrence}. The Gamma expression
+  for the first weight follows from the first line of
+  \eqref{eq:one-dimensional-weights} and $\Gamma(1-s)=s|\Gamma(-s)|$.
+
+  Rearranging the weight recurrence yields
+  \[
+    (k+s)\omega_k(h)-(k+1+s)\omega_{k+1}(h)=2s\,\omega_k(h).
+  \]
+  Theorem~\ref{thm:discrete-weight-bounds} implies
+  $(k+s)\omega_k(h)\to0$ as $k\to\infty$. Summing the identity over
+  $k\geq1$ and using symmetry gives
+  \[
+    \sum_{k\ne0}\omega_k(h)=2\sum_{k=1}^\infty\omega_k(h)
+      =\frac{1+s}{s}\,\omega_1(h).
+  \]
+  Substituting the first weight from \eqref{eq:one-dimensional-weight-recurrence}
+  and using $\Gamma(2+s)=(1+s)\Gamma(1+s)$ gives the stated formula
+  for the total sum.
+\end{proof}
+
+\begin{proof}[Sensitivity of the one-dimensional recurrence]
+  Write $q_j=(j-s)/(j+1+s)$. Both the weight and the initial error
+  are multiplied by $\prod_{j=1}^{k-1}q_j$, which gives the two
+  error identities in the remark.
+
+  For fixed, exactly represented $s$ and integer indices, consider
+  round-to-nearest arithmetic with unit roundoff $u$ and intermediate
+  results in the normal range. Each computed step has the form
+  $\widehat{\omega}_{j+1}=\widehat{\omega}_j q_j(1+\theta_j)$ with
+  $|\theta_j|\leq C u$, since a fixed number of operations evaluates
+  the ratio and multiplies the preceding weight. Relative to exact
+  propagation from the computed starting value, the factor after
+  $k-1$ steps is $\prod_{j=1}^{k-1}(1+\theta_j)$. This differs from
+  one by $O(ku)$ when $ku\ll1$.
+
+  For $k\geq2$, separate the first factor as
+  \[
+    \omega_k(h)=(1-s)\,\frac{\omega_1(h)}{2+s}
+      \prod_{j=2}^{k-1}\frac{j-s}{j+1+s}.
+  \]
+  At fixed $h$ and $k$, the factor multiplying $1-s$ is smooth and
+  positive at $s=1$. Therefore
+  $\partial_s\log\omega_k(h)=-1/(1-s)+O(1)$ as $s\uparrow1$, which
+  gives the stated first-order relative sensitivity.
+\end{proof}
+
+\section{Proof of the two-dimensional formulas}
+\label{app:two-dimensional-recurrence}
+
+\begin{proof}[Derivation of the starting weights]
+  For $m,n\geq0$ with $m+n\geq1$, group the nonnegative terms of the
+  series in Remark~\ref{rem:discrete-weights-series} with
+  $r_1+r_2=r$. Vandermonde's identity gives
+  \[
+    \begin{aligned}
+      \sum_{a=0}^r\frac{1}{a!\,(m+a)!\,(r-a)!\,(n+r-a)!}
+      &=\frac{1}{r!\,(m+n+r)!}
+        \sum_{a=0}^r\binom{r}{a}\binom{m+n+r}{n+r-a}\\
+      &=\frac{(m+n+2r)!}{r!\,(m+n+r)!\,(m+r)!\,(n+r)!}.
+    \end{aligned}
+  \]
+  Thus the series at $h=1$ becomes
+  \[
+    \omega_{(m,n)}(1)=\frac{4^{s-m-n}}{|\Gamma(-s)|}
+      \sum_{r=0}^\infty
+      \frac{\Gamma(m+n+2r-s)\,(m+n+2r)!}
+      {16^r r!\,(m+n+r)!\,(m+r)!\,(n+r)!}.
+  \]
+  Substituting the three starting indices gives the stated formulas.
+  Let $a_r^{(m,n)}$ be the $r$th term including the prefactor and
+  set $j=m+n+2r$. The Gamma and factorial recurrences give
+  \[
+    \frac{a_{r+1}^{(m,n)}}{a_r^{(m,n)}}
+    =\frac{(j-s)(j+1-s)(j+1)(j+2)}
+      {16(r+1)(m+n+r+1)(m+r+1)(n+r+1)}.
+  \]
+  At $r=0$, the terms for $(1,0)$, $(1,1)$ and $(2,0)$ are
+  $4^{s-1}s$, $4^{s-2}s(1-s)$ and $\tfrac12 4^{s-2}s(1-s)$,
+  respectively.
+
+  At $(m,n)=(1,0)$, cancelling $2r+2=2(r+1)$ gives the scalar
+  recurrence for $a_r=a_r^{(1,0)}$. Comparing the three starting
+  series term by term gives
+  \[
+    a_r^{(1,1)}=\left(1-\frac{3+s}{2(r+2)}\right)a_r^{(1,0)},
+    \qquad
+    a_r^{(2,0)}=\left(1-\frac{1}{r+2}\right)a_r^{(1,1)}.
+  \]
+  Summing these expressions yields the joint formula for the
+  starting weights.
+\end{proof}
+
+\begin{proof}[General hypergeometric formula and prefactor]
+  Write $(z)_r$ for the rising factorial, with $(z)_0=1$. For
+  $m,n\geq0$ with $m+n\geq1$, dividing the $r$th term of the
+  unit-grid series by its first term gives
+  \[
+    \frac{a_r^{(m,n)}}{a_0^{(m,n)}}
+    =\frac{(m+n-s)_{2r}(m+n+1)_{2r}}
+      {16^r(m+n+1)_r(m+1)_r(n+1)_r\,r!}.
+  \]
+  Apply $(z)_{2r}=4^r(z/2)_r((z+1)/2)_r$ to both numerator
+  factors. Summing then gives the stated \({}_4F_3\) by the
+  definition of the generalized hypergeometric series
+  \cite[Eq.~16.2.1]{DLMFHypergeometric}. The sum of the lower
+  parameters minus that of the upper ones is $1+s>0$, giving
+  absolute convergence at $1$. Reflection in each coordinate gives
+  the absolute values in the formula, and scaling gives the weights
+  at general $h>0$.
+
+  Setting $r=0$ gives the Gamma expression for $a_0^{(m,n)}$.
+  The Chu--Vandermonde identity \cite[Eq.~15.4.24]{DLMFGauss} gives
+  \[
+    {}_2F_1\bigl(1-m-n,s;1;1\bigr)
+    =\frac{(1-s)_{m+n-1}}{(m+n-1)!},
+    \qquad
+    {}_2F_1\bigl(-m,-n;1;1\bigr)=\binom{m+n}{m}.
+  \]
+  Since $\Gamma(m+n-s)/|\Gamma(-s)|=s(1-s)_{m+n-1}$, these
+  evaluations give the hypergeometric expression for the prefactor.
+  The Gamma and factorial recurrences applied to the first term
+  give the two positive update factors.
+\end{proof}
+
+\begin{proof}[Hypergeometric formulas and reduction to two evaluations]
+  The scalar recurrence for the first starting series gives
+  \[
+    a_r=s\,4^{s-1}\,
+      \frac{\bigl(\tfrac{1-s}{2}\bigr)_r
+        \bigl(\tfrac{2-s}{2}\bigr)_r(\tfrac32)_r}{(2)_r^2\,r!}.
+  \]
+  Set $u_r=(2r+1-s)/(2(r+2))$ and $v_r=(r+1)/(r+2)$, so the other two
+  series have terms $a_r u_r$ and $a_r u_r v_r$. The identities
+  \[
+    \left(r+\frac{1-s}{2}\right)\left(\frac{1-s}{2}\right)_r
+    =\frac{1-s}{2}\left(\frac{3-s}{2}\right)_r,
+    \qquad
+    (r+2)(2)_r=2(3)_r
+  \]
+  put the second series in hypergeometric form with prefactor
+  $s(1-s)\,4^{s-2}$. For the third series, use
+  $v_r=(2)_r^2/[2(1)_r(3)_r]$. Summing the resulting terms by the
+  definition of \({}_pF_q\) \cite[Eq.~16.2.1]{DLMFHypergeometric}
+  gives the stated formulas.
+
+  Substitution of $u_r$, $v_r$ and the recurrence for $a_r$ gives
+  \[
+    \bigl[(s+2)u_rv_r+(s+4)u_r-2(1-s)\bigr]a_r
+    =4r a_r-4(r+1)a_{r+1}.
+  \]
+  Summing for $0\leq r\leq R$ leaves $-4(R+1)a_{R+1}$ on the right.
+  The estimate $a_r=O(r^{-2-s})$ in the proof of
+  \eqref{eq:two-dimensional-seed-error} shows that this term tends
+  to zero. The limit gives the relation expressing $\omega_{(2,0)}(1)$
+  in terms of the first two starting weights.
+\end{proof}
+
+\begin{proof}[Derivation of the recurrence and total sum]
+  Define
+  \[
+    c_{m,n}=\frac{1}{(2\pi)^2}\int_{Q_1}
+      e^{i(m\xi_1+n\xi_2)}\lambda_1(\xi)^s\,d\xi.
+  \]
+  On the unit grid, let $\delta_0$ be one at the origin and zero
+  elsewhere. Since $\mathcal{F}_1(\delta_0)=1$, Fourier inversion in
+  \eqref{eq:discrete-fractional-fourier} gives
+  $(-\Delta_1)^s[\delta_0]_{(m,n)}=c_{m,n}$. Evaluating
+  \eqref{eq:discrete-fractional-pointwise} on $\delta_0$ gives
+  \[
+    c_{m,n}=-\omega_{(m,n)}(1)\quad\text{for }(m,n)\ne(0,0),
+    \qquad c_{0,0}=\sum_{k\ne0}\omega_k(1).
+  \]
+
+  The function $\lambda_1^{s+1}$ is continuously differentiable and
+  periodic, with
+  \[
+    \partial_{\xi_j}(\lambda_1^{s+1})
+    =(s+1)\lambda_1^s\partial_{\xi_j}\lambda_1,\qquad j=1,2.
+  \]
+  In the Fourier coefficients, differentiation in $\xi_1$ gives the
+  factor $-im$ by integration by parts, and multiplication by
+  $e^{\pm i\xi_1}$ shifts $m$ to $m\pm1$. The corresponding rules hold
+  in $\xi_2$. Using $\lambda_1=4-2\cos\xi_1-2\cos\xi_2$, the two
+  identities therefore give
+  \[
+    \begin{aligned}
+      (m+1+s)c_{m+1,n}+m\,c_{m,n+1}
+      &=4m\,c_{m,n}-(m-1-s)c_{m-1,n}-m\,c_{m,n-1},\\
+      n\,c_{m+1,n}+(n+1+s)c_{m,n+1}
+      &=4n\,c_{m,n}-n\,c_{m-1,n}-(n-1-s)c_{m,n-1}.
+    \end{aligned}
+  \]
+  The determinant is $(1+s)(m+n+1+s)>0$ for $m\geq1$ and $n\geq0$.
+  Solving for $c_{m+1,n}$ and substituting $c_{i,j}=-\omega_{(i,j)}(1)$
+  gives \eqref{eq:two-dimensional-recurrence} whenever all the indices
+  in the resulting formula are nonzero, which holds for
+  $(m,n)\ne(1,0)$. At $(m,n)=(1,0)$, the first equation and
+  $c_{1,-1}=c_{1,1}$ give
+  \[
+    s\,c_{0,0}=(2+s)c_{2,0}-4c_{1,0}+2c_{1,1}.
+  \]
+  Substituting the weights and the total sum for these Fourier
+  coefficients yields the stated formula for the total sum.
+\end{proof}
+
+\begin{proof}[Truncation bound for the starting series]
+  The comparison of the starting terms orders the three positive
+  tails. In the first series, the ratio of consecutive terms satisfies
+  \[
+    \begin{aligned}
+      \frac{a_{r+1}^{(1,0)}}{a_r^{(1,0)}}
+      &=\left(1-\frac{1+s}{2(r+1)}\right)
+        \left(1-\frac{1+s/2}{r+2}\right)
+        \left(1-\frac{1}{2(r+2)}\right)\\
+      &\leq \exp\left(-\frac{2+s}{r+2}\right)
+        \leq\frac{r+2}{r+4+s}.
+    \end{aligned}
+  \]
+  Here $1-x\leq e^{-x}$ gives the first inequality and $1+x\leq e^x$
+  gives the second. Rearranging yields
+  \[
+    (1+s)a_r^{(1,0)}
+    \leq (r+3+s)a_r^{(1,0)}-(r+4+s)a_{r+1}^{(1,0)}.
+  \]
+  Summing over $r\geq R+1$ by telescoping proves
+  \eqref{eq:two-dimensional-seed-error}. The Gamma ratio asymptotic
+  \cite[Eq.~5.11.12]{DLMFGamma} and Stirling's formula give
+  \[
+    a_r^{(1,0)}
+    =\frac{4^s}{|\Gamma(-s)|}
+      \frac{\Gamma(2r+1-s)}{\Gamma(2r+2)}
+      \left(2^{-(2r+1)}\binom{2r+1}{r}\right)^2
+    =O(r^{-2-s}),
+  \]
+  since the Gamma quotient is $O(r^{-1-s})$ and the squared binomial
+  factor is $O(r^{-1})$. Hence $B_R=O(R^{-1-s})$.
+\end{proof}
+
+\begin{proof}[Propagation of the seed errors]
+  Linearity gives the expression for $E_k$ in terms of the three
+  initial errors. The coefficients in
+  \eqref{eq:two-dimensional-recurrence} sum to one, which gives
+  $L_k^{(1,0)}+L_k^{(1,1)}+L_k^{(2,0)}=1$. Consequently
+  \[
+    E_k=\varepsilon_{1,1}
+      +L_k^{(1,0)}(\varepsilon_{1,0}-\varepsilon_{1,1})
+      +L_k^{(2,0)}(\varepsilon_{2,0}-\varepsilon_{1,1}).
+  \]
+  The identities for the starting terms give
+  \[
+    \begin{aligned}
+      0\leq\varepsilon_{1,0}-\varepsilon_{1,1}
+      &\leq \frac{3+s}{2(R+3)}\,B_R,\\
+      0\leq\varepsilon_{1,1}-\varepsilon_{2,0}
+      &\leq \frac{1}{R+3}\,B_R.
+    \end{aligned}
+  \]
+  Indeed, $r+2\geq R+3$ on the omitted terms, and each tail is bounded
+  by $B_R$. Combining these inequalities proves
+  \eqref{eq:two-dimensional-propagated-error}.
+
+  In the two-evaluation initialization, subtracting the identity for
+  the computed third weight from that for the exact third weight gives
+  \[
+    \delta_{2,0}=\frac{2(1-s)}{s+2}\,\delta_{1,0}
+      -\frac{s+4}{s+2}\,\delta_{1,1}
+  \]
+  when that identity is evaluated in exact arithmetic. Substitution
+  into the linear propagation formula gives the two effective
+  coefficients in the text.
+\end{proof}
+
+\paragraph{Numerical evaluation.}
+The reference values for $s=\tfrac12$ were obtained in higher precision
+by tensor Gauss--Legendre quadrature with $88$ nodes per coordinate
+after splitting the Fourier integrals on $[0,\pi]^2$ into two triangles.
+On the triangle
+$0\leq\xi_2\leq\xi_1\leq\pi$, the substitution
+$(\xi_1,\xi_2)=(\pi v,\pi vu)$ with $0\leq u,v\leq1$ gives a smooth
+integrand, and the other triangle is treated by interchanging the
+coordinates. The binary64 starting values in the sensitivity example,
+in the order $(1,0)$, $(1,1)$ and $(2,0)$, are
+\[
+  \texttt{0.2801859114563488},\qquad
+  \texttt{0.047013465725521515},\qquad
+  \texttt{0.02745012627660079}.
+\]
+Both runs use separate binary64 products and add or subtract the
+numerator terms from left to right. The truncation example uses the
+same arithmetic. The general term ratio at $(m,n)=(1,0)$ generates the
+first series, and the term identities in the derivation of the starting
+weights give the other two series.
+Each sum is accumulated in order of increasing $r$.
+
+\section{Proofs of the consistency estimates}
+\label{app:discrete-continuous-consistency}
+
+\begin{proof}[Proof of Theorem~\ref{thm:discrete-continuous-consistency}]
+  The expansion by nearest-neighbor averages in
+  Appendix~\ref{app:discrete-pointwise} holds on
+  $\ell^\infty(h\mathbb{Z}^d)$ after rescaling time by $h^{-2}$.
+  Thus $e^{t\Delta_h}$ is a contraction given by convolution with
+  a nonnegative kernel of unit mass. The same argument in that
+  appendix identifies \eqref{eq:discrete-fractional-pointwise} with
+  \eqref{eq:discrete-fractional-heat-semigroup} for bounded data,
+  since the weights are summable.
+
+  Let $v(x,t)=e^{t\Delta}[\phi](x)$, $V_n(t)=v(hn,t)$ and
+  $E_n(t)=e^{t\Delta_h}[\Phi]_n-V_n(t)$. Then
+  \[
+    \partial_t E(t)=\Delta_h[E(t)]+F(t),
+    \qquad
+    F_n(t)=\Delta_h[V(t)]_n-(\Delta v)(hn,t).
+  \]
+  The initial error is zero in $\ell^\infty(h\mathbb{Z}^d)$, since
+  $\phi$ is bounded and uniformly continuous. Duhamel's formula
+  and contractivity yield
+  \[
+    \|E(t)\|_{\ell^\infty(h\mathbb{Z}^d)}
+    \leq \int_0^t\|F(\tau)\|_{\ell^\infty(h\mathbb{Z}^d)}\,d\tau.
+  \]
+  Taylor's formula for the centered differences gives
+  \[
+    \|F(t)\|_{\ell^\infty(h\mathbb{Z}^d)}
+    \leq C_d h^2\max_{1\leq j\leq d}
+      \|\partial_{x_j}^4 v(\cdot,t)\|_{L^\infty(\mathbb{R}^d)}.
+  \]
+
+  Set $\alpha=\min\{2s+\varepsilon,2\}$ and
+  $M=\|\phi\|_{C_b^{2+2s+\varepsilon}(\mathbb{R}^d)}$.
+  For $f=\partial_{x_j}^2\phi$ we have
+  \[
+    |\delta_z^2 f(x)|\leq C M |z|^\alpha,
+    \qquad \delta_z^2 f(x)=f(x+z)+f(x-z)-2f(x).
+  \]
+  For $\alpha<1$ this is the H\"older bound on $f$, and for
+  $\alpha=1$ it follows from bounded third derivatives of $\phi$.
+  For $1<\alpha\leq2$, the linear terms in the two first-order
+  Taylor expansions cancel, and $\nabla f$ is
+  $(\alpha-1)$-H\"older, with the Lipschitz bound at $\alpha=2$.
+  Since $\partial_{z_j}^2\mathcal{G}(z,t)$ is even and has integral
+  zero, we obtain
+  \[
+    \partial_{x_j}^4 v(x,t)
+    =\frac12\int_{\mathbb{R}^d}
+      \partial_{z_j}^2\mathcal{G}(z,t)\,
+      \delta_z^2(\partial_{x_j}^2\phi)(x)\,dz.
+  \]
+  By Gaussian scaling, this is bounded in absolute value by
+  $C M t^{\alpha/2-1}$. Differentiating the kernel four times
+  and using
+  $\|\partial_{z_j}^4\mathcal{G}(\cdot,t)\|_{L^1(\mathbb{R}^d)}
+  \leq C_d t^{-2}$ also gives the bound $C M t^{-2}$.
+
+  Subtracting the two semigroup formulas
+  \eqref{eq:discrete-fractional-heat-semigroup} and
+  \eqref{eq:fractional-laplacian-heat-semigroup} and applying Tonelli's
+  theorem to the Duhamel bound gives
+  \[
+    \begin{aligned}
+      &\sup_{n\in\mathbb{Z}^d}
+        \bigl|(-\Delta_h)^s[\Phi]_n-(-\Delta)^s\phi(hn)\bigr|\\
+      &\qquad\leq \frac{1}{s|\Gamma(-s)|}
+        \int_0^\infty\|F(t)\|_{\ell^\infty(h\mathbb{Z}^d)}
+        \,\frac{dt}{t^s}\\
+      &\qquad\leq C M h^2
+        \left(\int_0^1 t^{\alpha/2-1-s}\,dt
+        +\int_1^\infty t^{-2-s}\,dt\right).
+    \end{aligned}
+  \]
+  The first integral is finite because $\alpha>2s$, and the second
+  because $s>0$. This proves \eqref{eq:discrete-continuous-consistency}.
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:critical-consistency}]
+  Keep $v$ and $F$ from the preceding proof and set
+  $M=\|\phi\|_{C_b^{2+2s}(\mathbb{R}^d)}$. The bound on
+  $\delta_z^2(\partial_{x_j}^2\phi)$ holds with $\alpha=2s$.
+  Convolution with the heat kernel of unit mass gives the same bound
+  for $\delta_z^2(\partial_{x_j}^2 v(\cdot,t))$. Taylor's integral
+  formula in each coordinate gives
+  \[
+    F_n(t)=\sum_{j=1}^d\int_0^1(1-r)\,
+      \delta_{rhe_j}^2(\partial_{x_j}^2 v(\cdot,t))(hn)\,dr.
+  \]
+  Hence $\|F(t)\|_{\ell^\infty(h\mathbb{Z}^d)}\leq C M h^{2s}$.
+  The bounds above from the fourth derivatives of $v$ give
+  $C M h^2t^{s-1}$ and $C M h^2t^{-2}$ for the same norm.
+  Inserting these three estimates into the Duhamel bound for
+  the consistency error, on $(0,h^2)$, $(h^2,1)$ and $(1,\infty)$
+  respectively, yields the upper bound
+  \[
+    C M\left(
+      h^{2s}\int_0^{h^2}t^{-s}\,dt
+      +h^2\int_{h^2}^1\frac{dt}{t}
+      +h^2\int_1^\infty t^{-2-s}\,dt
+    \right)
+    \leq C' M h^2\bigl(1+\log(1/h)\bigr).
+  \]
+
+  For sharpness, set $\beta=2+2s$. When $\beta=m+\theta$ with
+  $0<\theta<1$, differentiation of the series for $\phi_h$ through
+  order $m$ gives uniform bounds by summing $j^{-1-\theta}$.
+  The increment of any derivative of order $m$ over a shift $z$
+  is bounded by
+  \[
+    \sum_{j=1}^\infty j^{-1-\theta}\min\{2,j|z|\}
+    \leq C_\theta |z|^\theta.
+  \]
+  For $0<|z|\leq1$ the estimate follows by splitting at
+  $j=|z|^{-1}$, and larger increments are bounded by the sum of
+  $2j^{-1-\theta}$. At $s=\tfrac12$, the derivatives through order
+  two are uniformly bounded by absolute summation. The only
+  possibly nonzero third derivative is
+  \[
+    \partial_{x_1}^3\phi_h(x)
+    =\sum_{j=1}^\infty \frac{e^{-jh}\sin(jx_1)}{j}
+    =-\operatorname{Im}\log(1-e^{-h+ix_1}).
+  \]
+  Its absolute value is at most $\pi/2$, since
+  $1-e^{-h+ix_1}$ lies in the open right half-plane.
+
+  For each fixed $h>0$, the series converges in $C_b^2(\mathbb{R}^d)$,
+  so the bounds for the continuous heat formula and the discrete
+  pointwise sum justify termwise application of the two powers.
+  The continuous and discrete heat semigroups act on the $j$th
+  cosine and its restriction with decay rates $j^2$ and
+  $4h^{-2}\sin^2(jh/2)$, respectively. Using
+  \eqref{eq:fractional-power-scalar-identity} gives
+  \[
+    (-\Delta)^s\phi_h(0)-(-\Delta_h)^s[\Phi^{(h)}]_0
+    =\sum_{j=1}^\infty\frac{e^{-jh}}{j^{3+2s}}
+      \left[j^{2s}-\left(\frac4{h^2}\sin^2\!\left(\frac{jh}{2}\right)\right)^s\right].
+  \]
+  Every term is nonnegative by $|\sin u|\leq |u|$. For
+  $0<u\leq\tfrac12$, the function
+  $u^{-2}\bigl(1-(\sin u/u)^{2s}\bigr)$ is positive and tends to
+  $s/3$ at zero, so it has a positive lower bound. Thus, for
+  $j\leq1/h$ the bracket is bounded below by $c_s h^2j^{2+2s}$,
+  and $e^{-jh}\geq e^{-1}$. Summing these terms gives the lower bound
+  $c_s h^2\sum_{1\leq j\leq1/h} j^{-1}\geq c_s h^2\log(1/h)$,
+  after adjusting the constant.
+\end{proof}
+
+\section{Proofs for the inverse fractional Laplacian}
+\label{app:inverse-continuous}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse-continuous-equivalence}]
+  For $\phi\in C_c^\infty(\mathbb{R}^d)$ the Fourier transform is
+  bounded and rapidly decaying by integration by parts. The factor
+  $|\xi|^{-2s}$ is locally integrable since $2s<d$. This proves (a)
+  by dominated convergence in the inverse Fourier integral.
+
+  For $\phi\in L^1(\mathbb{R}^d)\cap L^\infty(\mathbb{R}^d)$,
+  \[
+    |e^{t\Delta}[\phi](x)|
+    \leq\min\bigl\{\|\phi\|_{L^\infty(\mathbb{R}^d)},
+       (4\pi t)^{-d/2}\|\phi\|_{L^1(\mathbb{R}^d)}\bigr\}.
+  \]
+  After multiplication by $t^{s-1}$ the majorant is integrable at both
+  ends of the time interval. Each heat convolution is continuous,
+  so dominated convergence proves (b).
+  For (c), the kernel $R_{d,s}$ is integrable on $|z|\leq1$ and
+  bounded on $|z|>1$. To see continuity, the convolution with the
+  first part is continuous by continuity of translations of its
+  kernel in $L^1(\mathbb{R}^d)$. The convolution with the second
+  part is continuous by continuity of translations of $\phi$ in
+  $L^1(\mathbb{R}^d)$.
+
+  Substituting $r=\lambda t$ in the Gamma integral gives
+  \begin{equation}
+    \label{eq:inverse-power-scalar}
+    \frac1{\Gamma(s)}\int_0^\infty e^{-t\lambda}t^{s-1}\,dt
+      =\lambda^{-s},\qquad \lambda>0.
+  \end{equation}
+  Inserting the Fourier representation of the heat semigroup in
+  \eqref{eq:inverse-continuous-heat} and using this identity with
+  $\lambda=|\xi|^2$ proves (i). Fubini applies because the integral
+  of $|\xi|^{-2s}|\mathcal{F}(\phi)(\xi)|$ is finite.
+  For (ii), the substitution $r=|z|^2/(4t)$ gives
+  \[
+    \frac1{\Gamma(s)}\int_0^\infty \mathcal{G}(z,t)t^{s-1}\,dt
+    =R_{d,s}(z),\qquad z\ne0.
+  \]
+  Applying Tonelli to the integral with $|\phi|$ and using (c)
+  justifies Fubini for $\phi$.
+
+  For the inverse identity, the integrable Fourier density in
+  \eqref{eq:inverse-continuous-fourier} remains integrable after
+  multiplication by $|\xi|^2$, so the potential belongs to
+  $C_b^2(\mathbb{R}^d)$. Applying
+  \eqref{eq:fractional-laplacian-heat-semigroup} to its inverse
+  Fourier integral yields the additional factor $|\xi|^{2s}$ by
+  \eqref{eq:fractional-power-scalar-identity}. The interchange is
+  justified by $\mathcal{F}(\phi)\in L^1(\mathbb{R}^d)$, since the
+  time integrand $1-e^{-t|\xi|^2}$ is nonnegative. The resulting
+  inverse Fourier integral is $\phi$.
+\end{proof}
+
+\section{Proofs for inverse powers of the discrete Laplacian}
+\label{app:inverse-discrete}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse-discrete-equivalence}]
+  On $Q_h$ we have $4|\xi|^2/\pi^2\leq\lambda_h(\xi)\leq|\xi|^2$.
+  The transform of $\Phi\in\ell^1(h\mathbb{Z}^d)$ is bounded, so
+  $\lambda_h^{-s}\mathcal{F}_h(\Phi)$ is integrable when $2s<d$.
+  Fourier inversion for the heat semigroup and
+  \eqref{eq:inverse-power-scalar} give \eqref{eq:inverse-discrete-fourier}
+  after Fubini. The change of variables $t=h^2\tau$ gives the scaled
+  expression in \eqref{eq:inverse-discrete-heat}.
+
+  The heat kernel satisfies $0<G_k(t)\leq G_0(t)\leq
+  \min\{1,U_dt^{-d/2}\}$ for $t>0$, with $U_d$ as in
+  Appendix~\ref{app:discrete-weight-bounds}. Positivity follows from
+  the nearest-neighbor expansion and the upper bound from the
+  Fourier integral. Consequently $\omega_0^{(-s)}(h)$ is finite
+  and bounds every weight. The convolution with $|\Phi|$ is
+  absolutely convergent, and Tonelli followed by Fubini gives
+  \eqref{eq:inverse-discrete-convolution}. Summing the weights first
+  in $k$ gives $h^{2s}\Gamma(s)^{-1}\int_0^\infty t^{s-1}\,dt$ by
+  the unit mass of $G(t)$, proving divergence of their total sum.
+
+  For the inverse identity, the bounded-function extension of
+  \eqref{eq:discrete-fractional-pointwise} acts on the plane wave
+  $e^{ihn\cdot\xi}$ by multiplication by $\lambda_h(\xi)^s$.
+  This follows from its semigroup formula and
+  \eqref{eq:fractional-power-scalar-identity}. The weights of the
+  positive power are summable, so we can apply it under the inverse
+  Fourier integral in \eqref{eq:inverse-discrete-fourier}. The two
+  multipliers cancel almost everywhere, giving $\Phi_n$ by inversion.
+\end{proof}
+
+\begin{proof}[Series and proof of Theorem~\ref{thm:inverse-weight-bounds}]
+  Expand the Bessel functions as in Appendix~\ref{app:discrete-bessel}.
+  All terms are nonnegative and the exponent in the Gamma integral is
+  $|k|_1+2|r|_1+s>0$. Tonelli and integration give
+  Remark~\ref{rem:inverse-discrete-series}, whose sum is finite by
+  \eqref{eq:inverse-discrete-convolution}.
+
+  Write $q=d/2-s>0$. With $L_d,U_d,T_d,M_d$ as in
+  Appendix~\ref{app:discrete-weight-bounds}, one may take
+  \[
+    A_{d,s}=\frac{L_d}{2\Gamma(s)\,q\,T_d^q},
+    \qquad
+    B_{d,s}=\frac{1}{\Gamma(s)}
+      \left(\max\left\{\frac1s,\frac{M_d}{1+s}\right\}
+        +\frac{U_d}{q}\right).
+  \]
+  Indeed, for $|k|\geq1$, use $G_k(t)\leq M_dt|k|^{-d-2}$
+  on $(0,|k|^2)$ and $G_k(t)\leq U_dt^{-d/2}$ on $(|k|^2,\infty)$.
+  Integration with $t^{s-1}$ gives
+  $\bigl(M_d/(1+s)+U_d/q\bigr)|k|^{-d+2s}$.
+  At $k=0$ use $G_0(t)\leq1$ up to time one and the same
+  large-time bound. For the lower bound, set $R=\max\{1,|k|\}$.
+  The heat kernel estimate in that appendix gives
+  $G_k(t)\geq (L_d/2)t^{-d/2}$ for $t\geq T_dR^2$, including
+  $k=0$. Integrating on this interval gives the stated $A_{d,s}$.
+
+  For the weighted summability condition in the remark after the
+  theorem, $(1+|n-m|)^{2s-d}\leq C_n(1+|m|)^{2s-d}$ for fixed
+  $n$. Thus the convolution with $|\Phi|$ is finite at each node,
+  which also gives convergence of the heat representation by
+  Tonelli and Fubini.
+\end{proof}
+
+\begin{proof}[One-dimensional formulas and sensitivity]
+  Set $m=|k|$. For $d=1$, factor the first term from the series
+  in Remark~\ref{rem:inverse-discrete-series}. Using
+  $(a)_{2r}=4^r(a/2)_r((a+1)/2)_r$, where $(a)_r$ denotes the
+  rising factorial, gives
+  \[
+    \omega_k^{(-s)}(h)=h^{2s}\frac{2^{-s-m}\Gamma(m+s)}{\Gamma(s)m!}
+      {}_2F_1\bigl(\tfrac{m+s}{2},\tfrac{m+1+s}{2};m+1;1\bigr).
+  \]
+  The excess of the lower parameter is $\tfrac12-s>0$.
+  Gauss summation \cite[Eq.~15.4.20]{DLMFGauss} and Gamma duplication
+  \cite[Eq.~5.5.5]{DLMFGamma}
+  give
+  \[
+    {}_2F_1\bigl(\tfrac{m+s}{2},\tfrac{m+1+s}{2};m+1;1\bigr)
+    =\frac{2^{m-s}\Gamma(m+1)\Gamma(\tfrac12-s)}
+           {\sqrt{\pi}\Gamma(m+1-s)}.
+  \]
+  This yields the first line of \eqref{eq:inverse-one-dimensional-weights}.
+  Setting $m=0$ in the Bessel series form and applying
+  Chu--Vandermonde \cite[Eq.~15.4.24]{DLMFGauss} to the ratio
+  gives the second line, since
+  \[
+    \frac{\omega_k^{(-s)}(h)}{\omega_0^{(-s)}(h)}
+      =\frac{(s)_m}{(1-s)_m}
+      ={}_2F_1(-m,1-2s;1-s;1).
+  \]
+  The same positive product gives the ratio in
+  \eqref{eq:inverse-one-dimensional-recurrence}.
+
+  The roundoff analysis in Appendix~\ref{app:one-dimensional-weights}
+  applies to the product of successive ratios. Each step with normally
+  ranged intermediates contributes a factor $1+O(u)$, while the
+  exact ratio is between zero and one. In the Gamma quotient,
+  all factors other than $\Gamma(\tfrac12-s)$ extend smoothly to
+  positive finite values at $s=\tfrac12$ for fixed $k,h$.
+  The logarithmic derivative is therefore
+  $(\tfrac12-s)^{-1}+O(1)$. At $s=0$ and $k\ne0$, the factor
+  $1/\Gamma(s)$ instead gives a simple zero and logarithmic derivative
+  $1/s+O(1)$. These estimates give
+  Remark~\ref{rem:inverse-one-dimensional-sensitivity}.
+\end{proof}
+
+\begin{proof}[Two-dimensional series and hypergeometric formulas]
+  For $m,n\geq0$, put $M=m+n$. Apply the Vandermonde identity
+  from Appendix~\ref{app:two-dimensional-recurrence} to the
+  terms with $r_1+r_2=r$ in Remark~\ref{rem:inverse-discrete-series}.
+  The unit-grid series then has terms
+  \[
+    a_r^{(m,n)}=\frac{4^{-s-M}}{\Gamma(s)}
+      \frac{\Gamma(2r+M+s)(2r+M)!}
+           {16^r r!(r+M)!(r+m)!(r+n)!}.
+  \]
+  In particular, this gives the three single-index starting series.
+  Dividing by the first term gives
+  \[
+    \frac{a_r^{(m,n)}}{a_0^{(m,n)}}
+    =\frac{(M+s)_{2r}(M+1)_{2r}}
+           {16^r(M+1)_r(m+1)_r(n+1)_r\,r!}.
+  \]
+  Duplicating both rising factorials in the numerator gives the
+  \({}_4F_3\) series \cite[Eq.~16.2.1]{DLMFHypergeometric}. Evenness
+  in each coordinate gives the absolute values for general $m,n$,
+  and multiplication by $h^{2s}$ gives the mesh factor.
+
+  For the formula with Gauss functions, use
+  \[
+    {}_2F_1(-M,1-s;1;1)=\frac{(s)_M}{M!},
+    \qquad {}_2F_1(-m,-n;1;1)=\binom{M}{m}
+  \]
+  by Chu--Vandermonde \cite[Eq.~15.4.24]{DLMFGauss}. Their product
+  replaces the Gamma and factorial quotient in $a_0^{(m,n)}$.
+  Applying the Gamma recurrence to the first term gives its
+  positive updates in $m$ and $n$.
+
+  Setting $a_r=a_r^{(0,0)}$ gives the stated consecutive-term ratio.
+  From the same formula,
+  \[
+    a_r^{(1,0)}=u_r a_r,\qquad a_r^{(1,1)}=v_r u_r a_r,\qquad
+    u_r=\frac{(2r+s)(2r+1)}{4(r+1)^2},\quad
+    v_r=\frac{2r+s+1}{2(r+2)} .
+  \]
+  These are the factors in the joint series. At the three starting
+  indices one upper and one lower parameter in \({}_4F_3\) cancel,
+  giving the three \({}_3F_2\) formulas.
+\end{proof}
+
+\begin{proof}[Two-dimensional recurrence and reduction to two evaluations]
+  Let $c_{m,n}=\omega_{(m,n)}^{(-s)}(1)$. By the Fourier formula for
+  the grid delta these are the Fourier coefficients of
+  $\lambda_1^{-s}$. The identity
+  \[
+    \partial_{\xi_j}\lambda_1^{1-s}
+      =(1-s)\lambda_1^{-s}\,\partial_{\xi_j}\lambda_1
+  \]
+  can be integrated by parts on the torus. One may remove a ball
+  of radius $\rho$ around zero and pass to the limit, since the
+  boundary term is $O(\rho^{3-2s})$ and the derivative is locally
+  integrable. Using $\lambda_1=4-2\cos\xi_1-2\cos\xi_2$ and the
+  coefficient shifts from its exponentials gives
+  \[
+    \begin{aligned}
+      (m+1-s)c_{m+1,n}+m\,c_{m,n+1}
+      &=4m\,c_{m,n}-(m-1+s)c_{m-1,n}-m\,c_{m,n-1},\\
+      n\,c_{m+1,n}+(n+1-s)c_{m,n+1}
+      &=4n\,c_{m,n}-n\,c_{m-1,n}-(n-1+s)c_{m,n-1}.
+    \end{aligned}
+  \]
+  Solving with determinant $(1-s)(m+n+1-s)>0$ gives
+  \eqref{eq:inverse-two-dimensional-recurrence}. In particular,
+  $(2-s)c_{2,0}=4c_{1,0}-s c_{0,0}-2c_{1,1}$.
+
+  For the second relation, let $b_r=a_r^{(1,0)}$ and write
+  $U_r=(2r+1+s)/(2(r+2))$ and $V_r=(r+1)/(r+2)$.
+  The terms at $(1,1)$ and $(2,0)$ are $U_r b_r$ and
+  $U_rV_r b_r$, respectively. Substitution of their ratios gives
+  \[
+    \bigl[(2-s)U_rV_r+(4-s)U_r-2(1+s)\bigr]b_r
+    =4r b_r-4(r+1)b_{r+1}.
+  \]
+  By the Gamma ratio and Stirling estimates below, $b_r=O(r^{s-2})$.
+  Summing and taking the limit therefore gives
+  $(2-s)c_{2,0}+(4-s)c_{1,1}=2(1+s)c_{1,0}$.
+  Combining with the recurrence at $(1,0)$ yields
+  \eqref{eq:inverse-two-dimensional-two-seeds}.
+\end{proof}
+
+\begin{proof}[Truncation and propagation of the starting errors]
+  The factors $u_r,v_r$ of the joint series belong to $(0,1)$, giving
+  the ordering of the three tails. Also,
+  \[
+    \begin{aligned}
+      \frac{a_{r+1}}{a_r}
+      &=\left(1-\frac{1-s/2}{r+1}\right)
+        \left(1-\frac{1-s}{2(r+1)}\right)
+        \left(1-\frac{1}{2(r+1)}\right)\\
+      &\leq \exp\left(-\frac{2-s}{r+1}\right)
+        \leq\frac{r+1}{r+3-s}.
+    \end{aligned}
+  \]
+  It follows that $(1-s)a_r\leq(r+2-s)a_r-(r+3-s)a_{r+1}$.
+  The Gamma ratio asymptotic \cite[Eq.~5.11.12]{DLMFGamma} and
+  Stirling's formula give
+  \[
+    a_r=\frac{4^{-s}}{\Gamma(s)}
+       \frac{\Gamma(2r+s)}{\Gamma(2r+1)}
+       \left(2^{-2r}\binom{2r}{r}\right)^2
+    =O(r^{s-2}).
+  \]
+  Summing the telescoping inequality from $R+1$ to infinity proves
+  \eqref{eq:inverse-two-dimensional-seed-error} and gives
+  $B_R=O(R^{s-1})$.
+
+  By linearity the coefficients $L_k^{(i,j)}$ give the error
+  from the three starting errors. Their sum is one since the
+  recurrence reproduces constants. Hence
+  \[
+    E_k=\varepsilon_{1,0}
+      +L_k^{(0,0)}(\varepsilon_{0,0}-\varepsilon_{1,0})
+      +L_k^{(1,1)}(\varepsilon_{1,1}-\varepsilon_{1,0}).
+  \]
+  For $r\geq R+1$, the identity for $u_r$ gives
+  $1-u_r\leq(3-s)/(2(R+2))$, and $1-v_r\leq(3-s)/(2(R+3))$.
+  Using these inequalities in the tails gives
+  $\varepsilon_{0,0}-\varepsilon_{1,0}\leq
+    (3-s)B_R/(2(R+2))$ and
+  $\varepsilon_{1,0}-\varepsilon_{1,1}\leq(3-s)B_R/(2(R+3))$.
+  These prove \eqref{eq:inverse-two-dimensional-propagation-error}.
+  Substitution of
+  $\delta_{0,0}=2(1-s)\delta_{1,0}/s+(2-s)\delta_{1,1}/s$
+  from \eqref{eq:inverse-two-dimensional-two-seeds} into the
+  linear error formula gives the two effective coefficients.
+\end{proof}
+
+\paragraph{Numerical evaluation for Remark~\ref{rem:inverse-two-dimensional-binary64}.}
+For $s=\tfrac12$ the reference values use the Fourier coefficients
+of $\lambda_1^{-1/2}$. By reflection the integrals are over
+$[0,\pi]^2$. Split this square along its diagonal and set
+$(\xi_1,\xi_2)=(\pi v,\pi vu)$ on the triangle
+$0\leq\xi_2\leq\xi_1\leq\pi$. The factor $v$ from the Jacobian
+cancels the singularity of $\lambda_1^{-1/2}$ at $v=0$.
+Interchanging coordinates handles the second triangle. Tensor
+Gauss--Legendre quadrature with $88$ and $96$ nodes per direction
+in 256-bit arithmetic gave the same binary64 starting values
+in the order $(0,0)$, $(1,0)$, $(1,1)$
+\[
+  \texttt{0.6428822482944577},\qquad
+  \texttt{0.16383654895303268},\qquad
+  \texttt{0.1050697167961308}.
+\]
+For the binary64 runs the numerator is evaluated from left to right
+with separate products, additions and subtractions. The truncation
+example uses the same arithmetic and accumulates the joint series
+from $r=0$ to $r=R$ in increasing order.
+
+\section{Proofs of consistency for the inverse powers}
+\label{app:inverse-consistency}
+
+\paragraph{Comparison of the heat kernels.}
+Let $b(x)=\prod_{j=1}^d(1-|x_j|)_+$ be the tensor product of the
+one-dimensional piecewise linear basis function. Its translates
+form a partition of unity and reproduce affine functions. Write
+\[
+  p_k(t)=\int_{\mathbb{R}^d}\mathcal{G}(k+y,t)b(y)\,dy,
+  \qquad D_k(t)=G_k(t)-p_k(t).
+\]
+Both kernels are even and sum to one. We use
+\begin{equation}
+  \label{eq:inverse-heat-kernel-comparison}
+  \sum_{k\in\mathbb{Z}^d}|k|^2|D_k(t)|\leq C_d\quad(t>0),
+  \qquad
+  \sum_{k\in\mathbb{Z}^d}|D_k(t)|\leq \frac{C_d}{t}\quad(t\geq1).
+\end{equation}
+For $0<t\leq1$ the first bound follows from the two second moments.
+The nearest-neighbor expansion gives $\sum_k|k|^2G_k(t)=2dt$,
+since a walk with $r$ steps of length one and mean zero has second
+moment $r$, and the mean number of steps is $2dt$.
+In the integral for $p_k$, the condition $b(y-k)\ne0$ implies
+$|k|\leq |y|+\sqrt d$. Summing with the partition of unity bounds
+its second moment by $C_d(1+t)$.
+
+For $t\geq1$ and any integer $N>d+2$, we show
+\begin{equation}
+  \label{eq:inverse-heat-kernel-local}
+  |G_k(t)-\mathcal{G}(k,t)|+|p_k(t)-\mathcal{G}(k,t)|
+  \leq C_{d,N}t^{-d/2-1}(1+|k|/\sqrt t)^{-N}.
+\end{equation}
+For $p_k$, Taylor expand $\mathcal{G}(k+y,t)$ to first order in
+$y$. The constant term integrates to $\mathcal{G}(k,t)$ and
+the linear term integrates to zero. On the bounded support of
+$b$, the Gaussian second derivative is bounded by the
+right-hand side of \eqref{eq:inverse-heat-kernel-local}.
+
+For $G_k(t)$ use Fourier inversion and a smooth cutoff equal to
+one near $\xi=0$ and supported in the interior of $Q_1$.
+Off the cutoff, integration by parts in a coordinate of largest
+$|k_j|$ bounds the Fourier integrals for the lattice and Gaussian
+kernels by $C_{d,N}e^{-ct}(1+|k|)^{-N}$. Indeed the symbols are
+bounded below away from zero there, their differentiated
+exponentials have $L^1$ bounds $C_{d,N}e^{-ct}$ through order $N$,
+and the lattice integrand is periodic at the boundary.
+
+On the cutoff put $\eta=\sqrt t\,\xi$ and
+$r(\xi)=\lambda_1(\xi)-|\xi|^2$. The scaled difference is obtained
+from
+\[
+  e^{-t\lambda_1(\xi)}-e^{-t|\xi|^2}
+  =-t\,r(\xi)\int_0^1
+    e^{-t((1-\theta)|\xi|^2+\theta\lambda_1(\xi))}\,d\theta .
+\]
+Taylor expansion of the symbol gives
+$|\partial^\gamma r(\xi)|\leq C_\gamma|\xi|^{4-|\gamma|}$ for
+$|\gamma|\leq4$, and bounded higher derivatives on the cutoff.
+Consequently $t\,r(\eta/\sqrt t)$ and each of its $\eta$ derivatives
+through order $N$ are bounded by $C_{d,N}t^{-1}(1+|\eta|)^4$.
+The scaled quantity $t((1-\theta)|\xi|^2+\theta\lambda_1(\xi))$
+is bounded below by $c|\eta|^2$, and its derivatives grow at most
+polynomially in $|\eta|$, uniformly in $t\geq1$ and $\theta\in[0,1]$.
+Thus the scaled cutoff difference and its derivatives through
+order $N$ have $L^1(\mathbb{R}^d)$ norms bounded by $C_{d,N}t^{-1}$.
+Integrating by parts against $e^{ik\cdot\eta/\sqrt t}$ and including
+the Jacobian $t^{-d/2}$ proves \eqref{eq:inverse-heat-kernel-local}.
+Summing it with weights $1$ and $|k|^2$ proves
+\eqref{eq:inverse-heat-kernel-comparison} for $t\geq1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse-consistency}]
+  For a grid function $\Phi$ with finite support, define its
+  multilinear interpolant by
+  \[
+    (\mathcal I_h\Phi)(x)=\sum_{m\in\mathbb{Z}^d}\Phi_m b(x/h-m).
+  \]
+  At the nodes the heat evolution of the interpolant at time $h^2t$
+  is the convolution of $p_k(t)$ with $\Phi$, by the scaling of
+  $\mathcal{G}$. If $\Phi_n=\phi(hn)$ with $\phi\in C_b^2(\mathbb{R}^d)$,
+  evenness and zero mass give
+  \[
+    \begin{aligned}
+      e^{h^2t\Delta_h}[\Phi]_n
+        -e^{h^2t\Delta}[\mathcal I_h\Phi](hn)
+      &=\sum_k D_k(t)\Phi_{n-k}\\
+      &=\frac12\sum_k D_k(t)
+             \bigl(\Phi_{n-k}+\Phi_{n+k}-2\Phi_n\bigr).
+    \end{aligned}
+  \]
+  By Taylor's formula and the first estimate in
+  \eqref{eq:inverse-heat-kernel-comparison}, the right-hand side is
+  bounded by $C_d h^2\|D^2\phi\|_{L^\infty(\mathbb{R}^d)}$
+  for every $t>0$. The second estimate gives the alternative bound
+  $C_dt^{-1}\|\phi\|_{L^\infty(\mathbb{R}^d)}$ for $t\geq1$.
+  In the fractional heat integral, split at unit-grid time $h^{-2}$.
+  The time factors are
+  \[
+    h^{2s}h^2\int_0^{h^{-2}}t^{s-1}\,dt=\frac{h^2}{s},
+    \qquad
+    h^{2s}\int_{h^{-2}}^\infty t^{s-2}\,dt
+      =\frac{h^2}{1-s}.
+  \]
+  This gives an $O(h^2)$ comparison of the inverse powers with
+  $\mathcal I_h\Phi$ on the continuous side.
+
+  For compactly supported data in a fixed cube, the positive
+  continuous and discrete heat bounds give
+  \[
+    \|(-\Delta)^{-s}\phi\|_{L^\infty(\mathbb{R}^d)}
+      +\|(-\Delta_h)^{-s}[\Phi]\|_{\ell^\infty(h\mathbb{Z}^d)}
+    \leq C_{d,s,R}\|\phi\|_{L^\infty(\mathbb{R}^d)}.
+  \]
+  In fact the kernels contract the supremum norm for short time.
+  For $t\geq1$ the continuous heat bound from
+  Appendix~\ref{app:inverse-continuous} and the discrete bound
+  $G_k(t/h^2)\leq U_d h^d t^{-d/2}$ give decay $t^{-d/2}$
+  times the corresponding $L^1(\mathbb{R}^d)$ or
+  $\ell^1(h\mathbb{Z}^d)$ norm. The volumes of the support and
+  of its grid cells are bounded uniformly for $h\leq1$.
+  Integrating is valid since $2s<d$.
+
+  Reproduction of affine functions and Taylor's formula give
+  \[
+    \|\mathcal I_h\Phi-\phi\|_{L^\infty(\mathbb{R}^d)}
+    \leq C_d h^2\|D^2\phi\|_{L^\infty(\mathbb{R}^d)}.
+  \]
+  The difference is supported in $[-R-1,R+1]^d$, so the continuous
+  potential bound and the heat comparison prove
+  \eqref{eq:inverse-consistency} for $\beta\geq2$.
+
+  For $0<\beta<2$, convolve $\phi$ with a smooth even mollifier
+  supported in the ball of radius $h$, and call the result $\phi_*$.
+  The centered second-difference bound for $C_b^\beta(\mathbb{R}^d)$
+  gives
+  \[
+    \|\phi-\phi_*\|_{L^\infty(\mathbb{R}^d)}
+        \leq C h^\beta\|\phi\|_{C_b^\beta(\mathbb{R}^d)},\qquad
+    \|D^2\phi_*\|_{L^\infty(\mathbb{R}^d)}
+        \leq C h^{\beta-2}\|\phi\|_{C_b^\beta(\mathbb{R}^d)}.
+  \]
+  The first estimate uses evenness and unit mass of the mollifier.
+  The second uses evenness and zero integral of its second
+  derivatives. Apply the quadratic estimate, which involves only
+  the supremum norms of the function and its Hessian, to $\phi_*$.
+  Apply the potential bounds to $\phi-\phi_*$, whose support stays
+  in a fixed cube. Their sum gives the stated rate $h^\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:inverse-consistency-sharpness}]
+  For the oscillatory family, the derivatives through order
+  $m=\lfloor\beta\rfloor$ have supremum bounds $C h^{\beta-m}$ at
+  order $m$. At a noninteger exponent the increments at that
+  order are bounded by $C h^{\beta-m}\min\{1,|z|/h\}$ for a shift
+  $z$, giving the uniform H\"older bound. At $\beta=1$ the
+  bounded first derivative is enough.
+  Since $\cos(2\pi n_1)=1$ on the grid, the normalized discrete
+  potential at the origin is that of the fixed samples of $\chi$,
+  which tends to $(-\Delta)^{-s}\chi(0)>0$ by
+  Theorem~\ref{thm:inverse-consistency}. By
+  \eqref{eq:inverse-continuous-kernel}, the normalized continuous
+  potential is the integral of $R_{d,s}(y)\chi(y)\cos(2\pi y_1/h)$.
+  It tends to zero by the Riemann--Lebesgue lemma, since
+  $R_{d,s}\chi\in L^1(\mathbb{R}^d)$.
+
+  For the fixed smooth example, $\mathcal{F}(\phi)=
+  |\mathcal{F}(\chi)|^2$ is nonnegative. The periodized Fourier
+  transform $\sum_{\ell\in\mathbb{Z}^d}
+  \mathcal{F}(\phi)(\xi+2\pi\ell/h)$ equals
+  $\mathcal{F}_h(\Phi)(\xi)$, since the series converges
+  absolutely and its Fourier coefficients are the samples
+  by Fourier inversion. Extend $\lambda_h$ periodically to
+  $\mathbb{R}^d$. The difference at zero in the order discrete
+  minus continuous is then
+  \[
+    \frac{1}{(2\pi)^d}\int_{\mathbb{R}^d}
+      \bigl(\lambda_h(\xi)^{-s}-|\xi|^{-2s}\bigr)
+      |\mathcal{F}(\chi)(\xi)|^2\,d\xi.
+  \]
+  The integral is absolutely convergent by $2s<d$ and rapid decay.
+  The integrand is nonnegative because $\lambda_h(\xi)\leq|\xi|^2$.
+  On any compact annulus avoiding zero,
+  \[
+    h^{-2}\bigl(\lambda_h(\xi)^{-s}-|\xi|^{-2s}\bigr)
+    \longrightarrow \frac{s}{12}\frac{\sum_{j=1}^d \xi_j^4}
+                                        {|\xi|^{2s+2}}
+  \]
+  uniformly by Taylor expansion. Since $\int\chi>0$,
+  $|\mathcal{F}(\chi)|$ stays positive on an annulus of small
+  radii. Integrating there gives the lower bound $c h^2$.
+\end{proof}
+
+\section{Proofs for the fractional gradient}
+\label{app:gradient-continuous}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gradient-continuous}]
+  For smooth compactly supported data,
+  $|\xi|^{1-2s}|\mathcal{F}(\phi)(\xi)|$ is integrable. This follows
+  from $2s<d+1$ at zero and rapid decay at infinity. This proves (a).
+  Inserting the Fourier representation of the heat semigroup into
+  \eqref{eq:gradient-continuous-heat}, Fubini and
+  \eqref{eq:inverse-power-scalar} give \eqref{eq:gradient-continuous-fourier}.
+  The same integrable density is the bound for the absolute
+  integral in Fubini.
+
+  For (b), the gradient of the Gaussian is odd. Hence
+  \[
+    \nabla e^{t\Delta}[\phi](x)
+      =\tfrac12\int_{\mathbb{R}^d}\nabla_z\mathcal{G}(z,t)
+        \bigl(\phi(x-z)-\phi(x+z)\bigr)\,dz .
+  \]
+  The H\"older or Lipschitz bound and Gaussian scaling give
+  $\|\nabla e^{t\Delta}[\phi]\|_{L^\infty(\mathbb{R}^d)}
+    \leq C t^{(\beta-1)/2}\|\phi\|_{C_b^\beta(\mathbb{R}^d)}$
+  for short times. For bounded data the bound is
+  $C t^{-1/2}\|\phi\|_{L^\infty(\mathbb{R}^d)}$.
+  At large times the Gaussian derivative has supremum norm
+  $C t^{-(d+1)/2}$, giving this decay times
+  $\|\phi\|_{L^1(\mathbb{R}^d)}$. These bounds are integrable against
+  $t^{s-1}$ at infinity since $2s<d+1$, and at zero if $\beta>1-2s$,
+  or if $2s>1$ for bounded data. Uniform convergence gives a
+  bounded continuous vector field. For $2s<d$, truncate
+  \eqref{eq:inverse-continuous-heat} at time $\varepsilon>0$.
+  The truncated potentials and their gradients converge uniformly
+  as $\varepsilon\downarrow0$ by the heat bounds, so
+  \eqref{eq:gradient-continuous-heat} is the gradient of the
+  limiting potential.
+
+  Since $\nabla_z\mathcal{G}(z,t)=-z\mathcal{G}(z,t)/(2t)$,
+  the substitution $r=|z|^2/(4t)$ gives
+  \[
+    \frac1{\Gamma(s)}\int_0^\infty\nabla_z\mathcal{G}(z,t)t^{s-1}\,dt
+      =\mathbf K_s(z),\qquad z\ne0.
+  \]
+  The integrand points in the same direction for all $t$ at fixed
+  $z$. The resulting absolute integral kernel has size
+  $C|z|^{-d-1+2s}$. Its product with
+  $|\phi(x-z)-\phi(x+z)|$ is integrable at zero by
+  $\beta>1-2s$, or by $2s>1$ for bounded data. At infinity use
+  boundedness of the kernel outside the unit ball and
+  $\phi\in L^1(\mathbb{R}^d)$. Fubini now gives the symmetrized
+  formula in (c). Oddness gives equality with the principal value
+  by symmetrizing the integral outside each ball about the origin.
+  Continuity follows from the equality with the heat formula.
+  When $2s>1$, integrability of the kernel at zero already gives
+  absolute convergence against $\phi(x-z)$.
+\end{proof}
+
+\section{Proofs for the discrete fractional gradients}
+\label{app:gradient-discrete}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gradient-discrete}]
+  The Fourier symbol of $d_{h,j}^\pm$ is $q_{h,j}^\pm$. On
+  $Q_h$ we have $|q_{h,j}^\pm(\xi)|\leq|\xi_j|$ and
+  $\lambda_h(\xi)\geq4|\xi|^2/\pi^2$. Thus
+  $|q_{h,j}^\pm|\lambda_h^{-s}$ is integrable near zero
+  because $2s<d+1$. Since $\mathcal F_h(\Phi)$ is bounded
+  for $\Phi\in\ell^1(h\mathbb{Z}^d)$, this proves absolute
+  convergence of \eqref{eq:gradient-discrete-fourier}.
+  Also $\sum_j|q_{h,j}^\pm|^2=\lambda_h$, giving the stated
+  multiplier domains on $\ell^2(h\mathbb{Z}^d)$.
+
+  Insert the Fourier representation of the differentiated heat
+  evolution into the integral in \eqref{eq:gradient-discrete-heat}.
+  Fubini follows by integrating
+  $t^{s-1}|q_{h,j}^\pm\mathcal F_h(\Phi)|e^{-t\lambda_h}$
+  using \eqref{eq:inverse-power-scalar}. This gives
+  \eqref{eq:gradient-discrete-fourier} directly. Scaling the
+  time variable by $h^2$ gives the second line of
+  \eqref{eq:gradient-discrete-heat}.
+
+  The unit-grid kernels $d_{1,j}^\pm G(t)$ are bounded
+  uniformly in $k$ for $0<t\leq1$ by the unit mass of $G(t)$.
+  For $t\geq1$ their Fourier integrals are bounded by
+  $Ct^{-(d+1)/2}$, using the factor $|q_{1,j}^\pm|\leq|\xi_j|$
+  and the Gaussian bound on $e^{-t\lambda_1}$. These estimates
+  are integrable against $t^{s-1}$. Together with
+  $\ell^1(h\mathbb{Z}^d)$ summability they justify interchanging
+  the grid sum and the time integral, proving
+  \eqref{eq:gradient-discrete-sum}. The shift relation between
+  forward and backward kernels is inherited from the differences.
+  When $2s<d$, the inverse heat integral is absolutely convergent,
+  and applying the finite differences under it gives the asserted
+  composition and the difference of its weights.
+\end{proof}
+
+\begin{proof}[Bessel formula, sign and positive series]
+  The product \eqref{eq:discrete-heat-bessel} gives
+  \eqref{eq:gradient-one-sided-bessel}. Evenness of each
+  Bessel factor gives the reflection of the forward weights
+  about $-\tfrac12$ in direction $j$.
+  In one coordinate the Poisson formula for $I_m$
+  \cite[Eq.~10.32.2]{DLMFBessel} and integration by parts give
+  \begin{equation}
+    \label{eq:gradient-positive-bessel-difference}
+    I_m(2t)-I_{m+1}(2t)
+    =\frac{t^m}{\sqrt{\pi}\Gamma(m+\tfrac12)}
+      \int_{-1}^1 e^{2tu}(1-u)(1-u^2)^{m-1/2}\,du .
+  \end{equation}
+  Indeed, using the Poisson formula for $I_{m+1}$ and
+  integrating the derivative of $(1-u^2)^{m+1/2}$ replaces
+  the factor $1$ in the integral for $I_m$ by $u$. The
+  endpoints vanish in this integration by parts. The displayed
+  difference is therefore positive for $m\geq0$ and $t>0$.
+
+  Apply the same Poisson representation to every factor in
+  \eqref{eq:gradient-one-sided-bessel} and put $v_i=(1+u_i)/2$.
+  Time integration gives the factor
+  $\Gamma(|m|_1+s)[4d(1-\sum_i v_i/d)]^{-|m|_1-s}$.
+  The $v_i$ factors are proportional to beta densities
+  with parameters $m_i+\tfrac12$ and $m_i+\tfrac12+\delta_{ij}$.
+  The beta normalizations and Gamma duplication give
+  \[
+    A_{j,m}(h)=h^{2s-1}c_m\,\mathbb E(1-U)^{-|m|_1-s},
+    \qquad
+    U=\frac{1}{d}\sum_{i=1}^d V_i ,
+  \]
+  where the $V_i$ are independent with those beta densities
+  and $c_m$ is as in \eqref{eq:gradient-positive-series}.
+  To see the prefactor explicitly, the change of variables
+  gives $2\,4^{|m|_1}$, including $1-u_j$, and each beta
+  factor after cancellation is
+  $\Gamma(m_i+\tfrac12+\delta_{ij})/
+     (\sqrt\pi\Gamma(2m_i+1+\delta_{ij}))$.
+  It equals $4^{-m_i}/m_i!$ for $i\ne j$ and half that for $i=j$.
+  Expanding $(1-U)^{-|m|_1-s}$ and taking beta moments
+  proves \eqref{eq:gradient-positive-series} by Tonelli,
+  since the original positive integral is finite. Consecutive
+  ratios of the rising factorials give the stated updates.
+
+  The sum of terms of total degree $N$ is proportional to
+  $(|m|_1+s)_N\mathbb E U^N/N!$. For each beta density,
+  \[
+    \mathbb E\,e^{-(N/d)(1-V_i)}
+      \leq C (N+1)^{-(m_i+1/2+\delta_{ij})}
+  \]
+  by splitting the integral at $1/2$ and integrating the
+  power of $1-v_i$ against the exponential. Since
+  $U^N\leq e^{-N(1-U)}$, independence and the Gamma ratio
+  bound give $O(N^{s-d/2-2})$ for the terms of total degree
+  $N$. Summing over $N>R$ gives the claimed tail.
+
+  Finally the recurrence \cite[Eq.~10.29.1]{DLMFBessel}
+  gives
+  $(G_{k+e_j}(t)-G_{k-e_j}(t))/2=-k_jG_k(t)/(2t)$.
+  Insert it into the average of \eqref{eq:gradient-discrete-sum}
+  and use $(1-s)|\Gamma(s-1)|=\Gamma(s)$ to obtain
+  \eqref{eq:gradient-weights-positive}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gradient-weight-bounds}]
+  Use $H_m(t)=I_m(2t)-I_{m+1}(2t)>0$ in one coordinate.
+  The weight in the integral \eqref{eq:gradient-positive-bessel-difference}
+  is $w_m(u)=(1-u)(1-u^2)^{m-1/2}$. Its product with
+  $1-u^2$ has derivative $-(1+(2m+2)u)w_m(u)$.
+  Integrating by parts therefore gives
+  \[
+    \frac{H_{m+1}(t)}{H_m(t)}
+     =\frac{\int_{-1}^1 e^{2tu}(1+(2m+2)u)w_m(u)\,du}
+            {(2m+1)\int_{-1}^1 e^{2tu}w_m(u)\,du}
+     \leq\frac{2m+3}{2m+1}.
+  \]
+  Multiplying by the other Bessel factors and integrating
+  in time gives the same inequality between the positive
+  weights at $m$ and $m+e_j$, with $m_j$ in place of the
+  scalar $m$. At the lattice index $\ell=m+e_j$,
+  \eqref{eq:gradient-weights-positive} implies
+  $A_{j,m}+A_{j,\ell}=2(m_j+1)P_\ell$, all at spacing $h$.
+  Thus
+  \[
+    (m_j+\tfrac12)P_\ell(h)\leq A_{j,m}(h)
+       \leq 2(m_j+1)P_\ell(h).
+  \]
+  Since $|m+e_j/2|\leq|\ell|\leq2|m+e_j/2|$, the
+  two-sided positive-power bounds for $P_\ell$ give the
+  stated constants. Reflection and the shift of the backward
+  kernel give the bounds at all indices.
+
+  A finite set symmetric in the $j$th coordinate about
+  the shifted origin cancels the signed sum for this
+  component. For $2s<1$, the upper bound is summable on
+  the whole grid. For $2s\geq1$, summing the lower bound
+  on a cone where $|(r_{j,k}^\pm)_j|$ is comparable to
+  $|r_{j,k}^\pm|$ gives divergence.
+  For the weighted data class in the text, the input has
+  at most polynomial growth. The heat convolutions at
+  fixed time converge by the moments of the nearest-neighbor
+  expansion. The gradient kernel in time has a fixed sign
+  for each component and index by
+  \eqref{eq:gradient-positive-bessel-difference} and reflection.
+  The absolute time integrals are the magnitudes of the weights,
+  after scaling. Their two-sided decay therefore gives the claimed
+  absolute convergence by Tonelli, using
+  $1+|n-m|\asymp 1+|m|$ at any fixed node $n$.
+\end{proof}
+
+\begin{proof}[One-dimensional formulas and sensitivity]
+  In dimension one, \eqref{eq:gradient-positive-series} reads
+  \[
+    A_m(h)=h^{2s-1}\frac{(s)_m}{4^{m+s}m!}\,
+      {}_2F_1\bigl(m+s,m+\tfrac12;2m+2;1\bigr).
+  \]
+  Gauss summation \cite[Eq.~15.4.20]{DLMFGauss} and Gamma
+  duplication \cite[Eq.~5.5.5]{DLMFGamma}
+  give the Gamma expression in
+  \eqref{eq:gradient-one-dimensional-weights}.
+  Applying the same identities at
+  $(s/2,(1+s)/2;2;1)$ gives the stated hypergeometric
+  expression for $A_0(h)$. Dividing $A_m(h)$ by $A_0(h)$
+  gives $(s)_m/(2-s)_m$, which is the terminating Gauss
+  series by Chu--Vandermonde. The Gamma recurrence gives
+  \eqref{eq:gradient-one-dimensional-recurrence}.
+
+  When $2s<1$, the sum of $A_m(h)$ for $m\geq0$ telescopes
+  to $\omega_0^{(-s)}(h)/h$ by decay of the inverse weights.
+  Reflection doubles this value for the full absolute sum.
+  For a component of the higher-dimensional kernel, sum
+  the nonnegative Bessel integrand over the transverse
+  coordinates. The other one-dimensional heat kernels
+  each have mass one. This gives the same absolute sum.
+
+  The recurrence multiplies the exact weight and the
+  initial error by the same product of ratios. Each
+  rounded update contributes a relative factor $1+O(u)$,
+  as in Appendix~\ref{app:one-dimensional-weights}.
+  The first ratio $s/(2-s)$ vanishes linearly at zero.
+  For any fixed $m\geq1$, the later ratios and $A_0(h)$
+  extend smoothly to positive values there. Thus
+  $\partial_s\log A_m(h)=1/s+O(1)$ as $s\downarrow0$,
+  giving the stated first-order sensitivity.
+\end{proof}
+
+\begin{proof}[Two-dimensional formulas and propagation of errors]
+  In dimension two the double series
+  \eqref{eq:gradient-positive-series} has precisely the parameters
+  of the displayed $F_2$ function. The positive time integral
+  establishes convergence at $(\tfrac12,\tfrac12)$.
+  Computing the inverse weights in
+  \eqref{eq:inverse-two-dimensional-recurrence} and taking their
+  difference gives the forward weights by
+  Theorem~\ref{thm:gradient-discrete} and scaling.
+  By linearity the exact propagated error is
+  $h^{2s-1}\sum_{a,b}\Delta L^{(a,b)}\varepsilon_{a,b}$.
+  Since the coefficients at each node sum to one, their
+  differences sum to zero. Subtracting the common
+  $\varepsilon_{1,0}$ leaves differences bounded by
+  $(3-s)B_R/(2(R+2))$ and $(3-s)B_R/(2(R+3))$,
+  as shown in Appendix~\ref{app:inverse-discrete}.
+  This proves \eqref{eq:gradient-two-dimensional-propagation}.
+  Substituting \eqref{eq:inverse-two-dimensional-two-seeds}
+  into the same linear error identity gives the two
+  effective coefficients.
+
+  In Remark~\ref{rem:gradient-binary64}, the binary64
+  subtraction uses the inverse recurrence values at
+  $(24,0)$ and $(25,0)$ from the two runs with the initial
+  data described in Appendix~\ref{app:inverse-discrete}.
+  The reference is the difference of the two Fourier
+  coefficients evaluated by the same triangular quadrature.
+\end{proof}
+
+\section{Proofs of consistency for the fractional gradients}
+\label{app:gradient-consistency}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gradient-consistency}]
+  Let $b$ and $\mathcal I_h\Phi$ be the multilinear basis and
+  interpolant in Appendix~\ref{app:inverse-consistency}. They
+  reproduce affine functions. On the unit grid define
+  \[
+    J_{j,k}^\pm(t)=d_{1,j}^\pm[G(t)]_k-
+         \int_{\mathbb R^d}\partial_j\mathcal G(k+y,t)b(y)\,dy .
+  \]
+  Each of the two kernels has signed sum zero and first
+  moment $-\delta_{j\ell}$ in coordinate $\ell$.
+  For the discrete kernel this follows by shifting the
+  index in each difference. For the continuous kernel,
+  use $\sum_k b(z-k)=1$ and $\sum_k k_\ell b(z-k)=z_\ell$
+  under the integral and integrate by parts.
+  Thus the zeroth and first moments of $J^\pm$ vanish.
+
+  We use the moment bounds
+  \begin{equation}
+    \label{eq:gradient-first-order-heat-comparison}
+    \sum_k |k|^2|J_{j,k}^\pm(t)|\leq C_d\quad(t>0),\qquad
+    \sum_k |J_{j,k}^\pm(t)|\leq C_d/t\quad(t\geq1).
+  \end{equation}
+  For $t\leq1$ the discrete estimate follows from the
+  second moments of the shifted nearest-neighbor kernels.
+  For the integral kernel, move the derivative to the
+  Lipschitz function $b$ by integration by parts. The
+  differentiated translates are bounded with bounded
+  overlap and are supported where $|k|\leq|z|+\sqrt d$.
+  This bounds their contribution by the zeroth and
+  second Gaussian moments.
+
+  For $t\geq1$, apply
+  \eqref{eq:inverse-heat-kernel-local} at $k$ and its
+  neighboring index to replace the discrete heat kernels
+  by the Gaussian. The resulting error is bounded by
+  $C_{d,N}t^{-d/2-1}(1+|k|/\sqrt t)^{-N}$.
+  A first difference of the Gaussian differs from its
+  derivative at $k$ by the same bound, by its second
+  derivative estimate and Taylor's formula. The integral
+  of $\partial_j\mathcal G(k+y,t)$ against $b(y)$ also
+  differs from that derivative by the same bound, since
+  $b$ has unit integral and bounded support. Summation
+  with weights $1$ and $|k|^2$, choosing $N>d+2$, proves
+  \eqref{eq:gradient-first-order-heat-comparison}.
+
+  By scaling and the heat formula, the difference between
+  $\mathcal D_{h,s}^{\pm}[\Phi]_n$ and
+  $\mathcal D_s(\mathcal I_h\Phi)(hn)$ in component $j$ is
+  \[
+    \frac{h^{2s-1}}{\Gamma(s)}
+    \int_0^\infty\sum_k J_{j,k}^\pm(t)\Phi_{n-k}\,t^{s-1}\,dt .
+  \]
+  The compactly supported interpolant is Lipschitz, hence
+  lies in the H\"older class required by
+  Theorem~\ref{thm:gradient-continuous}.
+  Subtract the affine Taylor polynomial at $hn$ under
+  the sum. The remainder is bounded by
+  $Ch^2|k|^2\|D^2\phi\|_{L^\infty(\mathbb R^d)}$.
+  Consequently \eqref{eq:gradient-first-order-heat-comparison}
+  bounds the sum by $Ch^2\|D^2\phi\|_{L^\infty(\mathbb R^d)}$
+  for all $t$ and by $Ct^{-1}\|\phi\|_{L^\infty(\mathbb R^d)}$
+  for $t\geq1$. Split the time integral at $h^{-2}$.
+  The factors are
+  \[
+    h^{2s-1}h^2\int_0^{h^{-2}}t^{s-1}\,dt=\frac{h}{s},
+    \qquad
+    h^{2s-1}\int_{h^{-2}}^\infty t^{s-2}\,dt=\frac{h}{1-s}.
+  \]
+
+  Finally, $e_h=\mathcal I_h\Phi-\phi$ has supremum
+  norm at most $Ch^2\|D^2\phi\|_{L^\infty(\mathbb R^d)}$
+  by affine reproduction. Applying the same remainder
+  bound to the differentiated basis on each cell gives
+  a Lipschitz seminorm at most
+  $Ch\|D^2\phi\|_{L^\infty(\mathbb R^d)}$.
+  The bound holds globally by continuity across the
+  cell boundaries. Its support stays in $[-R-1,R+1]^d$.
+  In the symmetric integral for $\mathcal D_s e_h$, on
+  $|z|\leq1$ the Lipschitz bound gives an integrable
+  radial majorant proportional to $h\,r^{2s-1}$.
+  On $|z|>1$ use the bounded kernel and the
+  $L^1(\mathbb R^d)$ norm of $e_h$, which is $O(h^2)$.
+  This gives \eqref{eq:gradient-consistency} in all dimensions.
+\end{proof}
+
+\begin{proof}[Proof of Remark~\ref{rem:gradient-consistency-sharpness}]
+  The periodization of $\mathcal F(\phi)$ is
+  $\mathcal F_h(\Phi)$, as in the proof of
+  Remark~\ref{rem:inverse-consistency-sharpness}.
+  Extend the discrete multiplier periodically. Then the
+  componentwise error at a node is the inverse Fourier
+  integral of
+  \[
+    \bigl(q_{h,j}^\pm\lambda_h^{-s}-i\xi_j|\xi|^{-2s}\bigr)
+     \mathcal F(\phi)(\xi)
+  \]
+  evaluated at that node. On $Q_h$ the multiplier
+  difference divided by $h$ is bounded by
+  $C|\xi|^{2-2s}$, by Taylor's formula and
+  $\lambda_h\asymp|\xi|^2$. At each fixed $\xi\ne0$,
+  the limit is $\mp\tfrac12\xi_j^2|\xi|^{-2s}$,
+  from $q_{h,j}^\pm=i\xi_j\mp \tfrac h2\xi_j^2+O(h^2|\xi_j|^3)$.
+  The integral outside $Q_h$, after division by $h$,
+  tends to zero. For the lattice multiplier this follows
+  from its $L^1(Q_h)$ norm $C h^{2s-1-d}$ and the bound
+  $C_Nh^N(1+|\ell|)^{-N}$ on $\mathcal F(\phi)$ in
+  each shifted cube $Q_h+2\pi\ell/h$, $\ell\ne0$.
+  Choose $N>d+2-2s$ and use rapid decay for the continuous
+  multiplier as well. Dominated convergence in the
+  Fourier integrals now yields the leading term
+  uniformly on the grid.
+
+  If $\phi\geq0$ is any nonzero smooth compactly
+  supported function, then $\mathcal F(\phi)$ stays
+  nonzero near zero. The multiplier
+  $-\xi_j^2|\xi|^{-2s}\mathcal F(\phi)$ is nonzero
+  on an open set. By Fourier injectivity,
+  $\partial_{x_j}(\mathcal D_s\phi)_j$ is nonzero
+  somewhere, and continuity gives the lower bound
+  at grid nodes approaching such a point.
+\end{proof}
+
+\section{Proofs of the composition identities}
+\label{app:operator-relations}
+
+\begin{proof}[Powers and inverse identities]
+  Fourier transformation identifies the Hilbert-space
+  powers with multiplication by $\mu^a$. The set
+  $\{\mu=0\}$ has measure zero. For the product to
+  act on $f$, first $\mu^b$ times its transform must
+  be square integrable, and then the product with
+  $\mu^a$ must be square integrable. This gives
+  \eqref{eq:composition-of-powers} and the two
+  spectral inverse identities.
+
+  In the pointwise range $2s<d$, the identity
+  $A^sA^{-s}f=f$ was proved in
+  Appendices~\ref{app:inverse-continuous}
+  and \ref{app:inverse-discrete}.
+  For the other order, a smooth compactly supported
+  $\phi$ has $(-\Delta)^s\phi$ in
+  $L^1(\mathbb R^d)\cap L^\infty(\mathbb R^d)$
+  by the positive heat formula, as in
+  Appendix~\ref{app:proofs}. Its Fourier transform
+  is $|\xi|^{2s}\mathcal F(\phi)(\xi)$.
+  Apply the inverse heat formula to this function
+  and use \eqref{eq:inverse-power-scalar}. Fubini
+  is valid because multiplying this Fourier
+  density by $|\xi|^{-2s}$ gives the integrable
+  transform of $\phi$. The resulting inverse
+  Fourier integral equals $\phi$ pointwise.
+  On the grid, the positive weights are summable,
+  so $(-\Delta_h)^s$ maps $\ell^1(h\mathbb Z^d)$
+  into itself. Applying the inverse Fourier
+  formula \eqref{eq:inverse-discrete-fourier} then
+  cancels the positive multiplier and recovers
+  the original data at every node.
+\end{proof}
+
+\begin{proof}[Divergence and adjoint compositions]
+  Let $g(\xi)=i\xi$ in the continuous case or
+  $g(\xi)=q_h^\pm(\xi)$ for the chosen grid
+  differences. In both cases $|g|^2=\mu$.
+  On the grid $\overline{q_{h,j}^\pm}=-q_{h,j}^\mp$,
+  so the adjoint and mixed divergence identities
+  follow by multiplying the symbols. In the
+  continuous case the conjugate symbol is
+  $-i\xi$, giving $\nabla^*=-\operatorname{div}$.
+
+  For the pointwise identities, absolute Fourier
+  integrability after multiplication by $|\xi|$
+  holds for $\phi\in C_c^\infty(\mathbb R^d)$.
+  On the grid one can apply the finite differences
+  inside \eqref{eq:gradient-discrete-fourier}.
+  In both cases the divergence of the fractional
+  gradient has multiplier $-\mu\,\mu^{-s}=-\mu^{1-s}$.
+  This proves \eqref{eq:gradient-divergence}
+  throughout the parameter range. The curl-free
+  identities follow because the $i,j$ symbols
+  are the symmetric products $g_i g_j\mu^{-s}$.
+
+  The fractional gradient has symbol $g\mu^{-t}$
+  and domain $D(A^{1/2-t})$ by $|g|^2=\mu$.
+  The adjoint of $T_s$ has symbol
+  $\mu^{-s}\overline g\cdot$ on vector fields for
+  which this expression applied to their transform
+  is square integrable. This follows by testing
+  against functions with Fourier support in compact
+  subsets of $\{\mu>0\}$ and using Plancherel.
+  The same symbol gives $A^{-s}T_0^*$ on the
+  domain of that composition.
+  Hence $T_s^*$ acts on $T_t f$ precisely when
+  $f$ is in $D(A^{1/2-t})$ and
+  $\mu^{1-s-t}$ times its transform is square
+  integrable. This proves
+  \eqref{eq:gradient-adjoint-composition}.
+  For $s=t$, $D(A^{1-2s})$ is contained in
+  $D(A^{1/2-s})$, since $x\leq1+x^2$ for
+  $x=\mu^{1-2s}$. This gives equality of domains
+  for the two factorizations. Finally, multiplying
+  the symbol of $T_s$ by $\mu^a$ gives that of
+  $T_{s-a}$ whenever the composition is defined.
+\end{proof}
+
+\bibliographystyle{abbrv}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\bibliography{references}
+
+\end{document}

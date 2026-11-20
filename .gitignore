@@ -1,0 +1,12 @@
+# LaTeX build products. The compiled notes are published through GitHub
+# releases (see .github/workflows/lecture-notes.yml), not tracked in git.
+lecture_notes/*.aux
+lecture_notes/*.bbl
+lecture_notes/*.blg
+lecture_notes/*.fdb_latexmk
+lecture_notes/*.fls
+lecture_notes/*.log
+lecture_notes/*.out
+lecture_notes/*.toc
+lecture_notes/*.synctex.gz
+lecture_notes/*.pdf

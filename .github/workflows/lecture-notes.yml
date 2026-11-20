@@ -1,0 +1,49 @@
+name: Lecture notes
+
+# Compiles lecture_notes/lecture_notes.tex.
+# - On every version tag (v*): attaches the PDF to the GitHub release of that
+#   tag, creating the release if it does not exist yet.
+# - On a manual run from a branch: only compiles and stores the PDF as a
+#   workflow artifact (no release).
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compile the notes
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: lecture_notes
+          root_file: lecture_notes.tex
+
+      - name: Store the PDF as a workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: lecture_notes
+          path: lecture_notes/lecture_notes.pdf
+          if-no-files-found: error
+
+      - name: Attach the PDF to the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" lecture_notes/lecture_notes.pdf --clobber
+          else
+            gh release create "$TAG" lecture_notes/lecture_notes.pdf \
+              --title "$TAG" --generate-notes --verify-tag
+          fi
