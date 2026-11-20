@@ -21,7 +21,7 @@ precedence.
 
 ## What this is
 
-`PowersDiscreteLaplacian.jl` is a Julia package that computes the weights of the
+`DiscreteLaplacianPowers.jl` is a Julia package that computes the weights of the
 fractional powers of the standard finite-difference Laplacian `-Δ_h` on the
 grid `hℤ^d`, for `d = 1` and `d = 2`. It covers both signs of the exponent,
 with `0 < s < 1`:
@@ -50,7 +50,7 @@ is no `LICENSE` file.
 | --- | --- |
 | `lecture_notes/lecture_notes.tex` | The mathematics. This is the specification. |
 | `lecture_notes/references.bib` | Bibliography of the notes. |
-| `src/PowersDiscreteLaplacian.jl` | Module, exports, includes. |
+| `src/DiscreteLaplacianPowers.jl` | Module, exports, includes. |
 | `src/arguments.jl` | Argument checks, result type, the final scaling by the power of `h`. |
 | `src/dimension1.jl` | `d = 1`: closed forms and two-term recurrences. |
 | `src/bessel.jl` | Scaled Bessel functions `exp(-z) I_m(z)` for all orders at once. |

@@ -1,4 +1,4 @@
-# PowersDiscreteLaplacian.jl
+# DiscreteLaplacianPowers.jl
 
 Weights of the fractional powers $(-\Delta_h)^{s}$ and $(-\Delta_h)^{-s}$ of
 the discrete Laplacian on a uniform grid, in dimensions $d=1$ and $d=2$.
@@ -10,13 +10,13 @@ current stable release.
 
 ```julia
 using Pkg
-Pkg.add(url = "https://github.com/dgomezcastro/PowersDiscreteLaplacian.jl")
+Pkg.add(url = "https://github.com/dgomezcastro/DiscreteLaplacianPowers.jl")
 ```
 
 ## Usage
 
 ```julia
-using PowersDiscreteLaplacian
+using DiscreteLaplacianPowers
 
 s, h = 0.4, 0.1
 
