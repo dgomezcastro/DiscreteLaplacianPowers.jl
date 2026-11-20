@@ -203,9 +203,9 @@ See \hyperref[app:discrete-heat-equivalence]{Appendix~\ref*{app:discrete-heat-eq
 for the proof.
 
 \paragraph{Pointwise formula.}
-For fixed $0<s<1$, set $\omega_0(h)=0$ and define the weights by
+For fixed $0<s<1$, set $\omega_0^{(s)}(h)=0$ and define the weights by
 \[
-  \omega_k(h)
+  \omega_k^{(s)}(h)
   =\frac{h^{-2s}}{|\Gamma(-s)|}\int_0^\infty G_k(t)\,\frac{dt}{t^{1+s}},
   \qquad k\in\mathbb{Z}^d\setminus\{0\}.
 \]
@@ -215,7 +215,7 @@ given pointwise by
   \label{eq:discrete-fractional-pointwise}
   (-\Delta_h)^s[\Phi]_n
   =\sum_{\substack{m\in\mathbb{Z}^d\\ m\ne n}}
-    \omega_{n-m}(h)(\Phi_n-\Phi_m),
+    \omega_{n-m}^{(s)}(h)(\Phi_n-\Phi_m),
   \qquad n\in\mathbb{Z}^d.
 \end{equation}
 The weights are nonnegative, symmetric and summable, so the sum in
@@ -237,7 +237,7 @@ For $0<s<1$ and $k\ne0$, the weights in
 \eqref{eq:discrete-fractional-pointwise} are given by
 \begin{equation}
   \label{eq:discrete-weights-bessel}
-  \omega_k(h)=\frac{h^{-2s}}{|\Gamma(-s)|}\int_0^\infty
+  \omega_k^{(s)}(h)=\frac{h^{-2s}}{|\Gamma(-s)|}\int_0^\infty
     e^{-2dt}\prod_{j=1}^d I_{|k_j|}(2t)\,\frac{dt}{t^{1+s}}.
 \end{equation}
 
@@ -246,7 +246,7 @@ For $0<s<1$ and $k\ne0$, the weights in
   For $0<s<1$ and $k\ne0$, the integral in \eqref{eq:discrete-weights-bessel}
   gives the absolutely convergent series
   \[
-    \omega_k(h)=\frac{h^{-2s}(2d)^s}{|\Gamma(-s)|}
+    \omega_k^{(s)}(h)=\frac{h^{-2s}(2d)^s}{|\Gamma(-s)|}
       \sum_{r\in\mathbb{N}_0^d}
       \frac{\Gamma(|k|_1+2|r|_1-s)}
       {(2d)^{|k|_1+2|r|_1}\prod_{j=1}^d r_j!\,(|k_j|+r_j)!},
@@ -265,7 +265,7 @@ for the derivations and the proof of Remark~\ref{rem:discrete-weights-series}.
   such that
   \[
     a_{d,s}\frac{h^{-2s}}{|k|^{d+2s}}
-    \leq \omega_k(h) \leq
+    \leq \omega_k^{(s)}(h) \leq
     b_{d,s}\frac{h^{-2s}}{|k|^{d+2s}},
     \qquad h>0,\quad k\in\mathbb{Z}^d\setminus\{0\},
   \]
@@ -290,7 +290,7 @@ the equivalent hypergeometric formula
 \begin{equation}
   \label{eq:one-dimensional-weights}
   \begin{aligned}
-    \omega_k(h)
+    \omega_k^{(s)}(h)
     &=\frac{1}{h^{2s}}\,
       \frac{4^s\Gamma(s+\tfrac12)}{\sqrt{\pi}|\Gamma(-s)|}\,
       \frac{\Gamma(|k|-s)}{\Gamma(|k|+1+s)}\\
@@ -309,30 +309,30 @@ For sequential computation, the Gamma evaluations are confined to the
 first weight in the recurrence
 \begin{equation}
   \label{eq:one-dimensional-weight-recurrence}
-  \omega_1(h)=\frac{1}{h^{2s}}\,
+  \omega_1^{(s)}(h)=\frac{1}{h^{2s}}\,
     \frac{s\,4^s}{\sqrt{\pi}}\,
     \frac{\Gamma(s+\tfrac12)}{\Gamma(2+s)},
   \qquad
-  \omega_{k+1}(h)=\frac{k-s}{k+1+s}\,\omega_k(h),
+  \omega_{k+1}^{(s)}(h)=\frac{k-s}{k+1+s}\,\omega_k^{(s)}(h),
   \qquad k\geq1.
 \end{equation}
 The negative indices follow by symmetry.
 
 The total sum is
 \[
-  \sum_{k\ne0}\omega_k(h)=\frac{1}{h^{2s}}\,
+  \sum_{k\ne0}\omega_k^{(s)}(h)=\frac{1}{h^{2s}}\,
     \frac{4^s}{\sqrt{\pi}}\,
     \frac{\Gamma(s+\tfrac12)}{\Gamma(1+s)}
-    =\frac{1+s}{s}\,\omega_1(h).
+    =\frac{1+s}{s}\,\omega_1^{(s)}(h).
 \]
 
 \begin{remark}[Sensitivity of the one-dimensional recurrence]
   For fixed $s$ and $h$, an error $e_1$ in the starting weight
   propagates in exact arithmetic as
   \[
-    e_k=\frac{\omega_k(h)}{\omega_1(h)}\,e_1,
+    e_k=\frac{\omega_k^{(s)}(h)}{\omega_1^{(s)}(h)}\,e_1,
     \qquad
-    \frac{e_k}{\omega_k(h)}=\frac{e_1}{\omega_1(h)}.
+    \frac{e_k}{\omega_k^{(s)}(h)}=\frac{e_1}{\omega_1^{(s)}(h)}.
   \]
   The absolute error decreases because the successive ratios are in
   $(0,1)$. With unit roundoff $u$, evaluating the ratios and products
@@ -353,7 +353,7 @@ See Appendix~\ref{app:one-dimensional-weights} for the proofs.
 
 For $0<s<1$ and $(m,n)\in\mathbb{Z}^2\setminus\{(0,0)\}$, the weight is
 \[
-  \omega_{(m,n)}(h)=\frac{1}{h^{2s}}\,
+  \omega_{(m,n)}^{(s)}(h)=\frac{1}{h^{2s}}\,
     \frac{4^{s-|m|-|n|}\Gamma(|m|+|n|-s)}
       {|\Gamma(-s)|\,|m|!\,|n|!}\,
     {}_4F_3\!\left(
@@ -398,15 +398,15 @@ weights. Grouping the terms in Remark~\ref{rem:discrete-weights-series}
 by $r=r_1+r_2$ gives their single-index series
 \[
   \begin{aligned}
-    \omega_{(1,0)}(1)
+    \omega_{(1,0)}^{(s)}(1)
     &=\frac{4^{s-1}}{|\Gamma(-s)|}\sum_{r=0}^\infty
       \frac{\Gamma(2r+1-s)\,(2r+1)!}
       {16^r(r!)^2\,((r+1)!)^2},\\
-    \omega_{(1,1)}(1)
+    \omega_{(1,1)}^{(s)}(1)
     &=\frac{4^{s-2}}{|\Gamma(-s)|}\sum_{r=0}^\infty
       \frac{\Gamma(2r+2-s)\,(2r+2)!}
       {16^r r!\,(r+2)!\,((r+1)!)^2},\\
-    \omega_{(2,0)}(1)
+    \omega_{(2,0)}^{(s)}(1)
     &=\frac{4^{s-2}}{|\Gamma(-s)|}\sum_{r=0}^\infty
       \frac{\Gamma(2r+2-s)\,(2r+2)!}
       {16^r(r!)^2\,((r+2)!)^2}.
@@ -415,7 +415,7 @@ by $r=r_1+r_2$ gives their single-index series
 
 \paragraph{Joint evaluation of the starting weights.}
 Let $a_r^{(i,j)}$ denote the $r$th term of the series for
-$\omega_{(i,j)}(1)$, including the prefactor, for the three starting
+$\omega_{(i,j)}^{(s)}(1)$, including the prefactor, for the three starting
 indices. Set $a_r=a_r^{(1,0)}$. This sequence satisfies
 \[
   a_0=s\,4^{s-1},
@@ -426,9 +426,9 @@ indices. Set $a_r=a_r^{(1,0)}$. This sequence satisfies
 All three starting weights can be accumulated together as
 \[
   \begin{pmatrix}
-    \omega_{(1,0)}(1)\\
-    \omega_{(1,1)}(1)\\
-    \omega_{(2,0)}(1)
+    \omega_{(1,0)}^{(s)}(1)\\
+    \omega_{(1,1)}^{(s)}(1)\\
+    \omega_{(2,0)}^{(s)}(1)
   \end{pmatrix}
   =\sum_{r=0}^\infty a_r
   \begin{pmatrix}
@@ -446,13 +446,13 @@ three sums accumulate positive terms in one pass with a common cutoff.
 The starting weights can also be written as
 \[
   \begin{aligned}
-    \omega_{(1,0)}(1)
+    \omega_{(1,0)}^{(s)}(1)
     &=s\,4^{s-1}\,
       {}_3F_2\bigl(\tfrac{1-s}{2},\tfrac{2-s}{2},\tfrac32;2,2;1\bigr),\\
-    \omega_{(1,1)}(1)
+    \omega_{(1,1)}^{(s)}(1)
     &=s(1-s)\,4^{s-2}\,
       {}_3F_2\bigl(\tfrac{3-s}{2},\tfrac{2-s}{2},\tfrac32;2,3;1\bigr),\\
-    \omega_{(2,0)}(1)
+    \omega_{(2,0)}^{(s)}(1)
     &=\frac{s(1-s)}{2}\,4^{s-2}\,
       {}_4F_3\bigl(\tfrac{3-s}{2},\tfrac{2-s}{2},\tfrac32,2;1,3,3;1\bigr).
   \end{aligned}
@@ -462,25 +462,25 @@ of the upper parameters by $1+s$, so the series converge absolutely
 at $1$ \cite[Section~16.2(iii)]{DLMFHypergeometric}. The two evaluations
 of \({}_3F_2\) suffice, since
 \[
-  \omega_{(2,0)}(1)=
-    \frac{2(1-s)\omega_{(1,0)}(1)-(s+4)\omega_{(1,1)}(1)}{s+2}.
+  \omega_{(2,0)}^{(s)}(1)=
+    \frac{2(1-s)\omega_{(1,0)}^{(s)}(1)-(s+4)\omega_{(1,1)}^{(s)}(1)}{s+2}.
 \]
 
 \paragraph{Recurrence calculation by diagonals.}
 For $m\geq1$ and $n\geq0$ with $(m,n)\ne(1,0)$, the weights satisfy
 \begin{equation}
   \label{eq:two-dimensional-recurrence}
-  \omega_{(m+1,n)}(1)
-  =\frac{4m\,\omega_{(m,n)}(1)+(n+1+s-m)\,\omega_{(m-1,n)}(1)
-    -2m\,\omega_{(m,n-1)}(1)}{m+n+1+s}.
+  \omega_{(m+1,n)}^{(s)}(1)
+  =\frac{4m\,\omega_{(m,n)}^{(s)}(1)+(n+1+s-m)\,\omega_{(m-1,n)}^{(s)}(1)
+    -2m\,\omega_{(m,n-1)}^{(s)}(1)}{m+n+1+s}.
 \end{equation}
-When $n=0$, reflection gives $\omega_{(m,-1)}(1)=\omega_{(m,1)}(1)$.
+When $n=0$, reflection gives $\omega_{(m,-1)}^{(s)}(1)=\omega_{(m,1)}^{(s)}(1)$.
 The starting weights cover all nonzero indices with $m\geq n\geq0$ and
 $m+n\leq2$. For each diagonal $m+n=\ell$ with $\ell\geq3$, first compute
 the weights with $n\geq1$ by applying \eqref{eq:two-dimensional-recurrence}
 at $(m-1,n)$. The inputs lie on the two preceding diagonals. Compute
-$\omega_{(\ell,0)}(1)$ last, since its recurrence uses
-$\omega_{(\ell-1,1)}(1)$ from the current diagonal
+$\omega_{(\ell,0)}^{(s)}(1)$ last, since its recurrence uses
+$\omega_{(\ell-1,1)}^{(s)}(1)$ from the current diagonal
 (Figure~\ref{fig:two-dimensional-propagation}).
 
 \begin{figure}[htbp]
@@ -527,15 +527,15 @@ $\omega_{(\ell-1,1)}(1)$ from the current diagonal
 
 The same three starting weights give the total sum
 \[
-  \sum_{k\ne0}\omega_k(1)
-  =\frac{4\omega_{(1,0)}(1)-2\omega_{(1,1)}(1)
-    -(2+s)\omega_{(2,0)}(1)}{s}.
+  \sum_{k\ne0}\omega_k^{(s)}(1)
+  =\frac{4\omega_{(1,0)}^{(s)}(1)-2\omega_{(1,1)}^{(s)}(1)
+    -(2+s)\omega_{(2,0)}^{(s)}(1)}{s}.
 \]
 For $h>0$, the scaling in \eqref{eq:discrete-weights-bessel} gives
 \[
-  \omega_k(h)=\frac{1}{h^{2s}}\,\omega_k(1),
+  \omega_k^{(s)}(h)=\frac{1}{h^{2s}}\,\omega_k^{(s)}(1),
   \qquad
-  \sum_{k\ne0}\omega_k(h)=\frac{1}{h^{2s}}\sum_{k\ne0}\omega_k(1).
+  \sum_{k\ne0}\omega_k^{(s)}(h)=\frac{1}{h^{2s}}\sum_{k\ne0}\omega_k^{(s)}(1).
 \]
 Appendix~\ref{app:two-dimensional-recurrence} derives the formulas
 and gives the ratio of consecutive terms in the starting series.
@@ -545,7 +545,7 @@ and gives the ratio of consecutive terms in the starting series.
 \paragraph{Truncation of the starting series.}
 For an integer $R\geq0$, keeping the terms $r=0,\ldots,R$ leaves the error
 $\varepsilon_{i,j}=\sum_{r>R}a_r^{(i,j)}$. The first omitted term of the
-series for $\omega_{(1,0)}(1)$ bounds all three errors through
+series for $\omega_{(1,0)}^{(s)}(1)$ bounds all three errors through
 \begin{equation}
   \label{eq:two-dimensional-seed-error}
   0\leq\varepsilon_{2,0}\leq\varepsilon_{1,1}
@@ -613,7 +613,7 @@ starting errors can compensate for the larger effective coefficients.
   For $s=\tfrac12$, take starting weights computed by Fourier
   quadrature and rounded to IEEE~754 binary64. Compare two binary64
   runs of \eqref{eq:two-dimensional-recurrence}, increasing
-  $\omega_{(1,0)}(1)$ to the next representable number in the second run.
+  $\omega_{(1,0)}^{(s)}(1)$ to the next representable number in the second run.
   The change in this input is $2^{-54}\simeq5.55\times10^{-17}$.
   The propagated values at $(25,0)$ are approximately
   $-3.05\times10^{-3}$ and $-9.14\times10^{-3}$, so the outputs differ
@@ -1802,7 +1802,7 @@ the domain calculations.
   The term $r=0$ gives $G_0(t)\geq e^{-2dt}$. By Tonelli's theorem
   and \eqref{eq:fractional-power-scalar-identity},
   \[
-    \sum_{k\ne 0}\omega_k(h)
+    \sum_{k\ne 0}\omega_k^{(s)}(h)
     =\frac{h^{-2s}}{|\Gamma(-s)|}\int_0^\infty
       \bigl(1-G_0(t)\bigr)\,\frac{dt}{t^{1+s}}
     \leq (2d/h^2)^s .
@@ -1850,7 +1850,7 @@ the domain calculations.
     =\frac{\Gamma(|k|_1+2|r|_1-s)}{(2d)^{|k|_1+2|r|_1-s}}.
   \]
   This yields the stated series. It converges absolutely since its sum is
-  $\omega_k(h)$, which is finite by Appendix~\ref{app:discrete-pointwise}.
+  $\omega_k^{(s)}(h)$, which is finite by Appendix~\ref{app:discrete-pointwise}.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:discrete-weight-bounds}}
@@ -1979,7 +1979,7 @@ For the corresponding estimate for subordinate random walks, see
   Set $m=|k|\geq1$. In dimension one the series in
   Remark~\ref{rem:discrete-weights-series} becomes
   \[
-    \omega_k(h)=\frac{1}{h^{2s}}\,\frac{2^s}{|\Gamma(-s)|}\,
+    \omega_k^{(s)}(h)=\frac{1}{h^{2s}}\,\frac{2^s}{|\Gamma(-s)|}\,
       \sum_{r=0}^\infty
       \frac{\Gamma(m+2r-s)}{2^{m+2r}r!\,(m+r)!}.
   \]
@@ -1993,7 +1993,7 @@ For the corresponding estimate for subordinate random walks, see
   \]
   The Gauss series \cite[Eq.~15.2.1]{DLMFGauss} therefore gives
   \[
-    \omega_k(h)=\frac{1}{h^{2s}}\,
+    \omega_k^{(s)}(h)=\frac{1}{h^{2s}}\,
       \frac{2^s}{|\Gamma(-s)|}\,
       \frac{\Gamma(m-s)}{2^m\Gamma(m+1)}\,
       {}_2F_1\bigl(\tfrac{m-s}{2},\tfrac{m+1-s}{2};m+1;1\bigr).
@@ -2015,19 +2015,19 @@ For the corresponding estimate for subordinate random walks, see
   In the Gauss series representation, setting $m=1$ and using
   $\Gamma(1-s)=s|\Gamma(-s)|$ gives
   \[
-    \omega_1(h)=\frac{1}{h^{2s}}\,s\,2^{s-1}\,
+    \omega_1^{(s)}(h)=\frac{1}{h^{2s}}\,s\,2^{s-1}\,
       {}_2F_1\bigl(\tfrac{1-s}{2},\tfrac{2-s}{2};2;1\bigr).
   \]
   Dividing the Gamma quotient at $m$ by its value at $m=1$ and
   using the Chu--Vandermonde identity \cite[Eq.~15.4.24]{DLMFGauss}
   yields
   \[
-    \frac{\omega_k(h)}{\omega_1(h)}
+    \frac{\omega_k^{(s)}(h)}{\omega_1^{(s)}(h)}
     =\prod_{j=1}^{m-1}\frac{j-s}{j+1+s}
     =\frac{(1-s)_{m-1}}{(2+s)_{m-1}}
     ={}_2F_1\bigl(1-m,1+2s;2+s;1\bigr).
   \]
-  Multiplying by the hypergeometric expression for $\omega_1(h)$
+  Multiplying by the hypergeometric expression for $\omega_1^{(s)}(h)$
   gives the second line of \eqref{eq:one-dimensional-weights}.
 
   The product gives the update ratio in
@@ -2037,14 +2037,14 @@ For the corresponding estimate for subordinate random walks, see
 
   Rearranging the weight recurrence yields
   \[
-    (k+s)\omega_k(h)-(k+1+s)\omega_{k+1}(h)=2s\,\omega_k(h).
+    (k+s)\omega_k^{(s)}(h)-(k+1+s)\omega_{k+1}^{(s)}(h)=2s\,\omega_k^{(s)}(h).
   \]
   Theorem~\ref{thm:discrete-weight-bounds} implies
-  $(k+s)\omega_k(h)\to0$ as $k\to\infty$. Summing the identity over
+  $(k+s)\omega_k^{(s)}(h)\to0$ as $k\to\infty$. Summing the identity over
   $k\geq1$ and using symmetry gives
   \[
-    \sum_{k\ne0}\omega_k(h)=2\sum_{k=1}^\infty\omega_k(h)
-      =\frac{1+s}{s}\,\omega_1(h).
+    \sum_{k\ne0}\omega_k^{(s)}(h)=2\sum_{k=1}^\infty\omega_k^{(s)}(h)
+      =\frac{1+s}{s}\,\omega_1^{(s)}(h).
   \]
   Substituting the first weight from \eqref{eq:one-dimensional-weight-recurrence}
   and using $\Gamma(2+s)=(1+s)\Gamma(1+s)$ gives the stated formula
@@ -2059,7 +2059,7 @@ For the corresponding estimate for subordinate random walks, see
   For fixed, exactly represented $s$ and integer indices, consider
   round-to-nearest arithmetic with unit roundoff $u$ and intermediate
   results in the normal range. Each computed step has the form
-  $\widehat{\omega}_{j+1}=\widehat{\omega}_j q_j(1+\theta_j)$ with
+  $\widehat{\omega}_{j+1}^{(s)}=\widehat{\omega}_j^{(s)} q_j(1+\theta_j)$ with
   $|\theta_j|\leq C u$, since a fixed number of operations evaluates
   the ratio and multiplies the preceding weight. Relative to exact
   propagation from the computed starting value, the factor after
@@ -2068,12 +2068,12 @@ For the corresponding estimate for subordinate random walks, see
 
   For $k\geq2$, separate the first factor as
   \[
-    \omega_k(h)=(1-s)\,\frac{\omega_1(h)}{2+s}
+    \omega_k^{(s)}(h)=(1-s)\,\frac{\omega_1^{(s)}(h)}{2+s}
       \prod_{j=2}^{k-1}\frac{j-s}{j+1+s}.
   \]
   At fixed $h$ and $k$, the factor multiplying $1-s$ is smooth and
   positive at $s=1$. Therefore
-  $\partial_s\log\omega_k(h)=-1/(1-s)+O(1)$ as $s\uparrow1$, which
+  $\partial_s\log\omega_k^{(s)}(h)=-1/(1-s)+O(1)$ as $s\uparrow1$, which
   gives the stated first-order relative sensitivity.
 \end{proof}
 
@@ -2094,7 +2094,7 @@ For the corresponding estimate for subordinate random walks, see
   \]
   Thus the series at $h=1$ becomes
   \[
-    \omega_{(m,n)}(1)=\frac{4^{s-m-n}}{|\Gamma(-s)|}
+    \omega_{(m,n)}^{(s)}(1)=\frac{4^{s-m-n}}{|\Gamma(-s)|}
       \sum_{r=0}^\infty
       \frac{\Gamma(m+n+2r-s)\,(m+n+2r)!}
       {16^r r!\,(m+n+r)!\,(m+r)!\,(n+r)!}.
@@ -2184,7 +2184,7 @@ For the corresponding estimate for subordinate random walks, see
   Summing for $0\leq r\leq R$ leaves $-4(R+1)a_{R+1}$ on the right.
   The estimate $a_r=O(r^{-2-s})$ in the proof of
   \eqref{eq:two-dimensional-seed-error} shows that this term tends
-  to zero. The limit gives the relation expressing $\omega_{(2,0)}(1)$
+  to zero. The limit gives the relation expressing $\omega_{(2,0)}^{(s)}(1)$
   in terms of the first two starting weights.
 \end{proof}
 
@@ -2200,8 +2200,8 @@ For the corresponding estimate for subordinate random walks, see
   $(-\Delta_1)^s[\delta_0]_{(m,n)}=c_{m,n}$. Evaluating
   \eqref{eq:discrete-fractional-pointwise} on $\delta_0$ gives
   \[
-    c_{m,n}=-\omega_{(m,n)}(1)\quad\text{for }(m,n)\ne(0,0),
-    \qquad c_{0,0}=\sum_{k\ne0}\omega_k(1).
+    c_{m,n}=-\omega_{(m,n)}^{(s)}(1)\quad\text{for }(m,n)\ne(0,0),
+    \qquad c_{0,0}=\sum_{k\ne0}\omega_k^{(s)}(1).
   \]
 
   The function $\lambda_1^{s+1}$ is continuously differentiable and
@@ -2224,7 +2224,7 @@ For the corresponding estimate for subordinate random walks, see
     \end{aligned}
   \]
   The determinant is $(1+s)(m+n+1+s)>0$ for $m\geq1$ and $n\geq0$.
-  Solving for $c_{m+1,n}$ and substituting $c_{i,j}=-\omega_{(i,j)}(1)$
+  Solving for $c_{m+1,n}$ and substituting $c_{i,j}=-\omega_{(i,j)}^{(s)}(1)$
   gives \eqref{eq:two-dimensional-recurrence} whenever all the indices
   in the resulting formula are nonzero, which holds for
   $(m,n)\ne(1,0)$. At $(m,n)=(1,0)$, the first equation and
