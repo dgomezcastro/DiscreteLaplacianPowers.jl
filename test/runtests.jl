@@ -1,4 +1,4 @@
-using FractionalLaplacian
+using PowersDiscreteLaplacian
 using Test
 using SpecialFunctions: gamma
 
@@ -52,7 +52,7 @@ const NEGATIVE_HALF = Dict(
     (3, 2) => 4.366664009570319e-02, (10, 0) => 1.593596667234096e-02,
     (25, 0) => 6.367476498936015e-03)
 
-@testset "FractionalLaplacian.jl" begin
+@testset "PowersDiscreteLaplacian.jl" begin
 
     @testset "d = 1, positive power" begin
         @testset "s = 1/2: ω_k = 4/(π(4k² - 1))" begin

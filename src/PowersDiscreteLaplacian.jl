@@ -1,5 +1,5 @@
 """
-    FractionalLaplacian
+    PowersDiscreteLaplacian
 
 Weights of the fractional powers `(-Δ_h)^s` and `(-Δ_h)^(-s)`, `0 < s < 1`, of
 the discrete Laplacian on the uniform grid `hℤ^d`, for `d = 1` and `d = 2`.
@@ -16,7 +16,7 @@ the discrete Laplacian on the uniform grid `hℤ^d`, for `d = 1` and `d = 2`.
 The formulas and their proofs are in `lecture_notes/lecture_notes.tex`. Each
 docstring cites the label of the formula it implements.
 """
-module FractionalLaplacian
+module PowersDiscreteLaplacian
 
 using SpecialFunctions: gamma
 
