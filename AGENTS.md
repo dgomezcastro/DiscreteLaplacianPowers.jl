@@ -34,12 +34,11 @@ weights `ω^(-s)_k(h)`. Assembling matrices, applying the operators and solving
 equations are out of scope unless the maintainer asks for them.
 
 **Current state** (update this paragraph when it changes): the last tag is
-`v0.1.0`, which covers `d = 1` and `d = 2` and returns plain matrices in
-`d = 2`. Since then `weightsPDL` and `totalweight` were added for any
-dimension, and the two-dimensional functions return `Symmetric` matrices.
-That changes a return type, so the next tag is `0.2.0`; `Project.toml` still
-says `0.1.0`. The eight public functions below are implemented and tested, in
-`Float64` and in `BigFloat`. CI runs the tests on every push and pull request
+`v0.1.0`. It includes `weightsPDL` and `totalweight` for any dimension,
+and the two-dimensional functions return `Symmetric` matrices.
+`Project.toml` says `0.1.0`, and the next planned version is `0.2.0`.
+The eight public functions below are implemented and tested in `Float64`
+and in `BigFloat`. CI runs the tests on every push and pull request
 to `main`. There is no `LICENSE` file.
 
 | | `d = 1` | `d = 2` | any `d` |
