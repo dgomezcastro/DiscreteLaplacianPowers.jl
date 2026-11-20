@@ -2,6 +2,8 @@
 
 Weights of the fractional powers $(-\Delta_h)^{s}$ and $(-\Delta_h)^{-s}$ of
 the discrete Laplacian on a uniform grid, in dimensions $d=1$ and $d=2$.
+The formulas and their proofs are in the
+[lecture notes (PDF)](https://github.com/dgomezcastro/DiscreteLaplacianPowers.jl/releases/latest/download/lecture_notes.pdf).
 
 ## Installation
 
@@ -184,15 +186,21 @@ identity that the computed weights must satisfy.
 
 ## Lecture notes
 
-The mathematics is in [`lecture_notes/lecture_notes.tex`](lecture_notes/lecture_notes.tex),
-*Powers of the Discrete Laplacian*: definitions, the formulas above with
-proofs, the error analysis of the two-dimensional recurrences, and the
-quadrature with its accuracy parameters. The notes also treat fractional
-gradients, which the package does not cover.
+The mathematics is in the lecture notes *Powers of the Discrete Laplacian*:
 
-A compiled PDF is attached to every tagged release (`v*`) by the
-[lecture notes workflow](.github/workflows/lecture-notes.yml); see the
-[releases page](../../releases). To build it locally:
+**[lecture_notes.pdf](https://github.com/dgomezcastro/DiscreteLaplacianPowers.jl/releases/latest/download/lecture_notes.pdf)**
+(PDF of the latest release)
+
+They contain the definitions, the formulas above with proofs, the error
+analysis of the two-dimensional recurrences, and the quadrature with its
+accuracy parameters. The notes also treat fractional gradients, which the
+package does not cover.
+
+The source is [`lecture_notes/lecture_notes.tex`](lecture_notes/lecture_notes.tex).
+The PDF is compiled and attached to every tagged release (`v*`) by the
+[lecture notes workflow](.github/workflows/lecture-notes.yml). The PDFs of
+earlier versions are on the [releases page](../../releases). To build it
+locally:
 
 ```sh
 cd lecture_notes
