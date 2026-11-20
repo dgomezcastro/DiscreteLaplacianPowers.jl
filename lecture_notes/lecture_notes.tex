@@ -621,6 +621,148 @@ starting errors can compensate for the larger effective coefficients.
   $1.02\times10^{-5}$.
 \end{remark}
 
+\subsubsection{Evaluation by quadrature of the Bessel integral}
+\label{sec:bessel-quadrature}
+
+The weights can be computed without the series and without the
+recurrence, by numerical integration of the Bessel formula
+\eqref{eq:discrete-weights-bessel}. The same procedure gives the
+inverse weights of Section~\ref{sec:inverse-discrete}, and it applies
+in any dimension. Let $\sigma=s$ for the positive power, with $k\ne0$,
+and $\sigma=-s$ for the negative power, with $2s<d$. In both cases the
+weight on the unit grid is
+\[
+  \omega_k^{(\sigma)}(1)
+  =\frac{1}{|\Gamma(-\sigma)|}\int_0^\infty
+    G_k(t)\,\frac{dt}{t^{1+\sigma}}
+  =\frac{1}{|\Gamma(-\sigma)|}\int_{-\infty}^{\infty}
+    G_k(e^x)\,e^{-\sigma x}\,dx,
+\]
+where the second expression follows from the substitution $t=e^x$.
+The trapezoidal rule with step $\eta>0$ and nodes $t_j=e^{j\eta}$ gives
+\begin{equation}
+  \label{eq:bessel-quadrature}
+  \omega_k^{(\sigma)}(1)\simeq
+  \frac{\eta}{|\Gamma(-\sigma)|}\sum_{j\in\mathbb{Z}}
+    t_j^{-\sigma}\,G_k(t_j),
+  \qquad
+  G_k(t)=\prod_{i=1}^d e^{-2t}I_{|k_i|}(2t).
+\end{equation}
+All the terms are positive, so the sum involves no cancellation and
+the weights far from the origin keep their relative accuracy. The
+nodes do not depend on $k$. One evaluation of $e^{-2t_j}I_m(2t_j)$ for
+$0\leq m\leq K$ at each node gives every weight with
+$\max_i|k_i|\leq K$. Two parameters control the accuracy, the step
+$\eta$ and a tolerance $\varepsilon$ for the truncation of the sum.
+
+\paragraph{Accuracy control: the step.}
+The integrand $g(x)=G_k(e^x)e^{-\sigma x}$ is analytic in the strip
+$|\operatorname{Im}x|<\pi/2$, where $t=e^x$ has positive real part.
+The integral representation \cite[Eq.~10.32.3]{DLMFBessel} gives
+$|e^{-z}I_m(z)|\leq e^{-\operatorname{Re}z}I_0(\operatorname{Re}z)\leq1$
+for $\operatorname{Re}z\geq0$. Together with the behaviour of $I_m$ at
+zero and at infinity, this shows that in every narrower strip
+$|\operatorname{Im}x|\leq a<\pi/2$ the integrand decays like
+$e^{(|k|_1-\sigma)\operatorname{Re}x}$ as $\operatorname{Re}x\to-\infty$
+and like $e^{-(d/2+\sigma)\operatorname{Re}x}$ as
+$\operatorname{Re}x\to+\infty$. Both exponents are positive under the
+assumptions on $\sigma$ and $k$. The error of the trapezoidal rule is
+then $O(e^{-2\pi a/\eta})$ for every $a<\pi/2$
+\cite[Section~5]{TrefethenWeideman2014}. It decays essentially like
+$e^{-\pi^2/\eta}$, which is about $7\times10^{-18}$ for
+$\eta=\tfrac14$.
+
+\paragraph{Accuracy control: the truncation.}
+By the power series \cite[Eq.~10.25.2]{DLMFBessel} and Hankel's
+expansion \cite[Eq.~10.40.1]{DLMFBessel}, for fixed $k$,
+\[
+  G_k(t)=\frac{t^{|k|_1}}{\prod_{i=1}^d|k_i|!}\bigl(1+O(t)\bigr)
+  \quad\text{as }t\to0,
+  \qquad
+  G_k(t)=\frac{1}{(4\pi t)^{d/2}}
+    \Bigl(1-\frac{c_k}{t}+O\bigl(t^{-2}\bigr)\Bigr)
+  \quad\text{as }t\to\infty,
+\]
+with $c_k=\tfrac{1}{16}\sum_{i=1}^d(4k_i^2-1)$. Below a first node
+$t_L$ and above a last node $t_R$ the terms of
+\eqref{eq:bessel-quadrature} are therefore close to geometric
+sequences in $j$, and the two tails are replaced by their geometric
+sums
+\begin{equation}
+  \label{eq:bessel-quadrature-tails}
+  \sum_{t_j<t_L}t_j^{-\sigma}G_k(t_j)
+  \simeq\frac{t_L^{-\sigma}G_k(t_L)}{e^{(|k|_1-\sigma)\eta}-1},
+  \qquad
+  \sum_{t_j>t_R}t_j^{-\sigma}G_k(t_j)
+  \simeq\frac{t_R^{-\sigma}G_k(t_R)}{e^{(d/2+\sigma)\eta}-1}.
+\end{equation}
+The first approximation has relative error $O(t_L)$. In the second
+the relative error is about $c_k/t_R$, and the tail itself is of
+relative size $(|k|^2/t_R)^{d/2+\sigma}$ with respect to the weight,
+by Theorems~\ref{thm:discrete-weight-bounds}
+and~\ref{thm:inverse-weight-bounds}. For a tolerance $\varepsilon$ and
+indices with $\max_i|k_i|\leq K$ we take as $t_L$ and $t_R$ the nodes
+closest to
+\[
+  \varepsilon
+  \qquad\text{and}\qquad
+  d\,K^2\,\varepsilon^{-1/(d/2+1+\sigma)},
+\]
+which makes both errors of order $\varepsilon$ relative to the weight.
+The choice $\eta=\pi^2/(6+\log(1/\varepsilon))$ makes
+$e^{-\pi^2/\eta}=e^{-6}\varepsilon$, and in the computations below
+it keeps the discretization error under $\varepsilon$ as well.
+
+\paragraph{Scaled Bessel functions.}
+The values $b_m(z)=e^{-z}I_m(z)$, $0\leq m\leq K$, are needed at
+$z=2t_j$. The recurrence $I_{m-1}(z)=I_{m+1}(z)+(2m/z)I_m(z)$
+\cite[Eq.~10.29.1]{DLMFBessel} is stable in the direction of
+decreasing $m$ \cite[Section~3.6(iii)]{DLMFNumerical}. Starting from
+the index $K+\lceil\sqrt{2Lz}\,\rceil+\lceil2L\rceil$, with
+$L=\log(1/\varepsilon)$, and normalizing by
+\[
+  b_0(z)+2\sum_{m=1}^\infty b_m(z)=1
+\]
+\cite[Eq.~10.35.2]{DLMFBessel} gives all the values at once. This
+identity is the conservation of mass $\sum_kG_k(t)=1$ in dimension
+one. For $z\geq4K^2+3L$ we use Hankel's expansion
+\cite[Eq.~10.40.1]{DLMFBessel} instead, summed until its terms fall
+below the tolerance.
+
+\paragraph{Numerical illustration.}
+Take $d=2$, binary64 arithmetic, $\varepsilon=2^{-52}$ and
+$\eta=\pi^2/(6+\log(1/\varepsilon))\simeq0.235$. For $s=\tfrac12$ and
+$K=25$ the truncated sum \eqref{eq:bessel-quadrature} has $247$ nodes
+for the positive power and $288$ for the negative one. It gives
+\[
+  \omega_{(25,0)}^{(1/2)}(1)\simeq1.020842918806\times10^{-5},
+  \qquad
+  \omega_{(25,0)}^{(-1/2)}(1)\simeq6.367476498936\times10^{-3},
+\]
+with relative errors below $10^{-15}$. In the same arithmetic the
+recurrences \eqref{eq:two-dimensional-recurrence} and
+\eqref{eq:inverse-two-dimensional-recurrence} return $-3.05\times10^{-3}$
+and $-0.749$ at this index. For
+$s\in\{0.01,0.1,0.3,0.5,0.7,0.9,0.99\}$, both signs of the exponent
+and all indices with $\max_i|k_i|\leq40$, the relative difference with
+the same sum evaluated in extended precision with
+$\varepsilon=10^{-30}$ is below $3\times10^{-15}$. Larger tolerances
+use fewer nodes: for $s=\tfrac12$, $K=25$ and
+$\varepsilon=10^{-8}$ the positive power needs $83$ nodes and the
+largest relative error is $2.1\times10^{-9}$.
+
+For $s=\tfrac12$ the sum was also evaluated in 58-digit arithmetic
+with $\eta=\tfrac{1}{10}$ and compared with the Fourier quadrature of
+Appendix~\ref{app:two-dimensional-recurrence}, run with $260$ nodes
+per coordinate in the same arithmetic. At the indices $(1,0)$,
+$(1,1)$, $(2,0)$, $(3,2)$, $(10,0)$ and $(25,0)$ the two computations
+agree to more than $40$ digits, for both signs of the exponent.
+
+With these values, the total sum of the positive power follows from
+the identity in terms of the three starting weights, and the
+recurrence \eqref{eq:two-dimensional-recurrence} becomes a test of the
+computed weights.
+
 \section{Consistency with the continuous fractional Laplacian}
 
 We adapt the heat semigroup argument of
@@ -1110,7 +1252,9 @@ coefficients are approximately $4.89\times10^{16}$ and
 $-7.62\times10^{16}$. The positive combination in the initialization
 avoids cancellation there, while the recurrence still amplifies
 small errors. Evaluating a weight directly by its positive series or
-hypergeometric formula avoids this propagation.
+hypergeometric formula avoids this propagation. So does the
+quadrature of Section~\ref{sec:bessel-quadrature}, used with
+$\sigma=-s$.
 
 \begin{remark}[Sensitivity in double precision]
   \label{rem:inverse-two-dimensional-binary64}

@@ -10,3 +10,6 @@ lecture_notes/*.out
 lecture_notes/*.toc
 lecture_notes/*.synctex.gz
 lecture_notes/*.pdf
+
+# Julia: this is a library, the resolved environment is not tracked.
+Manifest.toml

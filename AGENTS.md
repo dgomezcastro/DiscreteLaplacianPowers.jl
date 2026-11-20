@@ -16,9 +16,15 @@ The package provides the weights `ω^(s)_k(h)`, their total sum, and the inverse
 weights `ω^(-s)_k(h)`. Assembling matrices, applying the operators and solving
 equations are out of scope unless the maintainer asks for them.
 
-**Current state** (update this paragraph when it changes): there is no Julia
-code yet. No `Project.toml`, `src/` or `test/` exists. The repository holds
-the lecture notes, the README, and the workflow that releases the notes.
+**Current state** (update this paragraph when it changes): version 0.1.0. The
+six public functions below are implemented and tested, in `Float64` and in
+`BigFloat`. There is no CI workflow for the tests and no `LICENSE` file.
+
+| | `d = 1` | `d = 2` |
+| --- | --- | --- |
+| `ω^(s)_k(h)` | `weights1d(s, K; h)` | `weights2d(s, K; h, rtol, step)` |
+| `Σ_{k≠0} ω^(s)_k(h)` | `totalweight1d(s; h)` | `totalweight2d(s; h, rtol, step)` |
+| `ω^(-s)_k(h)` | `inverseweights1d(s, K; h)` | `inverseweights2d(s, K; h, rtol, step)` |
 
 ## Layout
 
@@ -26,9 +32,14 @@ the lecture notes, the README, and the workflow that releases the notes.
 | --- | --- |
 | `lecture_notes/lecture_notes.tex` | The mathematics. This is the specification. |
 | `lecture_notes/references.bib` | Bibliography of the notes. |
+| `src/FractionalLaplacian.jl` | Module, exports, includes. |
+| `src/arguments.jl` | Argument checks, result type, the final scaling by the power of `h`. |
+| `src/dimension1.jl` | `d = 1`: closed forms and two-term recurrences. |
+| `src/bessel.jl` | Scaled Bessel functions `exp(-z) I_m(z)` for all orders at once. |
+| `src/dimension2.jl` | `d = 2`: quadrature of the Bessel integral. |
+| `test/runtests.jl` | Test suite. |
 | `.github/workflows/lecture-notes.yml` | Compiles the notes and attaches the PDF to tagged releases. |
-| `README.md` | User-facing description. The interface in it is a draft. |
-| `Project.toml`, `src/FractionalLaplacian.jl`, `test/runtests.jl` | To be created, standard Julia package layout. |
+| `README.md` | User-facing description. |
 
 ## The notes are the specification
 
@@ -41,6 +52,7 @@ of the function that implements it. The relevant labels:
 | Bessel integral and multi-index series | `eq:discrete-weights-bessel`, `rem:discrete-weights-series` | `rem:inverse-discrete-series` |
 | `d = 1` closed form | `eq:one-dimensional-weights` | `eq:inverse-one-dimensional-weights` |
 | `d = 1` recurrence | `eq:one-dimensional-weight-recurrence` | `eq:inverse-one-dimensional-recurrence` |
+| `d = 2` quadrature and its accuracy parameters | `sec:bessel-quadrature`, `eq:bessel-quadrature`, `eq:bessel-quadrature-tails` | the same, with `σ = -s` |
 | `d = 2` recurrence by diagonals | `eq:two-dimensional-recurrence` | `eq:inverse-two-dimensional-recurrence` |
 | `d = 2` third starting weight from the other two | text before `eq:two-dimensional-recurrence` | `eq:inverse-two-dimensional-two-seeds` |
 | `d = 2` truncation of the starting series | `eq:two-dimensional-seed-error` | `eq:inverse-two-dimensional-seed-error` |
@@ -52,6 +64,9 @@ of the function that implements it. The relevant labels:
 - If a formula in the notes looks wrong, or the code cannot reproduce a number
   stated there, stop and report it. Do not change the code to match a guess,
   and do not edit the notes unless asked.
+- The numbers in the "Numerical illustration" of `sec:bessel-quadrature` were
+  produced by this package. If you change the defaults or the algorithm,
+  measure them again and update that paragraph and the README together.
 - The notes also cover fractional gradients. They are out of scope unless the
   maintainer asks.
 
@@ -73,8 +88,8 @@ Both signs:
 - The grid spacing enters only through
   `ω^(s)_k(h) = h^(-2s) ω^(s)_k(1)` and `ω^(-s)_k(h) = h^(2s) ω^(-s)_k(1)`.
   Do the whole computation on the unit grid and multiply by the power of `h`
-  as the very last step. Internal routines (starting weights, series,
-  recurrences, total sums) never take `h`.
+  as the very last step. Internal routines never take `h`. In the code this
+  is `_rescale!` in `src/arguments.jl`, called last by the public functions.
 - Symmetry: the weights are even in `k` in `d = 1`. In `d = 2` they are
   invariant under sign changes and under swapping the two coordinates, so
   compute in the sector `m ≥ n ≥ 0` and reflect.
@@ -99,22 +114,20 @@ Negative power:
 
 The two families are one formula. Every expression in the notes for the
 negative power is the corresponding expression for the positive power with
-`s` replaced by `-s`: the `d = 1` closed form and recurrence, the `d = 2`
-series and recurrence. Under the same substitution, the total sum of the
-positive power becomes the origin weight of the negative power. The reason is
-that both are Fourier coefficients `c_k(σ)` of `(4 Σ_j sin²(ξ_j/2))^σ`, with
-`σ = s` or `σ = -s`: `ω^(-s)_k = c_k(-s)` for all `k`, while
-`ω^(s)_k = -c_k(s)` for `k ≠ 0` and the total sum is `c_0(s)`. Consider writing
-the numerical core once, for a signed exponent.
+`s` replaced by `-s`. Under the same substitution, the total sum of the
+positive power becomes the origin weight of the negative power. Both are
+Fourier coefficients `c_k(σ)` of `(4 Σ_j sin²(ξ_j/2))^σ`, with `σ = s` or
+`σ = -s`: `ω^(-s)_k = c_k(-s)` for all `k`, while `ω^(s)_k = -c_k(s)` for
+`k ≠ 0` and the total sum is `c_0(s)`. The `d = 2` code uses this: one routine,
+`_unit_table2d(σ, K, rtol, step)`, serves both signs.
 
-## Numerical facts
-
-These were checked in Julia against the notes. They constrain the design.
+## How the weights are computed
 
 ### `d = 1`
 
-- Use the two-term recurrences. They are stable: the relative error grows like
-  `k` times the unit roundoff.
+- The first weight comes from the closed form and the rest from the two-term
+  recurrence. The recurrence is stable: the relative error grows like `k`
+  times the unit roundoff.
 - Do not evaluate the two Gamma functions of `|k|` in the closed forms
   separately. Each overflows in `Float64` near `|k| = 170` although the
   quotient is representable.
@@ -124,103 +137,91 @@ These were checked in Julia against the notes. They constrain the design.
 
 ### `d = 2`
 
-- **Starting series.** The joint series for the three starting weights have
-  positive terms but converge algebraically. The tail after `R` terms is
-  bounded by `B_R`, of order `R^(-1-s)` for the positive power and `R^(s-1)`
-  for the negative one. For `s = 1/2`, `B_1000 ≈ 1.3e-6` and `≈ 4.0e-3`
-  respectively. Summing in `Float64` in increasing `r` also stagnates
-  (near `2e-11` for the positive power at `s = 1/2`), because late terms fall
-  below half an ulp of the partial sum. Full double precision needs a tail
-  correction, an acceleration, or another method.
-- **Forward recurrences.** Both recurrences amplify errors in the starting
-  weights by factors of order `10^15` to `10^17` at `k = (25,0)`. For
-  `s = 1/2`, run in `Float64` from correctly rounded starting weights:
-  - positive power: `ω^(s)_(10,0)` is right to about 9 digits, but `ω^(s)_(25,0)`
-    comes out as `-3.05e-3` against a true `1.0208e-5`. One ulp more in
-    `ω^(s)_(1,0)` moves it to `-9.14e-3`.
-  - negative power: `ω^(-s)_(25,0)` comes out as `-0.749` against a true
-    `6.3675e-3`. One ulp more in `ω^(-s)_(1,0)` moves it to `1.14`.
+The algorithm is the trapezoidal rule in `x = log t` for the Bessel integral
+(`sec:bessel-quadrature` in the notes):
 
-  A plain `Float64` forward recurrence is therefore not an acceptable general
-  algorithm for either sign.
-- **Fourier quadrature.** For `s = 1/2`, the substitution
-  `(ξ_1, ξ_2) = (πv, πvu)` described under "Numerical evaluation" in the
-  appendices, with a tensor Gauss–Legendre rule of 400 nodes per direction in
-  plain `Float64`, reproduced the starting weights of both signs to about 13
-  digits and gave the two true values at `(25,0)` quoted above. Repeating it
-  with 600 nodes changed the results by about `1e-14` in absolute terms. This
-  was only tried at `s = 1/2`. For other `s` the transformed integrand keeps an
-  algebraic factor `v^(1+2s)` or `v^(1-2s)` at `v = 0`, which Gauss–Legendre
-  does not resolve to high order.
-- **Open decision.** How to compute accurate `d = 2` weights for large `|k|`
-  is not settled. Candidates are the recurrence in extended precision with
-  the working precision chosen from the error growth, the positive series per
-  index with a tail correction, and quadrature of the Fourier or Bessel
-  integral. Do not settle this silently. Present the options to the maintainer
-  with measured accuracy and cost.
+    ω^(σ)_(m,n)(1) ≈ η/|Γ(-σ)| · Σ_j t_j^(-σ) b_m(2 t_j) b_n(2 t_j),
+    t_j = e^(jη),   b_m(z) = exp(-z) I_m(z).
+
+- All terms are positive and the nodes do not depend on `(m,n)`. Keep both
+  properties: they are what gives far weights their relative accuracy.
+- Two parameters control the accuracy, both keywords of the public functions.
+  `step` is `η`; the discretisation error decays like `exp(-π²/η)`. `rtol`
+  sets the first node `t ≈ rtol` and the last node
+  `t ≈ 2K² rtol^(-1/(2+σ))`; beyond them the terms are geometric and the
+  tails are summed in closed form. The defaults are `rtol = eps` of the result
+  type and `step = π²/(6 - log(rtol))`.
+- `b_m(z)` for `m = 0..K` comes from the backward recurrence on the ratios
+  `I_m/I_{m-1}`, normalised by `b_0 + 2 Σ_{m≥1} b_m = 1`, for
+  `z < 4K² + 3 log(1/rtol)`, and from Hankel's expansion above that. No Bessel
+  library is used: `besselix` from SpecialFunctions.jl rejects the very large
+  arguments that the last nodes need, and has no `BigFloat` method.
+- Measured with the defaults in `Float64`, against the same code in `BigFloat`
+  with `rtol = 1e-30`: the largest relative error was `2.6e-15`, over
+  `s` in `{0.01, 0.1, 0.3, 0.5, 0.7, 0.9, 0.99}`, both signs, all indices up
+  to 40, and all indices up to 300 for two exponents. Between 241 and 342
+  nodes were used. With `rtol` from `1e-4` to `1e-14` the measured error was
+  0.14 to 0.35 times `rtol`.
+- The total sum of the positive power comes from three weights,
+  `(4 ω^(s)_(1,0) - 2 ω^(s)_(1,1) - (2 + s) ω^(s)_(2,0))/s`.
+
+The series and the recurrences of the notes are **not** algorithms here. They
+are identities for the tests.
+
+- The joint series for the starting weights converge algebraically: the tail
+  after `R` terms is of order `R^(-1-s)` for the positive power and `R^(s-1)`
+  for the negative one.
+- The forward recurrences amplify errors in the starting weights by factors
+  of order `10^15` to `10^17` at `k = (25,0)`. For `s = 1/2`, run in `Float64`
+  from correctly rounded starting weights, they return `-3.05e-3` instead of
+  `1.0208e-5` for the positive power, and `-0.749` instead of `6.3675e-3` for
+  the negative one.
 
 ## Tests
 
-Test against values that do not come from the code under test. All values
-below are for `h = 1`.
+Run them with `julia --project=. -e 'using Pkg; Pkg.test()'`. All 200-odd
+tests take a few seconds.
 
-Positive power:
+Test against values that do not come from the code under test. The suite
+uses, for `h = 1`:
 
-- `d = 1`, `s = 1/2`: `ω^(s)_k = 4/(π(4k² - 1))` and the total sum is `4/π`.
-- `d = 1`, any `s`: the total sum equals `(1 + s)/s · ω^(s)_1`.
-- `d = 2`, `s = 1/2`, binary64 reference values from the notes:
-  `ω^(s)_(1,0) = 0.2801859114563488`, `ω^(s)_(1,1) = 0.047013465725521515`,
-  `ω^(s)_(2,0) = 0.02745012627660079`. The total sum is `≈ 1.9161827974`.
-  Further values, good to the digits shown: `ω^(s)_(3,2) ≈ 3.277848e-3`,
-  `ω^(s)_(10,0) ≈ 1.6141211e-4`, `ω^(s)_(25,0) ≈ 1.02084292e-5`.
-- `d = 2`, any `s`:
-  `ω^(s)_(2,0) = (2(1 - s) ω^(s)_(1,0) - (s + 4) ω^(s)_(1,1))/(s + 2)`, and the total sum
-  is `(4 ω^(s)_(1,0) - 2 ω^(s)_(1,1) - (2 + s) ω^(s)_(2,0))/s`.
-- Fourier symbol, any `d`:
-  `Σ_{k≠0} ω^(s)_k (1 - cos(k·ξ)) = (4 Σ_j sin²(ξ_j/2))^s`. This holds for the
-  full sum. A sum truncated at `|k| ≤ K` is off by `O(K^(-2s))`, so use loose
-  tolerances.
-- Limits: as `s → 1` the weights at the `2d` nearest neighbours tend to 1,
-  all others to 0, and the total sum to `2d`. As `s → 0` all weights tend to 0
-  and the total sum to 1.
-
-Negative power:
-
-- `d = 1`, any `s < 1/2`: `ω^(-s)_0 = Γ(1/2 - s)/(4^s √π Γ(1 - s))`, which is
-  the total-sum formula of the positive power with `s` replaced by `-s`.
-- `d = 2`, `s = 1/2`, binary64 reference values from the notes:
-  `ω^(-s)_(0,0) = 0.6428822482944577`,
-  `ω^(-s)_(1,0) = 0.16383654895303268`,
-  `ω^(-s)_(1,1) = 0.1050697167961308`. Further values, good to the digits
-  shown: `ω^(-s)_(2,0) ≈ 0.0825104253818`, `ω^(-s)_(10,0) ≈ 0.015935967`,
-  `ω^(-s)_(25,0) ≈ 0.0063674765`.
-- `d = 2`, any `s`:
-  `ω^(-s)_(0,0) = (2(1 - s) ω^(-s)_(1,0) + (2 - s) ω^(-s)_(1,1))/s`.
-- Limit: as `s → 0` the origin weight tends to 1 and all others to 0.
+- `d = 1`: the closed forms evaluated in `BigFloat`; for `s = 1/2`,
+  `ω^(1/2)_k = 4/(π(4k² - 1))` and total sum `4/π`; the total sum equal to
+  `(1 + s)/s · ω^(s)_1`.
+- `d = 2`, `s = 1/2`: Fourier coefficients of the symbol computed in 58-digit
+  arithmetic by tensor Gauss–Legendre quadrature (the method of "Numerical
+  evaluation" in the appendices, 260 nodes per coordinate). They are the
+  constants `POSITIVE_HALF` and `NEGATIVE_HALF` in `test/runtests.jl`. Their
+  first three entries of each sign are the binary64 values printed in the
+  notes.
+- `d = 2`, any `s`: the relation between the three starting weights, the
+  total-sum formula, and the residual of the recurrence by diagonals over the
+  whole table.
+- Both dimensions: `(-Δ_h)^s (-Δ_h)^(-s) δ = δ` at the origin, which links
+  the two families; the Fourier symbol
+  `Σ_{k≠0} ω^(s)_k (1 - cos(k·ξ)) = (4 Σ_j sin²(ξ_j/2))^s` with loose
+  tolerances, since a sum truncated at `|k| ≤ K` is off by `O(K^(-2s))`; the
+  limits `s → 0` and `s → 1`; decay rates; symmetry, positivity and the
+  scaling in `h`.
+- `Float64` against `BigFloat`, and the effect of `rtol` and `step`.
 - Do not test the negative weights through their Fourier series. They are not
   summable, so it does not converge absolutely.
 
-Both signs:
-
-- Positivity, the symmetries above, the scaling in `h`, and the decay rates
-  `|k|^(-d-2s)` and `|k|^(-(d-2s))`.
-- `Float64` results against the same code run in `BigFloat`.
-- Values of `s` near the ends of the admissible range, not only `s = 1/2`.
-
-Report accuracy as measured errors, not as "tests pass".
+When adding tests, cover values of `s` near the ends of the admissible range,
+not only `s = 1/2`. Report accuracy as measured errors, not as "tests pass".
 
 ## Julia conventions
 
-- Standard package layout. Once the package exists, run the tests with
-  `julia --project=. -e 'using Pkg; Pkg.test()'`.
-- Development uses Julia 1.13. There are no `[compat]` bounds yet. When
-  creating `Project.toml`, declare them for Julia and for every dependency.
+- Development uses Julia 1.13. `Project.toml` declares `julia = "1.10"`, but
+  no version below 1.13 has been run. Keep `[compat]` entries for Julia and
+  for every dependency.
 - Write the numerical code generically in the real type, so that it runs in
   `Float64` and in `BigFloat`.
-- Keep dependencies few. `SpecialFunctions` for `gamma` and `loggamma` is
-  fine. Justify anything heavier before adding it.
+- Keep dependencies few. `SpecialFunctions` is used for `gamma` only. Justify
+  anything heavier before adding it.
 - Every exported function gets a docstring with the formula, the index map of
   the result, and the label in the notes.
+- `Manifest.toml` is git-ignored.
 
 ## Lecture notes and releases
 
@@ -239,7 +240,6 @@ Report accuracy as measured errors, not as "tests pass".
 - GitHub renders a fenced `math` block as plain code when it is inside a list
   item. Keep display formulas at the top level, outside lists, block quotes
   and tables. Inline `$…$` math is fine anywhere.
-- When functions land, replace the "Draft interface" section with real, tested
-  usage, and update the status note there and the "Current state" paragraph
-  here.
+- Every code example in the README must run as written. Run it after changing
+  the interface.
 - Do not describe features that do not exist.

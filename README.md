@@ -3,10 +3,66 @@
 Weights of the fractional powers $(-\Delta_h)^{s}$ and $(-\Delta_h)^{-s}$ of
 the discrete Laplacian on a uniform grid, in dimensions $d=1$ and $d=2$.
 
-> [!NOTE]
-> **Status: no Julia code yet.** The repository currently holds the lecture
-> notes with the formulas and algorithms the package will implement. The
-> interface shown below is a draft.
+## Installation
+
+The package needs Julia 1.10 or later. It is developed and tested with
+Julia 1.13.
+
+```julia
+using Pkg
+Pkg.add(url = "https://github.com/dgomezcastro/FractionalLaplacian.jl")
+```
+
+## Usage
+
+```julia
+using FractionalLaplacian
+
+s, h = 0.4, 0.1
+
+# dimension 1
+ω  = weights1d(s, 100; h)          # ω[k] = ω^(s)_k(h) for k = 1, …, 100
+σ1 = totalweight1d(s; h)           # sum of ω^(s)_k(h) over k ≠ 0
+ωi = inverseweights1d(s, 100; h)   # ωi[k+1] = ω^(-s)_k(h) for k = 0, …, 100; needs s < 1/2
+
+# dimension 2
+W  = weights2d(s, 20; h)           # W[m+1, n+1] = ω^(s)_(m,n)(h) for 0 ≤ m, n ≤ 20; W[1, 1] = 0
+σ2 = totalweight2d(s; h)           # sum of ω^(s)_k(h) over k ≠ (0, 0)
+Wi = inverseweights2d(s, 20; h)    # Wi[m+1, n+1] = ω^(-s)_(m,n)(h) for 0 ≤ m, n ≤ 20
+```
+
+The functions return the weights at nonnegative indices. The others follow by
+symmetry: the weights do not change when the coordinates of the index change
+sign or, in dimension 2, are swapped. The grid spacing `h` defaults to 1. The
+result has the floating-point type of `s` and `h`, so `BigFloat` arguments
+give `BigFloat` weights.
+
+### Accuracy in dimension 2
+
+The one-dimensional weights come from closed forms. The two-dimensional ones
+are computed by a quadrature, described below, with two optional parameters.
+
+| Keyword | Meaning | Default |
+| --- | --- | --- |
+| `rtol` | target relative accuracy of each weight | machine epsilon of the result type |
+| `step` | step of the quadrature; its error decays like `exp(-π²/step)` | `π² / (6 - log(rtol))`, about 0.23 in double precision |
+
+```julia
+weights2d(0.5, 25)                           # 247 nodes, relative errors of a few units of roundoff
+weights2d(0.5, 25; rtol = 1e-8)              # 83 nodes, relative errors below 1e-8
+weights2d(big"0.5", 25; rtol = big"1e-30")   # extended precision
+```
+
+With the defaults, the largest relative error measured against extended
+precision was $2.6\times10^{-15}$, over exponents from 0.01 to 0.99, both
+signs, and indices up to 300. A table of $1601\times1601$ weights takes about
+0.02 seconds.
+
+### Tests
+
+```sh
+julia --project=. -e 'using Pkg; Pkg.test()'
+```
 
 ## What the package computes
 
@@ -93,59 +149,46 @@ $\omega_k^{(1/2)}(1)=\dfrac{4}{\pi(4k^2-1)}$, with total sum $\dfrac{4}{\pi}$.
 
 ## Dimension 2
 
-For $m,n\ge0$, the weights on the unit grid are given by series of positive
-terms, where the first one excludes $(m,n)=(0,0)$:
+Write $\sigma=s$ for the positive power and $\sigma=-s$ for the negative one.
+The Bessel integral above, after the substitution $t=e^x$, is approximated by
+the trapezoidal rule with step $\eta$:
 
 ```math
-\begin{aligned}
-\omega_{(m,n)}^{(s)}(1)&=\frac{4^{s-m-n}}{|\Gamma(-s)|}\sum_{r=0}^\infty
-  \frac{\Gamma(m+n+2r-s)\,(m+n+2r)!}
-       {16^r\,r!\,(m+n+r)!\,(m+r)!\,(n+r)!},\\
-\omega_{(m,n)}^{(-s)}(1)&=\frac{4^{-s-m-n}}{\Gamma(s)}\sum_{r=0}^\infty
-  \frac{\Gamma(m+n+2r+s)\,(m+n+2r)!}
-       {16^r\,r!\,(m+n+r)!\,(m+r)!\,(n+r)!}.
-\end{aligned}
+\omega_{(m,n)}^{(\sigma)}(1)\simeq
+\frac{\eta}{|\Gamma(-\sigma)|}\sum_{j} t_j^{-\sigma}\,B_m(t_j)\,B_n(t_j),
+\qquad t_j=e^{j\eta},\quad B_m(t)=e^{-2t}I_m(2t).
 ```
 
-Each family also satisfies a three-term recurrence that produces every weight
-from three starting values. For the positive power the same three values give
-the total sum. The recurrences are in the lecture notes.
+This sum has three useful properties. All its terms are positive, so weights
+far from the origin keep their relative accuracy. The nodes $t_j$ do not
+depend on $(m,n)$, so a whole table of weights costs one pass over a few
+hundred nodes. Its error decays like $e^{-\pi^2/\eta}$, and beyond the first
+and the last node the terms are geometric, so both tails are summed in closed
+form. The keyword `step` is $\eta$, and `rtol` sets where the tails start.
+The total sum of the positive power follows from three of the weights:
 
-Neither the series nor the recurrences are usable as they stand in double
-precision. The series converge only algebraically: after $R$ terms the tails
-are of order $R^{-1-s}$ for the positive power and $R^{s-1}$ for the inverse.
-The recurrences amplify rounding errors very quickly. For $s=\tfrac12$, run in
-binary64 from correctly rounded starting values, they return
-$\omega_{(25,0)}^{(1/2)}(1)\approx-3.05\times10^{-3}$ against a true value of
-about $1.02\times10^{-5}$, and $\omega_{(25,0)}^{(-1/2)}(1)\approx-0.749$
-against a true value of about $6.37\times10^{-3}$. Delivering accurate
-weights in spite of this is the main task of the two-dimensional part of the
-package. The method is not chosen yet.
-
-## Draft interface
-
-Nothing below is implemented. Names and signatures may change.
-
-```julia
-using FractionalLaplacian
-
-s, h = 0.4, 0.1
-
-ω  = weights1d(s, 100; h)          # ω[k] = ω^(s)_k(h) for k = 1, …, 100
-σ1 = totalweight1d(s; h)           # sum of ω^(s)_k(h) over k ≠ 0
-ωi = inverseweights1d(s, 100; h)   # ωi[k+1] = ω^(-s)_k(h) for k = 0, …, 100; needs s < 1/2
-
-W  = weights2d(s, 20; h)           # W[m+1, n+1] = ω^(s)_(m,n)(h) for 0 ≤ m, n ≤ 20; W[1, 1] = 0
-σ2 = totalweight2d(s; h)           # sum of ω^(s)_k(h) over k ≠ (0, 0)
-Wi = inverseweights2d(s, 20; h)    # Wi[m+1, n+1] = ω^(-s)_(m,n)(h) for 0 ≤ m, n ≤ 20
+```math
+\sum_{k\ne0}\omega_k^{(s)}(1)
+=\frac{4\,\omega_{(1,0)}^{(s)}(1)-2\,\omega_{(1,1)}^{(s)}(1)
+  -(2+s)\,\omega_{(2,0)}^{(s)}(1)}{s}.
 ```
+
+The weights also have a series representation and satisfy a three-term
+recurrence, both derived in the lecture notes. Neither is used for the
+computation. The series converges only algebraically, and the recurrence
+amplifies rounding errors: for $s=\tfrac12$, run in binary64 from correctly
+rounded starting values, it returns
+$\omega_{(25,0)}^{(1/2)}(1)\approx-3.05\times10^{-3}$, while the value is
+$1.0208\times10^{-5}$. The recurrence is used in the tests instead, as an
+identity that the computed weights must satisfy.
 
 ## Lecture notes
 
 The mathematics is in [`lecture_notes/lecture_notes.tex`](lecture_notes/lecture_notes.tex),
 *Powers of the Discrete Laplacian*: definitions, the formulas above with
-proofs, and the error analysis of the two-dimensional recurrences. The notes
-also treat fractional gradients, which the package does not cover.
+proofs, the error analysis of the two-dimensional recurrences, and the
+quadrature with its accuracy parameters. The notes also treat fractional
+gradients, which the package does not cover.
 
 A compiled PDF is attached to every tagged release (`v*`) by the
 [lecture notes workflow](.github/workflows/lecture-notes.yml); see the
@@ -174,5 +217,8 @@ latexmk -pdf lecture_notes.tex
 - P. R. Stinga. *User's guide to the fractional Laplacian and the method of
   semigroups*. Handbook of Fractional Calculus with Applications, Vol. 2,
   De Gruyter (2019), 235–266. <https://doi.org/10.1515/9783110571660-012>
+- L. N. Trefethen, J. A. C. Weideman. *The exponentially convergent
+  trapezoidal rule*. SIAM Rev. 56 (2014), 385–458.
+  <https://doi.org/10.1137/130932132>
 
 The full bibliography is in [`lecture_notes/references.bib`](lecture_notes/references.bib).
