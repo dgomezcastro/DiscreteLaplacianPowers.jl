@@ -3,9 +3,11 @@ uuid = "3ad607c1-daf3-4ba4-ab16-162706a1021f"
 version = "0.1.0"
 
 [deps]
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
 
 [compat]
+LinearAlgebra = "1"
 SpecialFunctions = "2"
 julia = "1.10"
 
