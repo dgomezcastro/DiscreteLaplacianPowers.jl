@@ -51,6 +51,8 @@ The first weight comes from the closed form and the rest from the recurrence
 scaling `ω^(s)_k(h) = h^(-2s) ω^(s)_k(1)`. The result has the floating-point
 type of `s` and `h`.
 
+Throws a `DomainError` unless `0 < s < 1`, `K ≥ 0` and `h > 0`.
+
 See also [`totalweight1d`](@ref), [`inverseweights1d`](@ref).
 """
 function weights1d(s::Real, K::Integer; h::Real = 1)
@@ -71,6 +73,11 @@ It is the diagonal coefficient of the operator:
 Computed from the closed form `h^(-2s) 4^s Γ(s + 1/2) / (√π Γ(1 + s))`, the
 display after `eq:one-dimensional-weight-recurrence` in the lecture notes. It
 is not obtained by adding up weights, whose tail decays only like `K^(-2s)`.
+
+This sum exists only for the positive power. The weights of the negative
+power are not summable, so there is no analogue for [`inverseweights1d`](@ref).
+
+Throws a `DomainError` unless `0 < s < 1` and `h > 0`.
 """
 function totalweight1d(s::Real; h::Real = 1)
     _check_exponent(s); _check_spacing(h)
@@ -98,6 +105,8 @@ The origin weight comes from the closed form and the rest from the recurrence
 
 (`eq:inverse-one-dimensional-recurrence` in the lecture notes), followed by
 the scaling `ω^(-s)_k(h) = h^(2s) ω^(-s)_k(1)`.
+
+Throws a `DomainError` unless `0 < s < 1/2`, `K ≥ 0` and `h > 0`.
 
 See also [`weights1d`](@ref).
 """

@@ -283,12 +283,29 @@ const NEGATIVE_HALF = Dict(
             @test_throws DomainError inverseweights1d(0.5, 3)       # needs 2s < d = 1
             @test_throws DomainError inverseweights1d(0.8, 3)
             @test inverseweights2d(0.8, 3) isa Matrix{Float64}      # fine in d = 2
+            # the checks come before any computation and name the argument
+            @test_throws "exponent `s`" weights2d(1.5, 3)
+            @test_throws "exponent `s`" totalweight1d(-1)
+            @test_throws "grid spacing `h`" totalweight2d(0.5; h = -2)
+            @test_throws "grid spacing `h`" inverseweights1d(0.25, 3; h = 0)
+            # every admissible combination is accepted
+            for s in (1e-6, 0.25, 0.49), h in (1e-6, 1, 37.5)
+                @test all(isfinite, weights1d(s, 3; h))
+                @test isfinite(totalweight1d(s; h))
+                @test all(isfinite, inverseweights1d(s, 3; h))
+                @test all(isfinite, weights2d(s, 3; h))
+                @test isfinite(totalweight2d(s; h))
+                @test all(isfinite, inverseweights2d(s, 3; h))
+            end
         end
         @testset "invalid grid spacing, index and accuracy" begin
-            for h in (0, -1.0, Inf, NaN)
-                @test_throws DomainError weights1d(0.5, 3; h)
-                @test_throws DomainError weights2d(0.5, 3; h)
-                @test_throws DomainError inverseweights2d(0.5, 3; h)
+            for h in (0, -1.0, -Inf, Inf, NaN)
+                @test_throws DomainError weights1d(0.3, 3; h)
+                @test_throws DomainError totalweight1d(0.3; h)
+                @test_throws DomainError inverseweights1d(0.3, 3; h)
+                @test_throws DomainError weights2d(0.3, 3; h)
+                @test_throws DomainError totalweight2d(0.3; h)
+                @test_throws DomainError inverseweights2d(0.3, 3; h)
             end
             @test_throws DomainError weights1d(0.5, -1)
             @test_throws DomainError inverseweights1d(0.25, -1)

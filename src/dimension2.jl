@@ -86,12 +86,6 @@ function _unit_table2d(σ::T, K::Int, rtol::T, step::T) where {T<:AbstractFloat}
     return W
 end
 
-function _prepare2d(s::Real, h::Real, rtol::Real, step::Real)
-    _check_exponent(s); _check_spacing(h); _check_accuracy(rtol, step)
-    T = _realtype(s, h)
-    return T, T(s), T(h), T(rtol), T(step)
-end
-
 """
     weights2d(s, K; h = 1, rtol = eps, step = π² / (6 - log(rtol)))
 
@@ -140,13 +134,17 @@ julia> W[26, 1] ≈ 1.020842918806304e-5
 true
 ```
 
+Throws a `DomainError` unless `0 < s < 1`, `K ≥ 0`, `h > 0`, `0 < rtol < 1`
+and `step > 0`.
+
 See also [`totalweight2d`](@ref), [`inverseweights2d`](@ref).
 """
 function weights2d(s::Real, K::Integer; h::Real = 1,
                    rtol::Real = _default_rtol(s, h), step::Real = _default_step(rtol))
-    _check_index(K)
-    T, σ, hT, rtolT, stepT = _prepare2d(s, h, rtol, step)
-    return _rescale!(_unit_table2d(σ, Int(K), rtolT, stepT), hT, σ)
+    _check_exponent(s); _check_index(K); _check_spacing(h); _check_accuracy(rtol, step)
+    T = _realtype(s, h)
+    σ = T(s)
+    return _rescale!(_unit_table2d(σ, Int(K), T(rtol), T(step)), T(h), σ)
 end
 
 """
@@ -164,13 +162,19 @@ Computed from three weights by the identity
 (the display after `eq:two-dimensional-recurrence` in the lecture notes). It
 is not obtained by adding up weights, whose tail decays only like `K^(-2s)`.
 
-The keywords `rtol` and `step` are those of [`weights2d`](@ref).
+This sum exists only for the positive power. The weights of the negative
+power are not summable, so there is no analogue for [`inverseweights2d`](@ref).
+
+The keywords `rtol` and `step` are those of [`weights2d`](@ref). Throws a
+`DomainError` unless `0 < s < 1`, `h > 0`, `0 < rtol < 1` and `step > 0`.
 """
 function totalweight2d(s::Real; h::Real = 1,
                        rtol::Real = _default_rtol(s, h), step::Real = _default_step(rtol))
-    T, σ, hT, rtolT, stepT = _prepare2d(s, h, rtol, step)
-    W = _unit_table2d(σ, 2, rtolT, stepT)
-    return (4 * W[2, 1] - 2 * W[2, 2] - (2 + σ) * W[3, 1]) / σ * hT^(-2σ)
+    _check_exponent(s); _check_spacing(h); _check_accuracy(rtol, step)
+    T = _realtype(s, h)
+    σ = T(s)
+    W = _unit_table2d(σ, 2, T(rtol), T(step))
+    return (4 * W[2, 1] - 2 * W[2, 2] - (2 + σ) * W[3, 1]) / σ * T(h)^(-2σ)
 end
 
 """
@@ -194,7 +198,9 @@ by the trapezoidal rule in `x = log t` (`eq:bessel-quadrature` with `σ = -s`),
 and then scaled, `ω^(-s)_k(h) = h^(2s) ω^(-s)_k(1)`.
 
 The keywords `rtol` and `step` are those of [`weights2d`](@ref). The number of
-nodes grows as `s` approaches 1, where the weights blow up.
+nodes grows as `s` approaches 1, where the weights blow up. Throws a
+`DomainError` unless `0 < s < 1`, `K ≥ 0`, `h > 0`, `0 < rtol < 1` and
+`step > 0`.
 
 # Example
 
@@ -210,7 +216,8 @@ true
 """
 function inverseweights2d(s::Real, K::Integer; h::Real = 1,
                           rtol::Real = _default_rtol(s, h), step::Real = _default_step(rtol))
-    _check_index(K)
-    T, σ, hT, rtolT, stepT = _prepare2d(s, h, rtol, step)
-    return _rescale!(_unit_table2d(-σ, Int(K), rtolT, stepT), hT, -σ)
+    _check_exponent(s); _check_index(K); _check_spacing(h); _check_accuracy(rtol, step)
+    T = _realtype(s, h)
+    σ = T(s)
+    return _rescale!(_unit_table2d(-σ, Int(K), T(rtol), T(step)), T(h), -σ)
 end
