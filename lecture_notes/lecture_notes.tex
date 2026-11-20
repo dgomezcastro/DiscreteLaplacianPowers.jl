@@ -763,6 +763,138 @@ the identity in terms of the three starting weights, and the
 recurrence \eqref{eq:two-dimensional-recurrence} becomes a test of the
 computed weights.
 
+\subsubsection{Numerical comparison of the recurrence and the quadrature}
+\label{sec:recurrence-versus-quadrature}
+
+The recurrence \eqref{eq:two-dimensional-recurrence} is an identity
+for the exact weights, but it amplifies the errors of the three
+starting weights. Table~\ref{tab:recurrence-versus-quadrature} shows
+this for $s=\tfrac12$ on the unit grid, in binary64 arithmetic, and
+compares the recurrence with the quadrature
+\eqref{eq:bessel-quadrature}. The reference values are the sum
+\eqref{eq:bessel-quadrature} evaluated in $512$-bit arithmetic with
+$\varepsilon=10^{-60}$. The recurrence is run by diagonals, as
+described above, from two sets of starting weights.
+\begin{itemize}
+  \item \emph{Summed series.} Each of the three hypergeometric series
+    is summed term by term in binary64 until the partial sum stops
+    changing. This takes $1.4\times10^6$, $3.2\times10^6$ and
+    $4.2\times10^6$ terms for the starting weights at $(1,0)$, $(1,1)$
+    and $(2,0)$, and leaves the absolute errors $2.1\times10^{-11}$,
+    $6.1\times10^{-12}$ and $4.0\times10^{-12}$. The series converge
+    only like $R^{-1-s}$, by \eqref{eq:two-dimensional-seed-error}.
+  \item \emph{Rounded seeds.} The exact starting weights are rounded
+    to binary64. Their absolute errors are $2.0\times10^{-17}$,
+    $2.5\times10^{-18}$ and $7.4\times10^{-19}$. No evaluation of the
+    hypergeometric formulas in this arithmetic can have smaller
+    errors.
+\end{itemize}
+The column $\Lambda_k$ is the sum of the absolute values of the
+coefficients of the propagation formula in the previous subsection,
+\[
+  \Lambda_k=|L_k^{(1,0)}|+|L_k^{(1,1)}|+|L_k^{(2,0)}|,
+\]
+computed in exact rational arithmetic. An error of size $\delta$ in
+the starting weights produces an error of size at most $\Lambda_k\delta$
+at $k$.
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{rccccc}
+    \hline
+    & & & \multicolumn{3}{c}{Absolute error} \\
+    \cline{4-6}
+    & & & Recurrence \eqref{eq:two-dimensional-recurrence},
+        & Recurrence \eqref{eq:two-dimensional-recurrence},
+        & Quadrature \\
+    $k$ & $\omega_k^{(1/2)}(1)$ & $\Lambda_k$
+        & summed series & rounded seeds
+        & \eqref{eq:bessel-quadrature} \\
+    \hline
+    $(2,1)$ & $1.370\times10^{-2}$ & $1.3$ & $3.9\times10^{-12}$ & $1.6\times10^{-20}$ & $8.7\times10^{-18}$ \\
+    $(3,0)$ & $7.056\times10^{-3}$ & $3.6$ & $1.7\times10^{-12}$ & $4.8\times10^{-18}$ & $3.0\times10^{-18}$ \\
+    $(5,0)$ & $1.355\times10^{-3}$ & $54$ & $1.7\times10^{-11}$ & $3.6\times10^{-17}$ & $1.8\times10^{-18}$ \\
+    $(5,5)$ & $4.434\times10^{-4}$ & $1.3$ & $2.8\times10^{-12}$ & $2.6\times10^{-18}$ & $1.4\times10^{-19}$ \\
+    $(10,0)$ & $1.614\times10^{-4}$ & $9.8\times10^{4}$ & $3.6\times10^{-8}$ & $6.0\times10^{-14}$ & $8.7\times10^{-20}$ \\
+    $(10,5)$ & $1.138\times10^{-4}$ & $3.4\times10^{3}$ & $1.3\times10^{-9}$ & $1.8\times10^{-15}$ & $1.7\times10^{-20}$ \\
+    $(10,10)$ & $5.605\times10^{-5}$ & $1.3$ & $2.7\times10^{-12}$ & $3.2\times10^{-18}$ & $2.6\times10^{-21}$ \\
+    $(15,0)$ & $4.745\times10^{-5}$ & $3.0\times10^{8}$ & $1.1\times10^{-4}$ & $1.8\times10^{-10}$ & $2.8\times10^{-20}$ \\
+    $(15,10)$ & $2.712\times10^{-5}$ & $2.6\times10^{4}$ & $9.5\times10^{-9}$ & $1.3\times10^{-14}$ & $1.1\times10^{-20}$ \\
+    $(20,0)$ & $1.996\times10^{-5}$ & $1.1\times10^{12}$ & $4.3\times10^{-1}$ & $7.1\times10^{-7}$ & $1.5\times10^{-20}$ \\
+    $(20,20)$ & $7.027\times10^{-6}$ & $1.3$ & $2.7\times10^{-12}$ & $3.2\times10^{-18}$ & $4.6\times10^{-21}$ \\
+    $(25,0)$ & $1.021\times10^{-5}$ & $5.0\times10^{15}$ & $1.8\times10^{3}$ & $3.1\times10^{-3}$ & $5.1\times10^{-21}$ \\
+    $(30,0)$ & $5.904\times10^{-6}$ & $2.3\times10^{19}$ & $8.7\times10^{6}$ & $1.4\times10^{1}$ & $1.8\times10^{-21}$ \\
+    $(30,30)$ & $2.083\times10^{-6}$ & $1.3$ & $2.7\times10^{-12}$ & $3.2\times10^{-18}$ & $3.0\times10^{-22}$ \\
+    \hline
+  \end{tabular}
+  \caption{The recurrence \eqref{eq:two-dimensional-recurrence}, started
+  from the hypergeometric formulas, and the quadrature
+  \eqref{eq:bessel-quadrature}, for $s=\tfrac12$ on the unit grid in
+  binary64 arithmetic. The second column is the exact weight, and
+  $\Lambda_k$ is the factor by which the recurrence can multiply an
+  error in the starting weights. The last three columns are the
+  absolute errors of the computed weights.}
+  \label{tab:recurrence-versus-quadrature}
+\end{table}
+
+\paragraph{Growth of the coefficients.}
+Along the axis the coefficients grow geometrically. The quotient of
+$\Lambda_{(m+1,0)}$ and $\Lambda_{(m,0)}$ is $4.85$ at $m=10$, $5.30$ at
+$m=20$, $5.55$ at $m=40$ and $5.64$ at $m=59$. For fixed $n$ and large
+$m$, the coefficients of \eqref{eq:two-dimensional-recurrence} tend to
+those of
+\[
+  c_{m+1,n}=4c_{m,n}-c_{m-1,n}-2c_{m,n-1},
+\]
+and this recurrence is satisfied by
+\[
+  c_{m,n}=\bigl(3+2\sqrt2\bigr)^m(-1)^n,
+\]
+since $x=3+2\sqrt2$ solves $x^2-6x+1=0$. This sequence is even in $n$,
+as the reflection on the axis requires, and it is harmonic for the
+discrete Laplacian, because $4-x-x^{-1}+2=0$. The computed ratios are
+consistent with its growth rate $3+2\sqrt2\simeq5.83$, and the computed
+coefficients alternate in sign across the first rows as it does: the
+quotient $L_{(m,1)}^{(1,1)}/L_{(m,0)}^{(1,1)}$ is $-0.93$ at $m=20$ and
+$-0.97$ at $m=40$. We do not prove that the ratios converge to
+$3+2\sqrt2$.
+
+On the diagonal the behavior is the opposite. For $2\leq m\leq30$ the
+value of $\Lambda_{(m,m)}$ stays between $1.25$ and $1.34$, and the
+absolute error of the recurrence at $(m,m)$ does not grow with $m$. The
+amplification is concentrated near the axes.
+
+\paragraph{Consequences.}
+By the propagation formula, the error at $k$ is the combination of the
+errors of the starting weights with the coefficients $L_k^{(i,j)}$. The
+rounding errors made along the recurrence add to it, and they are
+amplified in the same way. The weights decay like $|k|^{-3}$ by
+Theorem~\ref{thm:discrete-weight-bounds}, while the errors on the axis
+grow, so the relative errors are larger still. With the summed series
+the recurrence has no correct digit from $(15,0)$ on. With the rounded
+seeds the relative error is $3.5\times10^{-2}$ at $(20,0)$, and at
+$(25,0)$ the recurrence returns $-3.05\times10^{-3}$ instead of
+$1.02\times10^{-5}$, the value of the remark on the sensitivity in
+double precision. When the third starting weight is obtained from the
+first two rounded ones by the linear relation, the errors on the axis
+are about four times larger.
+
+Each step along the axis costs about three quarters of a decimal
+digit. In $113$-bit arithmetic, with the starting weights rounded to
+that precision, the relative error of the recurrence is
+$1.0\times10^{-15}$ at $(25,0)$ and $5.1\times10^{-4}$ at $(40,0)$. In
+$256$-bit arithmetic it is $1.8\times10^{-46}$ at $(25,0)$ and
+$2.7\times10^{-19}$ at $(60,0)$. The recurrence is therefore correct,
+but it needs a number of digits that grows linearly with the index.
+
+The quadrature has no such amplification, because all its terms are
+positive. At the indices of the table its absolute error is below
+$10^{-17}$ and its relative error is at most $1.3\times10^{-15}$. The
+other exponents behave in the same way: for $s=0.1$ and $s=0.9$ the
+relative error of the recurrence with rounded seeds at $(25,0)$ is
+$6.0$ and $1.1\times10^{5}$, and that of the quadrature is below
+$10^{-15}$.
+
 \section{Consistency with the continuous fractional Laplacian}
 
 We adapt the heat semigroup argument of
