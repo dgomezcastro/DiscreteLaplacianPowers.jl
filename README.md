@@ -5,8 +5,8 @@ the discrete Laplacian on a uniform grid, in dimensions $d=1$ and $d=2$.
 
 ## Installation
 
-The package needs Julia 1.10 or later. It is developed and tested with
-Julia 1.13.
+The package needs Julia 1.10 or later. The tests run on Julia 1.10 and on the
+current stable release.
 
 ```julia
 using Pkg

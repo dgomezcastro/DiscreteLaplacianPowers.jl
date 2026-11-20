@@ -18,7 +18,8 @@ equations are out of scope unless the maintainer asks for them.
 
 **Current state** (update this paragraph when it changes): version 0.1.0. The
 six public functions below are implemented and tested, in `Float64` and in
-`BigFloat`. There is no CI workflow for the tests and no `LICENSE` file.
+`BigFloat`. CI runs the tests on every push and pull request to `main`. There
+is no `LICENSE` file.
 
 | | `d = 1` | `d = 2` |
 | --- | --- | --- |
@@ -38,6 +39,7 @@ six public functions below are implemented and tested, in `Float64` and in
 | `src/bessel.jl` | Scaled Bessel functions `exp(-z) I_m(z)` for all orders at once. |
 | `src/dimension2.jl` | `d = 2`: quadrature of the Bessel integral. |
 | `test/runtests.jl` | Test suite. |
+| `.github/workflows/ci.yml` | Runs the tests on Julia 1.10 and on the current stable release. |
 | `.github/workflows/lecture-notes.yml` | Compiles the notes and attaches the PDF to tagged releases. |
 | `README.md` | User-facing description. |
 
@@ -212,9 +214,12 @@ not only `s = 1/2`. Report accuracy as measured errors, not as "tests pass".
 
 ## Julia conventions
 
-- Development uses Julia 1.13. `Project.toml` declares `julia = "1.10"`, but
-  no version below 1.13 has been run. Keep `[compat]` entries for Julia and
-  for every dependency.
+- Development uses Julia 1.13. `Project.toml` declares `julia = "1.10"`, and
+  CI (`.github/workflows/ci.yml`) runs the tests on both ends of that range:
+  Julia 1.10 and the current stable release. If you raise the lower bound,
+  change the CI matrix with it. Keep `[compat]` entries for Julia and for
+  every dependency.
+- A change is not done until CI is green on both versions.
 - Write the numerical code generically in the real type, so that it runs in
   `Float64` and in `BigFloat`.
 - Keep dependencies few. `SpecialFunctions` is used for `gamma` only. Justify
